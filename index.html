@@ -464,8 +464,14 @@ footer{color:var(--ink);padding:0 0 22px}
   }
   function fbm(x, y) { return vnoise(x, y) * .55 + vnoise(x * 2.1, y * 2.1) * .3 + vnoise(x * 4.3, y * 4.3) * .15; }
 
-  function Field(cv, shape) {
+  function Field(cv, shape, o) {
+    o = o || {};
     var ctx = cv.getContext('2d'), w = 0, h = 0, dpr = Math.min(devicePixelRatio || 1, 2), cell = 7, t = Math.random() * 100, last = 0, on = true, self = this;
+    var speed = o.speed || 1, step = o.step || 40, mx = -9999, my = -9999, tx = -9999, ty = -9999;
+    if (o.cursor && matchMedia('(pointer: fine)').matches) {
+      cv.parentNode.addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; if (mx < -999) { mx = tx; my = ty; } });
+      cv.parentNode.addEventListener('pointerleave', function () { tx = ty = -9999; });
+    }
     this.tint = [143, 166, 214]; this.p = 0;
     function size() { var r = cv.getBoundingClientRect(); w = r.width; h = r.height; cell = w < 600 ? 5.5 : 7; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
     function draw() {
@@ -477,16 +483,20 @@ footer{color:var(--ink);padding:0 0 22px}
         var y = j * cell + cell / 2, yn = y / h;
         for (var i = 0; i < cols; i++) {
           var x = i * cell + cell / 2;
-          var v = shape(fbm(x * sc + t * .035, y * sc * 1.7 - t * .012), x / w, yn, self.p);
+          var nx = x * sc + t * .035, ny = y * sc * 1.7 - t * .012;
+          if (o.warp) { nx += (vnoise(x * sc * .7 + t * .021, y * sc * .7) - .5) * o.warp; ny += (vnoise(x * sc * .7 + 7.3, y * sc * .7 - t * .017) - .5) * o.warp; }
+          var v = shape(fbm(nx, ny), x / w, yn, self.p);
+          if (o.cursor && tx > -999) { var ddx = x - mx, ddy = y - my, dd = Math.sqrt(ddx * ddx + ddy * ddy); if (dd < 190) { var k = 1 - dd / 190; v += k * k * .55; } }
           if (v <= .06) continue;
           var r = Math.min(v, 1) * cell * .56;
+          if (o.twinkle) r *= 1 + o.twinkle * Math.sin(t * 1.3 + hash(i, j) * 6.2832);
           ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 6.2832);
         }
       }
       ctx.fill();
     }
     function loop(now) {
-      if (on && now - last > 40) { t += RM ? 0 : .09; draw(); last = now; }
+      if (on && now - last > step) { t += RM ? 0 : .09 * speed * (step / 40); if (tx > -999) { mx += (tx - mx) * .12; my += (ty - my) * .12; } if (o.tick) o.tick(t); draw(); last = now; }
       if (!RM) requestAnimationFrame(loop);
     }
     this.redraw = draw;
@@ -497,10 +507,16 @@ footer{color:var(--ink);padding:0 0 22px}
   }
 
   // hero: a band of slow "night clouds", denser up top, thinning toward the bottom
-  new Field(d.getElementById('heroField'), function (n, x, y) {
-    var band = 1 - Math.min(Math.abs(y - .34) * 1.9, 1);
-    return (n - .5) * 2.6 + band * .6 - .3;
-  });
+  // more alive: faster drift, flowing currents, a slow breathing band, twinkling dots, dots swell near the cursor, parallax on scroll
+  var heroCv = d.getElementById('heroField'), breath = 0;
+  new Field(heroCv, function (n, x, y) {
+    var band = 1 - Math.min(Math.abs(y - .34 - breath * .06) * 1.9, 1);
+    return (n - .5) * 2.6 + band * (.6 + breath * .04) - .3;
+  }, { speed: 2.4, step: 33, warp: .75, twinkle: .16, cursor: true, tick: function (t) { breath = Math.sin(t * .045); } });
+  if (!RM) {
+    var heroTick = false;
+    addEventListener('scroll', function () { if (heroTick) return; heroTick = true; requestAnimationFrame(function () { heroTick = false; var y = Math.min(scrollY, innerHeight); heroCv.style.transform = 'translate3d(0,' + (y * .35).toFixed(1) + 'px,0) scale(' + (1 + y / innerHeight * .08).toFixed(4) + ')'; }); }, { passive: true });
+  }
 
   // waitlist: the same field, but light rises from below as you scroll and the dots warm from night-blue to dawn-orange
   var dawnField = new Field(d.getElementById('dawnField'), function (n, x, y, p) {
