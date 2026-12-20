@@ -196,7 +196,7 @@ details p{padding:0 0 20px;max-width:60ch}
 
 /* footer: same framed grid as the content, wordmark in halftone chrome */
 footer{color:var(--ink);padding:0 0 22px}
-.fgrid{max-width:1280px;margin:0 auto;display:grid;background:rgba(236,237,239,.9);grid-template-columns:1.4fr 1fr 1fr;border:1px solid var(--rule);border-top:0}
+.fgrid{max-width:1280px;margin:0 auto;display:grid;background:rgba(236,237,239,.9);grid-template-columns:1.4fr 1fr 1fr 1fr;border:1px solid var(--rule);border-top:0}
 .fgrid > div{padding:26px 28px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
 .fgrid > div + div{border-left:1px solid var(--rule)}
 .fgrid p{font-size:17px;color:var(--ink);max-width:30ch;line-height:1.4}
@@ -204,9 +204,28 @@ footer{color:var(--ink);padding:0 0 22px}
 .fgrid a.u:hover{background-size:0 1px;background-position:100% 100%}
 .fgrid .mono{color:var(--mute)}
 .fgrid .sig{display:flex;align-items:center;gap:10px}
+.fgrid ul{display:grid;gap:8px}
+.fgrid ul a{font-size:15px;opacity:.85}.fgrid ul a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
 .bigmark{max-width:1280px;margin:0 auto;background:rgba(236,237,239,.9);border:1px solid var(--rule);border-top:0;padding:clamp(20px,3vw,40px) clamp(16px,3vw,40px)}
 .bigmark svg{display:block;width:100%;height:auto}
 .legal{max-width:1280px;margin:16px auto 0;padding:0 var(--gut);font-size:12px;color:var(--mute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* pages: menu for phones, current page, dark button */
+.nav .right{display:flex;align-items:center;gap:10px}
+.nav .links a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.mm{display:none;position:relative;border:0!important}
+.mm summary.pill{padding:0 16px;font-size:11px;font-weight:400;color:inherit}
+.mm summary.pill::after{content:none}
+.mm nav{position:absolute;right:0;top:46px;min-width:200px;display:grid;padding:8px;border-radius:16px;background:rgba(10,10,12,.94);color:var(--w);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.mm nav a{padding:12px 14px;border-radius:10px;font-size:16px}
+.mm nav a:hover{background:rgba(243,244,246,.08)}
+.btn-k{background:var(--ink);color:var(--w)}
+.btn-k:hover{transform:translateY(-1px)}
+.ghost{font-size:15px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:2px;transition:background-size .5s var(--ease)}
+.ghost:hover{background-size:0 1px;background-position:100% 100%}
+.endcta{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap}
+.endcta h2{font-weight:500;font-size:clamp(40px,5.4vw,80px);line-height:1;letter-spacing:-.05em}
+.endcta .days{background:linear-gradient(100deg,#FFB08F 0%,#E65B43 45%,#FFC9AE 70%,#E65B43 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 7s linear infinite}
 
 /* liquid chrome backdrop for the light sections: soft, low contrast, drifts with scroll */
 .liquid{position:fixed;left:0;right:0;top:-12vh;height:124vh;z-index:-1;pointer-events:none;background:var(--light);overflow:hidden}
@@ -228,6 +247,7 @@ footer{color:var(--ink);padding:0 0 22px}
 }
 @media (max-width:900px){
   .nav .links{display:none}
+  .mm{display:block}
   .split{grid-template-columns:1fr}
   .grid3{grid-template-columns:1fr}
   .cell{min-height:0}
@@ -238,6 +258,7 @@ footer{color:var(--ink);padding:0 0 22px}
   .fgrid > div{min-height:0}
 }
 @media (max-width:560px){
+  .nav .right > .pill{display:none}
   .row2{grid-template-columns:1fr}
   .dawn h2{font-size:clamp(44px,12.5vw,60px)}
   .dawn .lead{font-size:16px}
@@ -269,8 +290,8 @@ footer{color:var(--ink);padding:0 0 22px}
 
   <div class="in">
     <a href="#top" aria-label="Heath, back to top"><svg class="mark"><use href="#wm"/></svg></a>
-    <nav class="links" aria-label="Sections"><a href="#what">What is Heath</a><a href="#problems">The problems</a><a href="#how">How it works</a><a href="#research">Research</a></nav>
-    <a href="#join" class="pill">Join the waitlist</a>
+    <nav class="links" aria-label="Main"><a href="#problems">The problem</a><a href="#how">How it works</a><a href="#research">Research</a><a href="agent.html">Agent</a><a href="about.html">About</a></nav>
+    <div class="right"><a href="#join" class="pill">Join the waitlist</a><details class="mm"><summary class="pill" aria-label="Menu">Menu</summary><nav aria-label="Menu"><a href="./">Home</a><a href="agent.html">Agent</a><a href="about.html">About</a><a href="#research">Research</a><a href="#join">Join the waitlist</a></nav></details></div>
   </div>
 </header>
 
@@ -299,13 +320,13 @@ footer{color:var(--ink);padding:0 0 22px}
 
   <!-- 2. What Heath is, in one statement -->
   <section class="block statement" id="what" aria-label="What is Heath">
-    <p id="stmt">At Heath, we're building a wearable that listens to your brain through the night and answers with quiet, precisely timed sound, so you fall asleep faster, stay asleep, and wake up restored.</p>
+    <p id="stmt">Heath listens to your brain through the night and answers with quiet, precisely timed sound. Fall asleep faster. Stay asleep. Wake up restored.</p>
   </section>
 
   <!-- 3. The problems -->
   <section id="problems" aria-labelledby="pTitle">
     <div class="block" style="border-bottom:0;padding-bottom:40px">
-      <div class="probhead sc"><h2 id="pTitle">The problem</h2><p>Sleep breaks in three places. Heath is built for each one.</p></div>
+      <div class="probhead sc"><h2 id="pTitle">The problem</h2><p>Sleep breaks in three places. Heath targets each one.</p></div>
     </div>
     <div class="grid3">
       <article class="cell sc">
@@ -338,9 +359,10 @@ footer{color:var(--ink);padding:0 0 22px}
         <p>A sleep tracker tells you how you slept, <strong>after the night is over.</strong> Heath works <strong>during</strong> it.</p>
         <ol class="steps" style="margin-top:28px">
           <li><span class="mono">01</span><div><h3>It reads your brain.</h3><p>A thin, dry wearable records your brain waves (EEG) all night.</p></div></li>
-          <li><span class="mono">02</span><div><h3>It responds at the right moment.</h3><p>When your brain reaches a moment where sound can help, Heath plays a quiet tone. The rest of the night, it stays silent.</p></div></li>
+          <li><span class="mono">02</span><div><h3>It responds at the right moment.</h3><p>Quiet sound only when your brain reaches a moment it can help. Silence the rest of the night.</p></div></li>
           <li><span class="mono">03</span><div><h3>It learns what works for you.</h3><p>Night after night, it keeps what helps you and drops what doesn't.</p></div></li>
         </ol>
+        <p style="margin-top:24px"><a href="agent.html" class="ghost" style="color:var(--ink)">Inside the agent: the three modes and the science →</a></p>
       </div>
     </div>
   </section>
@@ -350,7 +372,7 @@ footer{color:var(--ink);padding:0 0 22px}
     <div class="split">
       <div class="sc"><h2 id="rTitle">The research</h2></div>
       <div class="body">
-        <p>Heath is built on published sleep science. These studies tested the science, not Heath itself: they explain the design, they are not proof that Heath works.</p>
+        <p>Heath is built on published sleep science. These studies tested the method, not Heath: they explain the design, not proof that Heath works.</p>
         <ol class="papers">
           <li><a class="paper" href="https://scholar.google.com/scholar?q=Bressler+2024+Scientific+Reports+alpha+auditory+stimulation+sleep+onset" target="_blank" rel="noopener"><span><h3><span class="dot" style="background:var(--p1)"></span>Alpha-timed sound speeds up falling asleep</h3><span class="who">Bressler et al. · Scientific Reports · 2024 · RCT</span></span><span class="res">10.5 min faster than sham, in 21 adults who usually took 30+ min</span><span class="go">Read ↗</span></a></li>
           <li><a class="paper" href="https://scholar.google.com/scholar?q=Hebron+2024+PLoS+Biology+alpha+phase+auditory+stimulation+sleep" target="_blank" rel="noopener"><span><h3><span class="dot" style="background:var(--p1)"></span>Timing matters: the wrong moment slows sleep</h3><span class="who">Hebron et al. · PLoS Biology · 2024</span></span><span class="res">The phase of the brain rhythm decides which way the effect goes</span><span class="go">Read ↗</span></a></li>
@@ -416,6 +438,7 @@ footer{color:var(--ink);padding:0 0 22px}
 <footer>
   <div class="fgrid">
     <div><p>Building the first wearable that responds to your brain while you sleep.</p><span class="mono">In development · Not a medical device</span></div>
+    <div><span class="mono">Explore</span><ul><li><a href="./">Home</a></li><li><a href="agent.html">The agent</a></li><li><a href="about.html">About</a></li><li><a href="#research">Research</a></li></ul></div>
     <div><span class="mono">Stay close</span><a href="#join" class="u">Join the waitlist →</a></div>
     <div><span class="mono">Heath</span><span class="sig mono" style="color:var(--ink)">Sleep, unbroken. <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></span></div>
   </div>
@@ -593,6 +616,9 @@ footer{color:var(--ink);padding:0 0 22px}
   });
   if (location.hash === '#join') setTimeout(goJoin, 60);
 
+
+  // phone menu closes after a tap
+  d.querySelectorAll(".mm nav a").forEach(function (a) { a.addEventListener("click", function () { a.closest(".mm").open = false; }); });
 
   /* ---------- waitlist form ---------- */
   var form = d.getElementById('wl'), st = d.getElementById('st'), btn = d.getElementById('wlBtn');
