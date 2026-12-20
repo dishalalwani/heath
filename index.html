@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@200..600&family=Geist+Mono:wght@400&family=Hanken+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 
 <script type="application/ld+json">
 {
@@ -238,6 +238,63 @@ footer{color:var(--ink);padding:0 0 22px}
 .split h2,.probhead h2{border-bottom:0!important;position:relative;letter-spacing:calc(-.03em + (1 - var(--v,1)) * .07em);transition:letter-spacing .8s cubic-bezier(.2,.7,.2,1)}
 .split h2::after,.probhead h2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);transform-origin:left;transform:scaleX(var(--v,1));transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 
+/* ---------- text sections: Geist, a precise grotesque; brain-wave symbols in mono ---------- */
+.frame,footer{font-family:"Geist","Hanken Grotesk",Helvetica,Arial,sans-serif;font-feature-settings:"ss01","tnum";font-optical-sizing:auto}
+.frame h2,.frame h3,.frame .stat,.statement p,.fname,.endcta h2{font-family:"Geist","Hanken Grotesk",sans-serif}
+.frame .mono,footer .mono{font-family:"Geist Mono","JetBrains Mono",ui-monospace,monospace}
+.var{font:400 .95em/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:0;color:var(--ink);display:inline-block;min-width:1.2em}
+.frame .mono .var{color:var(--ink);margin-right:2px;font-size:14px;text-transform:none;vertical-align:-1px}
+.statement p.kicker{font:400 11px/1.4 "Geist Mono","JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:26px;display:flex;align-items:center;gap:10px;max-width:none}
+.kicker .var{color:var(--sig);font-size:13px}
+.statement p#stmt{font-weight:300;font-size:clamp(30px,3.9vw,56px);line-height:1.12;letter-spacing:-.035em;max-width:24ch}
+.split h2,.probhead h2{font-weight:300!important;letter-spacing:-.04em}
+.probhead .hint{display:block;margin-top:6px;color:var(--mute);font-size:14px}
+@media (hover:none){.probhead .hint{display:none}}
+
+/* problem cards: a live trace of the rhythm, and where Heath would play sound */
+.cell{cursor:default;outline:none;transition:background .5s var(--ease)}
+.cell h3{font-weight:400;font-size:clamp(26px,2.3vw,34px);letter-spacing:-.035em;line-height:1.05}
+.cell .stat{font-weight:200;letter-spacing:-.065em}
+.wv{width:100%;height:64px;margin-top:22px;overflow:visible}
+.wv .ln{fill:none;stroke:var(--ink);stroke-width:1.3;opacity:.35;transition:opacity .5s;vector-effect:non-scaling-stroke}
+.wv .mk circle{fill:var(--sig);opacity:0;transition:opacity .35s}
+.cell .fix{transition:color .5s}
+.cell .fix b{transition:color .5s}
+.cell.on{background:rgba(255,255,255,.38)}
+.cell.on .wv .ln{opacity:.85}
+.cell.on .wv .mk circle{opacity:1}
+.cell.on .fix{color:var(--ink)}
+.cell.on .fix b{color:var(--sig)}
+@media (hover:none){.cell .wv .ln{opacity:.7}.cell .wv .mk circle{opacity:1}}
+
+/* how it works: three lines that open */
+.lede2{font-size:clamp(22px,2vw,28px);line-height:1.25;letter-spacing:-.02em;color:var(--soft);max-width:30ch}
+.lede2 strong{color:var(--ink);font-weight:500}
+.loop{margin-top:30px;border-top:1px solid var(--rule)}
+.loop li{border-bottom:1px solid var(--rule)}
+.loop button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:baseline;padding:22px 0;column-gap:12px}
+.loop button:focus-visible{outline:2px solid var(--sig);outline-offset:4px}
+.loop .var{color:var(--mute);font-size:12px}
+.loop b{font-weight:300;font-size:clamp(34px,3.6vw,54px);letter-spacing:-.05em;line-height:1;color:var(--ink);transition:letter-spacing .6s var(--ease),color .4s}
+.loop em{grid-column:2;font-style:normal;color:var(--soft);font-size:17px;max-width:44ch;display:block;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--ease),opacity .5s,margin .6s var(--ease)}
+.loop li.on em{max-height:6em;opacity:1;margin-top:10px}
+.loop li:not(.on) b{color:rgba(14,15,18,.32)}
+.loop li:not(.on):hover b{color:var(--ink);letter-spacing:-.035em}
+.loop li.on .var{color:var(--sig)}
+
+/* research filters */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chips button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);font:400 13px/1 "Geist",sans-serif;color:var(--soft);transition:background .3s,color .3s,border-color .3s}
+.chips button:hover{border-color:var(--ink);color:var(--ink)}
+.chips button.on{background:var(--ink);border-color:var(--ink);color:var(--w)}
+.chips button.on .var{color:var(--w)}
+.chips button:focus-visible{outline:2px solid var(--sig);outline-offset:3px}
+.papers li{transition:opacity .4s var(--ease)}
+.papers li.off{display:none}
+.paper h3{font-weight:500;letter-spacing:-.01em}
+.paper .num{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:.92em;color:var(--ink);letter-spacing:-.02em}
+summary{font-weight:400!important;letter-spacing:-.015em}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -347,32 +404,36 @@ HeathTexture(document.getElementById('lqc'));
 
   <!-- 2. What Heath is, in one statement -->
   <section class="block statement" id="what" aria-label="What is Heath">
-    <p id="stmt">Heath listens to your brain through the night and answers with quiet, precisely timed sound. Fall asleep faster. Stay asleep. Wake up restored.</p>
+    <p class="kicker mono"><span class="var">Δt</span> The whole idea</p>
+    <p id="stmt">Sound can deepen sleep or break it. The difference is timing, down to a fraction of a second. Heath listens to your brain and only speaks when it helps.</p>
   </section>
 
   <!-- 3. The problems -->
   <section id="problems" aria-labelledby="pTitle">
     <div class="block" style="border-bottom:0;padding-bottom:40px">
-      <div class="probhead sc"><h2 id="pTitle">The problem</h2><p>Sleep breaks in three places. Heath targets each one.</p></div>
+      <div class="probhead sc"><h2 id="pTitle">Three ways a night breaks</h2><p>Each one shows up in your brain waves first. <span class="hint">Hover a card to see where Heath steps in.</span></p></div>
     </div>
     <div class="grid3">
-      <article class="cell sc">
-        <span class="mono"><i style="background:var(--p1)"></i>01 · Falling asleep</span>
-        <h3>You lie awake, waiting for sleep.</h3>
-        <p class="stat chrome">15%</p><p class="of">of US adults take too long to fall asleep.</p>
-        <p class="fix"><b>How Heath helps</b>As you drift off, quiet sound timed to your brain's alpha rhythm.</p>
+      <article class="cell sc" tabindex="0" data-wave="alpha">
+        <span class="mono"><i style="background:var(--p1)"></i><span class="var">α</span> Falling asleep</span>
+        <h3>You lie awake.</h3>
+        <p class="stat chrome" data-n="15">15%</p><p class="of">of US adults take too long to fall asleep.</p>
+        <svg class="wv" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"><path class="ln"/><g class="mk"></g></svg>
+        <p class="fix"><b>Heath</b>Quiet pulses locked to your alpha rhythm, the 8–12 Hz hum of a mind that won't switch off.</p>
       </article>
-      <article class="cell sc">
-        <span class="mono"><i style="background:var(--p2)"></i>02 · Staying asleep</span>
-        <h3>You wake in the night, and the night breaks.</h3>
-        <p class="stat chrome">18%</p><p class="of">of US adults can't stay asleep.</p>
-        <p class="fix"><b>How Heath helps</b>Watches for the fragile moments before you wake, and steps in quietly.</p>
+      <article class="cell sc" tabindex="0" data-wave="arousal">
+        <span class="mono"><i style="background:var(--p2)"></i><span class="var">Δ</span> Staying asleep</span>
+        <h3>You wake in the night.</h3>
+        <p class="stat chrome" data-n="18">18%</p><p class="of">of US adults can't stay asleep.</p>
+        <svg class="wv" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"><path class="ln"/><g class="mk"></g></svg>
+        <p class="fix"><b>Heath</b>Watches for the fragile seconds before you stir and tries a quiet answer. If you wake, it helps you back.</p>
       </article>
-      <article class="cell sc">
-        <span class="mono"><i style="background:var(--p3)"></i>03 · Waking restored</span>
-        <h3>You sleep the hours, but wake up tired.</h3>
-        <p class="stat chrome">45%</p><p class="of">of US adults don't wake up feeling rested.</p>
-        <p class="fix"><b>How Heath helps</b>Times sound to your deep-sleep brain waves to help make them stronger.</p>
+      <article class="cell sc" tabindex="0" data-wave="slow">
+        <span class="mono"><i style="background:var(--p3)"></i><span class="var">δ</span> Waking rested</span>
+        <h3>You wake up tired.</h3>
+        <p class="stat chrome" data-n="45">45%</p><p class="of">of US adults don't wake up feeling rested.</p>
+        <svg class="wv" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"><path class="ln"/><g class="mk"></g></svg>
+        <p class="fix"><b>Heath</b>Soft sound on the rising edge of each slow wave, the moment research says it strengthens them.</p>
       </article>
     </div>
     <p class="src">US adults, most days or every day. NCHS Data Brief 559, NHIS 2024.</p>
@@ -383,13 +444,13 @@ HeathTexture(document.getElementById('lqc'));
     <div class="split">
       <div class="sc"><h2 id="hTitle">How it works</h2></div>
       <div class="body">
-        <p>A sleep tracker tells you how you slept, <strong>after the night is over.</strong> Heath works <strong>during</strong> it.</p>
-        <ol class="steps" style="margin-top:28px">
-          <li><span class="mono">01</span><div><h3>It reads your brain.</h3><p>A thin, dry wearable records your brain waves (EEG) all night.</p></div></li>
-          <li><span class="mono">02</span><div><h3>It responds at the right moment.</h3><p>Quiet sound only when your brain reaches a moment it can help. Silence the rest of the night.</p></div></li>
-          <li><span class="mono">03</span><div><h3>It learns what works for you.</h3><p>Night after night, it keeps what helps you and drops what doesn't.</p></div></li>
+        <p class="lede2">A tracker reports on last night. <strong>Heath works on tonight.</strong></p>
+        <ol class="loop" id="loopList">
+          <li class="on"><button type="button" aria-expanded="true"><span class="var">01</span><b>Read</b><em>EEG, all night, from a thin, dry wearable.</em></button></li>
+          <li><button type="button" aria-expanded="false"><span class="var">02</span><b>Time</b><em>Sound lands on the right phase of the wave. The rest of the night, silence.</em></button></li>
+          <li><button type="button" aria-expanded="false"><span class="var">03</span><b>Learn</b><em>Every night is a quiet test against doing nothing. What doesn't help you, it drops.</em></button></li>
         </ol>
-        <p style="margin-top:24px"><a href="agent.html" class="ghost" style="color:var(--ink)">Inside the agent: the three modes and the science →</a></p>
+        <p style="margin-top:26px"><a href="agent.html" class="ghost" style="color:var(--ink)">Inside the agent: three modes, and the science →</a></p>
       </div>
     </div>
   </section>
@@ -399,18 +460,25 @@ HeathTexture(document.getElementById('lqc'));
     <div class="split">
       <div class="sc"><h2 id="rTitle">The research</h2></div>
       <div class="body">
-        <p>Heath is built on published sleep science. These studies tested the method, not Heath: they explain the design, not proof that Heath works.</p>
+        <p>Heath stands on published sleep science. These studies tested the method, not Heath.</p>
+        <div class="chips" role="group" aria-label="Filter studies">
+          <button type="button" class="on" data-f="all">All</button>
+          <button type="button" data-f="1"><span class="var">α</span> Falling asleep</button>
+          <button type="button" data-f="2"><span class="var">Δ</span> Staying asleep</button>
+          <button type="button" data-f="3"><span class="var">δ</span> Deep sleep</button>
+          <button type="button" data-f="w">Wearable</button>
+        </div>
         <ol class="papers">
-          <li><a class="paper" href="https://scholar.google.com/scholar?q=Bressler+2024+Scientific+Reports+alpha+auditory+stimulation+sleep+onset" target="_blank" rel="noopener"><span><h3><span class="dot" style="background:var(--p1)"></span>Alpha-timed sound speeds up falling asleep</h3><span class="who">Bressler et al. · Scientific Reports · 2024 · RCT</span></span><span class="res">10.5 min faster than sham, in 21 adults who usually took 30+ min</span><span class="go">Read ↗</span></a></li>
-          <li><a class="paper" href="https://scholar.google.com/scholar?q=Hebron+2024+PLoS+Biology+alpha+phase+auditory+stimulation+sleep" target="_blank" rel="noopener"><span><h3><span class="dot" style="background:var(--p1)"></span>Timing matters: the wrong moment slows sleep</h3><span class="who">Hebron et al. · PLoS Biology · 2024</span></span><span class="res">The phase of the brain rhythm decides which way the effect goes</span><span class="go">Read ↗</span></a></li>
-          <li><a class="paper" href="https://scholar.google.com/scholar?q=Dimitriades+2026+Scientific+Reports+arousal+sleep+infraslow" target="_blank" rel="noopener"><span><h3><span class="dot" style="background:var(--p2)"></span>Sleep has fragile moments on a ~50-second rhythm</h3><span class="who">Dimitriades et al. · Scientific Reports · 2026</span></span><span class="res">154 people</span><span class="go">Read ↗</span></a></li>
-          <li><a class="paper" href="https://scholar.google.com/scholar?q=Sforza+2000+Clinical+Neurophysiology+cardiac+activation+during+arousal+in+humans" target="_blank" rel="noopener"><span><h3><span class="dot" style="background:var(--p2)"></span>Heart rate rises before you stir</h3><span class="who">Sforza et al. · Clinical Neurophysiology · 2000</span></span><span class="res">27 people</span><span class="go">Read ↗</span></a></li>
-          <li><a class="paper" href="https://scholar.google.com/scholar?q=Ngo+2013+Neuron+auditory+closed-loop+stimulation+of+the+sleep+slow+oscillation+enhances+memory" target="_blank" rel="noopener"><span><h3><span class="dot" style="background:var(--p3)"></span>Timed sound strengthens deep-sleep brain waves</h3><span class="who">Ngo et al. · Neuron · 2013; Diep et al. · 2021</span></span><span class="res">+7% on average, +18–22% in people who respond</span><span class="go">Read ↗</span></a></li>
-          <li><a class="paper" href="https://scholar.google.com/scholar?q=Grimaldi+2019+Sleep+strengthening+sleep+autonomic+interaction+acoustic+enhancement+slow+oscillations" target="_blank" rel="noopener"><span><h3><span class="dot" style="background:var(--p3)"></span>It also raises heart-rate variability in deep sleep</h3><span class="who">Grimaldi et al. · Sleep · 2019; Huwiler et al. · 2022</span></span><span class="res">4 of 5 studies positive</span><span class="go">Read ↗</span></a></li>
-          <li><a class="paper" href="https://scholar.google.com/scholar?q=Stanyer+2022+acoustic+stimulation+slow+wave+sleep+systematic+review+meta-analysis" target="_blank" rel="noopener"><span><h3><span class="dot" style="background:var(--p3)"></span>It doesn't add extra deep-sleep minutes</h3><span class="who">Stanyer et al. · 2022 · review of 16 studies</span></span><span class="res">An honest limit that shaped Heath's design</span><span class="go">Read ↗</span></a></li>
-          <li><a class="paper" href="https://scholar.google.com/scholar?q=Mikkelsen+2019+Scientific+Reports+accurate+whole-night+sleep+monitoring+dry-contact+ear-EEG" target="_blank" rel="noopener"><span><h3><span class="dot" style="background:var(--ink)"></span>A dry wearable can read sleep all night</h3><span class="who">Mikkelsen et al. · Scientific Reports · 2019</span></span><span class="res">Close agreement with lab sleep scoring (κ 0.73), 80 nights</span><span class="go">Read ↗</span></a></li>
+          <li data-k="1"><a class="paper" href="https://scholar.google.com/scholar?q=Bressler+2024+Scientific+Reports+alpha+auditory+stimulation+sleep+onset" target="_blank" rel="noopener"><span><h3><span class="dot" style="background:var(--p1)"></span>Alpha-timed sound helps people fall asleep faster</h3><span class="who">Bressler et al. · Scientific Reports · 2024 · RCT</span></span><span class="res"><b class="num">−10.5 min</b> vs sham, in 21 adults who usually took 30+ min</span><span class="go">Read ↗</span></a></li>
+          <li data-k="1"><a class="paper" href="https://scholar.google.com/scholar?q=Hebron+2024+PLoS+Biology+alpha+phase+auditory+stimulation+sleep" target="_blank" rel="noopener"><span><h3><span class="dot" style="background:var(--p1)"></span>At the wrong moment, the same sound slows sleep</h3><span class="who">Hebron et al. · PLoS Biology · 2024</span></span><span class="res">The phase of the rhythm decides which way it goes</span><span class="go">Read ↗</span></a></li>
+          <li data-k="2"><a class="paper" href="https://scholar.google.com/scholar?q=Dimitriades+2026+Scientific+Reports+arousal+sleep+infraslow" target="_blank" rel="noopener"><span><h3><span class="dot" style="background:var(--p2)"></span>Sleep turns fragile on a roughly 50-second rhythm</h3><span class="who">Dimitriades et al. · Scientific Reports · 2026</span></span><span class="res"><b class="num">~50 s</b> cycle, seen in 154 people</span><span class="go">Read ↗</span></a></li>
+          <li data-k="2"><a class="paper" href="https://scholar.google.com/scholar?q=Sforza+2000+Clinical+Neurophysiology+cardiac+activation+during+arousal+in+humans" target="_blank" rel="noopener"><span><h3><span class="dot" style="background:var(--p2)"></span>Your heart speeds up before you stir</h3><span class="who">Sforza et al. · Clinical Neurophysiology · 2000</span></span><span class="res">27 people</span><span class="go">Read ↗</span></a></li>
+          <li data-k="3"><a class="paper" href="https://scholar.google.com/scholar?q=Ngo+2013+Neuron+auditory+closed-loop+stimulation+of+the+sleep+slow+oscillation+enhances+memory" target="_blank" rel="noopener"><span><h3><span class="dot" style="background:var(--p3)"></span>Timed sound strengthens deep-sleep waves</h3><span class="who">Ngo et al. · Neuron · 2013; Diep et al. · 2021</span></span><span class="res"><b class="num">+18–22%</b> in people who respond, +7% on average</span><span class="go">Read ↗</span></a></li>
+          <li data-k="3"><a class="paper" href="https://scholar.google.com/scholar?q=Grimaldi+2019+Sleep+strengthening+sleep+autonomic+interaction+acoustic+enhancement+slow+oscillations" target="_blank" rel="noopener"><span><h3><span class="dot" style="background:var(--p3)"></span>It also lifts heart-rate variability in deep sleep</h3><span class="who">Grimaldi et al. · Sleep · 2019; Huwiler et al. · 2022</span></span><span class="res">4 of 5 studies positive</span><span class="go">Read ↗</span></a></li>
+          <li data-k="3"><a class="paper" href="https://scholar.google.com/scholar?q=Stanyer+2022+acoustic+stimulation+slow+wave+sleep+systematic+review+meta-analysis" target="_blank" rel="noopener"><span><h3><span class="dot" style="background:var(--p3)"></span>It doesn't add deep-sleep minutes</h3><span class="who">Stanyer et al. · 2022 · review of 16 studies</span></span><span class="res">A real limit, and it shaped the design</span><span class="go">Read ↗</span></a></li>
+          <li data-k="w"><a class="paper" href="https://scholar.google.com/scholar?q=Mikkelsen+2019+Scientific+Reports+accurate+whole-night+sleep+monitoring+dry-contact+ear-EEG" target="_blank" rel="noopener"><span><h3><span class="dot" style="background:var(--ink)"></span>A dry wearable can read sleep all night</h3><span class="who">Mikkelsen et al. · Scientific Reports · 2019</span></span><span class="res">Close to lab scoring (<b class="num">κ 0.73</b>), 80 nights</span><span class="go">Read ↗</span></a></li>
         </ol>
-        <p class="note"><strong>Still being tested by Heath:</strong> alpha-timed sound in people who sleep reasonably well (first human study, against sham, about 20 people), and forecasting wake-ups 30–60 seconds ahead, which no published model does yet.</p>
+        <p class="note"><strong>Still open, and Heath is testing it:</strong> alpha-timed sound in people who sleep reasonably well (first study vs sham, about 20 people), and forecasting wake-ups 30–60 seconds ahead, which no published model does yet.</p>
       </div>
     </div>
   </section>
@@ -451,10 +519,10 @@ HeathTexture(document.getElementById('lqc'));
     <div class="split">
       <div class="sc"><h2 id="fTitle">Questions</h2></div>
       <div class="body">
-        <details open><summary>What is Heath?</summary><p>Heath is a sleep wearable in development. It reads your brain waves through the night and plays quiet, precisely timed sound only at the moments research suggests it can help: to fall asleep faster, stay asleep and wake up restored. The rest of the night it stays silent, and over time it learns what works for you.</p></details>
-        <details><summary>Which sleep problems does Heath address?</summary><p>Three: taking too long to fall asleep, waking up in the night, and not waking up feeling rested. In the US, 15%, 18% and 45% of adults report these (NCHS Data Brief 559, NHIS 2024).</p></details>
-        <details><summary>How is it different from a sleep tracker?</summary><p>A tracker tells you how you slept, after the night is over. Heath is designed to act during the night, responding to your brain in real time.</p></details>
-        <details><summary>Is Heath available?</summary><p>Not yet. Heath is in development and is not a medical device. Join the waitlist to hear first when it's ready.</p></details>
+        <details open><summary>What is Heath?</summary><p>A sleep wearable in development. It reads your brain waves through the night and plays quiet sound only at the moments research says it can help. The rest of the night it stays silent, and over time it learns what works for you.</p></details>
+        <details><summary>What does it help with?</summary><p>Falling asleep, staying asleep, and waking up rested. In the US, 15%, 18% and 45% of adults struggle with each (NCHS Data Brief 559, NHIS 2024).</p></details>
+        <details><summary>How is it different from a sleep tracker?</summary><p>A tracker tells you how you slept once the night is over. Heath acts during the night, in step with your brain.</p></details>
+        <details><summary>Can I buy it?</summary><p>Not yet. Heath is in development and is not a medical device. Join the waitlist to hear first.</p></details>
       </div>
     </div>
   </section>
@@ -646,6 +714,78 @@ HeathTexture(document.getElementById('lqc'));
 
   // phone menu closes after a tap
   d.querySelectorAll(".mm nav a").forEach(function (a) { a.addEventListener("click", function () { a.closest(".mm").open = false; }); });
+
+
+  /* ---------- text sections: live brain-wave traces, count-ups, the loop, research filters ---------- */
+  (function () {
+    var FINE = matchMedia('(hover: hover)').matches;
+    var cells = d.querySelectorAll('.cell[data-wave]'), NS = 'http://www.w3.org/2000/svg';
+    // y(x, t) for each rhythm in a 300 x 64 box. Markers sit where Heath would play sound.
+    var WAVES = {
+      alpha: { y: function (x, t) { var env = .55 + .45 * Math.sin(x / 60 + t * .7); return 32 - 15 * env * Math.sin(x * .27 - t * 6); },
+               marks: function (t) { var out = []; for (var k = 0; k < 12; k++) { var x = (Math.PI / 2 + t * 6 + k * 2 * Math.PI) / .27; if (x > 6 && x < 294) out.push(x); } return out; } },
+      arousal: { y: function (x, t) { var s = (x + t * 40) % 300, burst = Math.exp(-Math.pow((s - 220) / 9, 2)); return 34 - 4 * Math.sin(x * .5 + t * 3) - 3 * Math.sin(x * 1.3 - t * 5) - 24 * burst * Math.sin(x * 1.9); },
+                 marks: function (t) { var x = (180 - t * 40) % 300; if (x < 0) x += 300; return x > 6 && x < 294 ? [x] : []; } },
+      slow: { y: function (x, t) { return 32 - 22 * Math.sin(x * .045 - t * 1.6); },
+              marks: function (t) { var out = []; for (var k = -1; k < 4; k++) { var x = (-.55 + t * 1.6 + k * 2 * Math.PI) / .045; if (x > 6 && x < 294) out.push(x); } return out; } }
+    };
+    var live = [];
+    cells.forEach(function (c) {
+      var W = WAVES[c.dataset.wave], ln = c.querySelector('.ln'), mk = c.querySelector('.mk'), dots = [];
+      for (var k = 0; k < 12; k++) { var ci = d.createElementNS(NS, 'circle'); ci.setAttribute('r', 2.6); mk.appendChild(ci); dots.push(ci); }
+      var item = { c: c, vis: false, draw: function (t) {
+        var p = ''; for (var x = 0; x <= 300; x += 3) p += (x ? 'L' : 'M') + x + ' ' + W.y(x, t).toFixed(1);
+        ln.setAttribute('d', p);
+        var xs = W.marks(t);
+        dots.forEach(function (ci, i) { if (i < xs.length) { ci.setAttribute('cx', xs[i].toFixed(1)); ci.setAttribute('cy', W.y(xs[i], t).toFixed(1)); ci.style.display = ''; } else ci.style.display = 'none'; });
+      } };
+      item.draw(0); live.push(item);
+      function on() { cells.forEach(function (o) { o.classList.toggle('on', o === c); }); }
+      if (FINE) { c.addEventListener('mouseenter', on); c.addEventListener('mouseleave', function () { c.classList.remove('on'); }); }
+      c.addEventListener('focus', on); c.addEventListener('blur', function () { c.classList.remove('on'); });
+      c.addEventListener('click', on);
+    });
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { live.forEach(function (it) { if (it.c === e.target) it.vis = e.isIntersecting; }); }); });
+      live.forEach(function (it) { io.observe(it.c); });
+    }
+    if (!RM) {
+      var t0 = performance.now(), lastW = 0;
+      (function tick(now) { if (now - lastW > 33) { lastW = now; var t = (now - t0) / 1000; live.forEach(function (it) { if (it.vis) it.draw(it.c.classList.contains('on') ? t : t * .45); }); } requestAnimationFrame(tick); })(t0);
+    }
+
+    // the three numbers count up the first time they come into view (the real figure shows until then)
+    var stats = Array.prototype.slice.call(d.querySelectorAll('.stat[data-n]'));
+    function countCheck() {
+      if (RM) return;
+      stats = stats.filter(function (s) {
+        var r = s.getBoundingClientRect();
+        if (r.top > innerHeight * .92 || r.bottom < 0) return true;
+        var n = +s.dataset.n, st = performance.now();
+        (function up(now) { var p = Math.min((now - st) / 1300, 1), e = 1 - Math.pow(1 - p, 3); s.textContent = Math.round(n * e) + '%'; if (p < 1) requestAnimationFrame(up); })(st);
+        return false;
+      });
+    }
+    addEventListener('scroll', countCheck, { passive: true });
+    countCheck();
+
+    // how it works: one line open at a time
+    var loopItems = d.querySelectorAll('#loopList li');
+    loopItems.forEach(function (li) {
+      li.querySelector('button').addEventListener('click', function () {
+        loopItems.forEach(function (o) { o.classList.toggle('on', o === li); o.querySelector('button').setAttribute('aria-expanded', o === li); });
+      });
+    });
+
+    // research filters
+    var chips = d.querySelectorAll('.chips button'), papers = d.querySelectorAll('.papers li');
+    chips.forEach(function (b) {
+      b.addEventListener('click', function () {
+        chips.forEach(function (o) { o.classList.toggle('on', o === b); o.setAttribute('aria-pressed', o === b); });
+        papers.forEach(function (li) { li.classList.toggle('off', b.dataset.f !== 'all' && li.dataset.k !== b.dataset.f); });
+      });
+    });
+  })();
 
   /* ---------- waitlist form ---------- */
   var form = d.getElementById('wl'), st = d.getElementById('st'), btn = d.getElementById('wlBtn');
