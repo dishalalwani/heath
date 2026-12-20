@@ -80,7 +80,7 @@ svg,canvas{display:block}
 .field-cv{position:absolute;inset:0;width:100%;height:100%}
 
 /* hero */
-.hero{position:relative;height:100svh;min-height:560px;background:var(--dark);color:var(--w);overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;background:var(--dark);color:var(--w);overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
 .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 52%,rgba(6,6,7,.72),rgba(6,6,7,0) 70%);pointer-events:none}
 .hero .copy{position:relative;z-index:2;padding:0 var(--gut)}
 .hero h1{font-weight:500;font-size:clamp(54px,8.6vw,128px);line-height:.95;letter-spacing:-.05em}
@@ -159,7 +159,7 @@ svg,canvas{display:block}
 
 /* waitlist: night to dawn, in the same halftone language as the hero */
 .dawn{position:relative;height:240vh;background:var(--dark)}
-.dawn .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--w)}
+.dawn .pin{position:-webkit-sticky;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--w)}
 .dawn .pin::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 40% at 50% 40%,rgba(6,6,7,.7),rgba(6,6,7,0) 72%);pointer-events:none}
 .dawn .txt{position:relative;z-index:2;width:100%;padding:0 var(--gut);transform:translateY(calc((1 - var(--te,0)) * 15vh))}
 .dawn h2{font-weight:500;font-size:clamp(50px,8vw,120px);line-height:1;letter-spacing:-.05em;display:flex;justify-content:center;gap:.24em;flex-wrap:wrap}
@@ -229,7 +229,7 @@ footer{color:var(--ink);padding:0 0 22px}
 
 /* liquid chrome backdrop for the light sections: soft, low contrast, drifts with scroll */
 .liquid{position:fixed;left:0;right:0;top:-12vh;height:124vh;z-index:-1;pointer-events:none;background:var(--light);overflow:hidden}
-.liquid svg{width:100%;height:100%;opacity:.3;transform:translate3d(0,var(--ly,0),0) scale(1.06);will-change:transform}
+.liquid canvas{width:100%;height:100%;object-fit:cover;opacity:.3;transform:translate3d(0,var(--ly,0),0) scale(1.06);will-change:transform}
 
 /* text that moves with the scroll (scrubbed both ways, eased) */
 .sc{opacity:calc(.1 + .9 * var(--v,1));transform:translate3d(0,calc((1 - var(--v,1)) * 46px),0);transition:opacity .5s linear,transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -242,8 +242,8 @@ footer{color:var(--ink);padding:0 0 22px}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .sc,.fadein{opacity:1!important;transform:none!important}
-  .liquid svg{transform:scale(1.06)!important}
-  .dawn{height:auto}.dawn .pin{position:relative;height:auto;min-height:100svh;padding:110px 0}
+  .liquid canvas{transform:scale(1.06)!important}
+  .dawn{height:auto}.dawn .pin{position:relative;height:auto;min-height:100vh;min-height:100svh;padding:110px 0}
 }
 @media (max-width:900px){
   .nav .links{display:none}
@@ -274,17 +274,44 @@ footer{color:var(--ink);padding:0 0 22px}
   <symbol id="wm" viewBox="0 0 454 114"><path fill="currentColor" fill-rule="evenodd" d="M0 0h20v75h42V0h20v114H62V91H20v23H0Z M104 0h66v16h-46v33h42v15h-42v34h48v16h-68Z M182 114L213 0h22l31 114h-20l-7-24h-30l-7 24Z M213 74h22l-11-46Z M278 0h80v16h-30v98h-20V16h-30Z M372 0h20v75h42V0h20v114h-20V91h-42v23h-20Z"/></symbol>
 </svg>
 
-<div class="liquid" aria-hidden="true"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
-  <filter id="lq" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-    <feTurbulence type="fractalNoise" baseFrequency="0.005 0.019" numOctaves="3" seed="4" result="n"/>
-    <feGaussianBlur in="n" stdDeviation="1.1" result="b"/>
-    <feSpecularLighting in="b" surfaceScale="10" specularConstant="1" specularExponent="30" lighting-color="#fff" result="s"><feDistantLight azimuth="225" elevation="62"/></feSpecularLighting>
-    <feDiffuseLighting in="b" surfaceScale="10" diffuseConstant="1" lighting-color="#fff" result="d"><feDistantLight azimuth="225" elevation="72"/></feDiffuseLighting>
-    <feComposite in="s" in2="d" operator="arithmetic" k1="0" k2=".35" k3=".65" k4="0"/>
-    <feComponentTransfer><feFuncR type="linear" slope="1.6" intercept="-.58"/><feFuncG type="linear" slope="1.6" intercept="-.576"/><feFuncB type="linear" slope="1.6" intercept="-.566"/></feComponentTransfer>
-  </filter>
-  <g transform="rotate(-24 800 500)"><rect x="-500" y="-700" width="2600" height="2400" filter="url(#lq)"/></g>
-</svg></div>
+<div class="liquid" aria-hidden="true"><canvas id="lqc"></canvas><script>
+function HeathTexture(cv) {
+  // Paints the liquid-chrome ripple once (same recipe as the old SVG filter: stretched noise, lit like brushed metal), so every browser shows it.
+  var W = 960, H = 600, S = 1600 / W;            // canvas px -> original 1600x1000 units
+  cv.width = W; cv.height = H;
+  function hash(i, j) { var n = (i * 374761393 + j * 668265263 + 4 * 1013904223) | 0; n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967295; }
+  function vn(x, y) {
+    var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+    var a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), e = hash(xi + 1, yi + 1);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + e) * u * v;
+  }
+  var ca = Math.cos(24 * Math.PI / 180), sa = Math.sin(24 * Math.PI / 180), FX = .005 * 1.5, FY = .019 * 1.5;
+  var h = new Float32Array(W * H);
+  for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+    var X = x * S - 800, Y = y * S - 500;
+    var u = X * ca - Y * sa, v = X * sa + Y * ca;      // rotate the pattern by 24 degrees
+    var p = u * FX, q = v * FY;
+    h[y * W + x] = vn(p, q) * .5714 + vn(p * 2, q * 2) * .2857 + vn(p * 4, q * 4) * .1429;
+  }
+  var img = cv.getContext('2d').createImageData(W, H), d = img.data;
+  var az = 225 * Math.PI / 180, e1 = 62 * Math.PI / 180, e2 = 72 * Math.PI / 180;
+  var Ls = [Math.cos(az) * Math.cos(e1), Math.sin(az) * Math.cos(e1), Math.sin(e1)];
+  var Ld = [Math.cos(az) * Math.cos(e2), Math.sin(az) * Math.cos(e2), Math.sin(e2)];
+  var Hx = Ls[0], Hy = Ls[1], Hz = Ls[2] + 1, hl = Math.sqrt(Hx * Hx + Hy * Hy + Hz * Hz); Hx /= hl; Hy /= hl; Hz /= hl;
+  var SS = 10 * (window.HEATH_TEX_GAIN || 1);
+  for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+    var i = y * W + x, xl = x > 0 ? i - 1 : i, xr = x < W - 1 ? i + 1 : i, yu = y > 0 ? i - W : i, yd = y < H - 1 ? i + W : i;
+    var dx = (h[xr] - h[xl]) / ((xr - xl) * S || 1), dy = (h[yd] - h[yu]) / (((yd - yu) / W) * S || 1);
+    var nx = -SS * dx, ny = -SS * dy, nz = 1, nl = Math.sqrt(nx * nx + ny * ny + 1); nx /= nl; ny /= nl; nz /= nl;
+    var spec = Math.pow(Math.max(0, nx * Hx + ny * Hy + nz * Hz), 30);
+    var diff = Math.max(0, nx * Ld[0] + ny * Ld[1] + nz * Ld[2]);
+    var g = (.35 * spec + .65 * diff) * 1.6 - .58 + .3; g = g < 0 ? 0 : g > 1 ? 1 : g;
+    var o = i * 4; d[o] = d[o + 1] = d[o + 2] = Math.round(g * 255); d[o + 3] = 255;
+  }
+  cv.getContext('2d').putImageData(img, 0, 0);
+}
+HeathTexture(document.getElementById('lqc'));
+</script></div>
 
 <header class="nav" id="nav">
 
