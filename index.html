@@ -3,2025 +3,589 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Heath — Sleep, unbroken.</title>
-<meta name="claude:search" content="An immersive, scroll-driven website for Heath, a sleep technology in development that reads EEG through the night and times quiet sound to the brain. Visitors scroll through a particle head and brain, sleep-problem statistics, an interactive night-long hypnogram, research findings and a competitor comparison. Dark, cinematic neurotech look with oversized condensed type and a red-orange signal accent.">
-<meta name="description" content="Heath reads your brain through the night and times quiet sound to the moments that help. Sleep, unbroken.">
+<title>Heath — A wearable that helps your brain sleep through the night</title>
+<meta name="description" content="Heath is a sleep wearable in development. It reads your brain waves while you sleep and plays quiet, precisely timed sound at the moments it can help you fall asleep faster, stay asleep and wake up restored. Join the waitlist.">
+<meta name="claude:search" content="Homepage for Heath, a sleep wearable in development that reads brain waves (EEG) through the night and plays quiet, precisely timed sound to help people fall asleep, stay asleep and wake up restored. Covers what Heath is, the three sleep problems it targets, how it works, the research behind it, a waitlist form (name, email, phone) and an FAQ. Minimal dark and silver design with halftone dot visuals.">
+<meta name="theme-color" content="#060607">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Heath — Sleep, unbroken.">
+<meta property="og:description" content="A wearable that reads your brain while you sleep and plays quiet, timed sound to help you fall asleep, stay asleep and wake up restored.">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "Heath",
+      "slogan": "Sleep, unbroken.",
+      "description": "Heath is building a sleep wearable that reads brain activity (EEG) through the night and plays quiet, precisely timed sound to help people fall asleep faster, stay asleep and wake up restored. Heath is in development and is not a medical device."
+    },
+    {
+      "@type": "WebSite",
+      "name": "Heath",
+      "description": "A wearable that helps your brain sleep through the night. In development."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "What is Heath?", "acceptedAnswer": {"@type": "Answer", "text": "Heath is a sleep wearable in development. It reads your brain waves (EEG) through the night and plays quiet, precisely timed sound only at the moments research suggests it can help: to fall asleep faster, stay asleep and wake up restored. It stays silent the rest of the night and learns what works for each person."}},
+        {"@type": "Question", "name": "Which sleep problems does Heath address?", "acceptedAnswer": {"@type": "Answer", "text": "Three: taking too long to fall asleep, waking up in the night, and not waking up feeling rested. In the US, 15%, 18% and 45% of adults report these respectively (NCHS Data Brief 559, NHIS 2024)."}},
+        {"@type": "Question", "name": "How is Heath different from a sleep tracker?", "acceptedAnswer": {"@type": "Answer", "text": "A sleep tracker tells you how you slept, after the night is over. Heath is designed to act during the night, responding to your brain in real time."}},
+        {"@type": "Question", "name": "Is Heath available?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. Heath is in development and is not a medical device. You can join the waitlist to hear first when it is ready."}}
+      ]
+    }
+  ]
+}
+</script>
+
 <style>
-/* ============ HEATH — design system ============ */
 :root{
-  --black:#09090B; --char:#171414; --ink:#F5F0EA; --grey:#DADCE2; --lav:#B8C8E8; --sig:#E65B43;
-  --mute:rgba(245,240,234,.56); --line:rgba(245,240,234,.14);
-  --f-disp:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
-  --f-body:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
-  --gut:clamp(18px,4vw,64px);
-  --ease:cubic-bezier(.16,1,.3,1);
-  color-scheme:dark;
+  --dark:#060607; --light:#ECEDEF;
+  --ink:#0E0F12; --soft:rgba(14,15,18,.72); --mute:rgba(14,15,18,.5); --rule:rgba(14,15,18,.14);
+  --w:#F3F4F6; --wsoft:rgba(243,244,246,.72); --wmute:rgba(243,244,246,.5); --wrule:rgba(243,244,246,.16);
+  --night:#8FA6D6; --sig:#E65B43;
+  --p1:#C4553A; --p2:#3F59B3; --p3:#8247C2;
+  --chrome:linear-gradient(180deg,#3A3E46 0%,#0B0C0E 38%,#2A2D33 54%,#000 70%,#2E3138 100%);
+  --gut:clamp(20px,4vw,56px);
+  --ease:cubic-bezier(.22,.61,.36,1);
 }
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:0}
-html.lenis,html.lenis body{height:auto}
-.lenis.lenis-smooth{scroll-behavior:auto!important}
-body{margin:0;background:var(--black);color:var(--ink);font:400 17px/1.55 var(--f-body);overflow-x:clip;-webkit-font-smoothing:antialiased}
-.loader{animation:ldOut .6s 9s forwards}@keyframes ldOut{to{opacity:0;visibility:hidden}}
+html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--light)}
+body{margin:0;background:transparent;color:var(--ink);font:400 17px/1.55 "Hanken Grotesk",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--sig);outline-offset:3px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-canvas{display:block;width:100%;height:100%}
-svg{display:block}
-::selection{background:var(--sig);color:var(--black)}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+svg,canvas{display:block}
+:focus-visible{outline:2px solid var(--sig);outline-offset:3px;border-radius:4px}
+.mono{font:400 11px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
 
-.mono{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:400}
-.display{font-family:var(--f-disp);font-weight:500;line-height:.9;letter-spacing:-.045em}
-.wrap{width:100%;max-width:1440px;margin:0 auto;padding:0 var(--gut)}
-.tag{color:var(--sig);display:inline-block;margin-bottom:22px}
-.tag-s{color:var(--sig)}
-.h2{font:500 clamp(40px,6.2vw,96px)/1 var(--f-body);letter-spacing:-.035em;margin:0;max-width:16ch}
-.h2-xl{font-size:clamp(44px,8vw,136px);max-width:14ch;letter-spacing:-.045em;line-height:.94}
-.h3{font:500 clamp(28px,3vw,44px)/1 var(--f-body);letter-spacing:-.03em;margin:0}
-.source{font-size:13px;line-height:1.5;color:var(--mute);max-width:90ch;margin:28px 0 0}
-.light .source{color:rgba(23,20,20,.6)}
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
-.wi{display:inline-block;will-change:transform}
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:30;color:var(--w);transition:background .5s var(--ease),color .5s var(--ease),border-color .5s;border-bottom:1px solid transparent}
+.nav .in{display:flex;align-items:center;justify-content:space-between;height:68px;padding:0 var(--gut);max-width:1440px;margin:0 auto}
+.nav .mark{width:84px;height:auto;aspect-ratio:454/114;color:currentColor}
+.nav .links{display:flex;gap:30px;font-size:14px;opacity:.8}
+.nav .links a:hover{opacity:1}
+.pill{display:inline-flex;align-items:center;gap:10px;height:38px;padding:0 18px;border-radius:999px;border:1px solid rgba(243,244,246,.4);background:rgba(243,244,246,.08);font:400 11px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;transition:background .3s,border-color .3s,color .3s}
+.pill:hover{background:rgba(243,244,246,.18)}
+.nav.light{color:var(--ink);background:rgba(236,237,239,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--rule)}
+.nav.light .pill{border-color:rgba(14,15,18,.35);background:transparent}
+.nav.light .pill:hover{background:var(--ink);color:var(--w)}
 
-/* ---------- layers ---------- */
-#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
-.atmos{position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:
-   radial-gradient(60vw 50vh at 72% 38%,rgba(184,200,232,.10),transparent 70%),
-   radial-gradient(50vw 40vh at 50% 110%,rgba(230,91,67,.16),transparent 70%),
-   radial-gradient(40vw 40vh at 8% 10%,rgba(184,200,232,.05),transparent 70%)}
-.grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation:grain 1.2s steps(6) infinite}
-@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
-main{position:relative;z-index:1}
+/* halftone fields */
+.field-cv{position:absolute;inset:0;width:100%;height:100%}
 
-/* ---------- loader ---------- */
-.loader{position:fixed;inset:0;z-index:100;background:var(--black);display:grid;place-content:center;gap:28px;justify-items:center}
-.loader-mark{width:min(46vw,320px);height:auto;aspect-ratio:454/114;color:var(--ink)}
-.loader-line{width:min(70vw,520px);height:48px}
-.loader-meta{display:flex;justify-content:space-between;width:min(70vw,520px);color:var(--mute)}
-.loader-count{color:var(--sig)}
+/* hero */
+.hero{position:relative;height:100svh;min-height:560px;background:var(--dark);color:var(--w);overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 52%,rgba(6,6,7,.72),rgba(6,6,7,0) 70%);pointer-events:none}
+.hero .copy{position:relative;z-index:2;padding:0 var(--gut)}
+.hero h1{font-weight:500;font-size:clamp(54px,8.6vw,128px);line-height:.95;letter-spacing:-.05em}
+.hero .sub{font-size:clamp(17px,1.6vw,22px);line-height:1.45;color:var(--wsoft);max-width:40ch;margin:22px auto 0}
+.hero .cta{margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:22px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border-radius:999px;font:500 15px/1 "Hanken Grotesk",sans-serif;border:0;cursor:pointer;transition:transform .35s var(--ease),background .3s,color .3s}
+.btn-w{background:var(--w);color:var(--dark)}
+.btn-w:hover{transform:translateY(-1px)}
+.btn .ar{transition:transform .35s var(--ease)}
+.btn:hover .ar{transform:translateX(3px)}
+.status{position:relative;display:inline-flex;align-items:center;gap:10px;color:rgba(243,244,246,.92)}
+.status .g{position:relative;display:inline-block}
+.status .g::before,.status .g::after{content:attr(data-t);position:absolute;inset:0;opacity:0;pointer-events:none}
+.status .g::before{color:#FF3B6B;animation:gR 6s infinite}
+.status .g::after{color:#2EE6FF;animation:gC 6s infinite}
+.status .g span{display:inline-block;animation:gM 6s infinite}
+@keyframes gM{0%,85.9%,88.1%,100%{transform:none}86%{transform:translateX(-2px) skewX(4deg)}87%{transform:translateX(3px)}}
+@keyframes gR{0%,85.9%,88.1%,100%{opacity:0;transform:none}86%{opacity:.85;transform:translateX(-4px)}87%{opacity:.6;transform:translateX(3px)}}
+@keyframes gC{0%,85.9%,88.1%,100%{opacity:0;transform:none}86%{opacity:.75;transform:translateX(4px)}87%{opacity:.85;transform:translateX(-3px)}}
+.dots{display:inline-flex;gap:3px}
+.dots i{width:3px;height:3px;border-radius:50%;background:var(--night);animation:dw 1.4s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.18s}.dots i:nth-child(3){animation-delay:.36s}
+@keyframes dw{0%,80%,100%{opacity:.25;transform:scale(.7)}40%{opacity:1;transform:scale(1.3)}}
+.cue{position:absolute;left:50%;bottom:26px;z-index:2;transform:translateX(-50%);color:var(--wmute);animation:cue 2s var(--ease) infinite}
+@keyframes cue{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,5px)}}
+.fadein{opacity:0;transform:translateY(16px);animation:fi 1.1s var(--ease) forwards}
+.fadein.d1{animation-delay:.15s}.fadein.d2{animation-delay:.3s}.fadein.d3{animation-delay:.45s}
+@keyframes fi{to{opacity:1;transform:none}}
 
+/* framed light content, Aspera-like */
+.frame{max-width:1280px;margin:0 auto;overflow-x:clip;border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
+.block{border-bottom:1px solid var(--rule);padding:clamp(72px,9vw,128px) clamp(24px,6vw,88px)}
+.statement p{font-weight:400;font-size:clamp(28px,3.6vw,50px);line-height:1.22;letter-spacing:-.025em;max-width:28ch}
+.statement .w{transition:color .25s linear}
+.split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(28px,5vw,72px);align-items:start}
+.split h2{font-weight:400;font-size:clamp(34px,3.4vw,46px);letter-spacing:-.03em;line-height:1.05;padding-bottom:12px;border-bottom:1px solid var(--ink);display:inline-block}
+.split .body p + p{margin-top:16px}
+.split .body{font-size:18px;color:var(--soft);max-width:60ch}
+.split .body strong{color:var(--ink);font-weight:500}
+.chrome{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
 
-/* ---------- nav ---------- */
-.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px var(--gut);mix-blend-mode:difference;color:#fff;transition:transform .6s var(--ease)}
-.nav.hide{transform:translateY(-110%)}
-.nav-mark svg{width:92px;height:auto;aspect-ratio:454/114}
-.nav-links{display:flex;gap:clamp(16px,2.4vw,40px)}
-.nav-links a{font:400 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;position:relative;padding:6px 0}
-.nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:currentColor;transition:right .5s var(--ease)}
-.nav-links a:hover::after,.nav-links a.on::after{right:0}
-.nav-right{display:flex;align-items:center;gap:18px}
-.status{display:flex;align-items:center;gap:8px}
-.status i{width:7px;height:7px;border-radius:50%;background:#fff;animation:blink 2.2s infinite}
-@keyframes blink{50%{opacity:.25}}
-.menu-btn{display:none;width:44px;height:44px;position:relative}
-.menu-btn span:not(.sr){position:absolute;left:10px;right:10px;height:1.5px;background:#fff;transition:transform .5s var(--ease)}
-.menu-btn span:nth-child(1){top:17px}.menu-btn span:nth-child(2){top:26px}
-.menu-btn[aria-expanded=true] span:nth-child(1){transform:translateY(4.5px) rotate(45deg)}
-.menu-btn[aria-expanded=true] span:nth-child(2){transform:translateY(-4.5px) rotate(-45deg)}
-.menu{position:fixed;inset:0;z-index:45;background:var(--black);display:flex;flex-direction:column;justify-content:center;padding:90px var(--gut) 40px;gap:4px}
-.menu a{font:500 clamp(34px,9vw,60px)/1.05 var(--f-disp);letter-spacing:-.035em;display:flex;align-items:baseline;gap:14px;padding:6px 0;border-bottom:1px solid var(--line)}
-.menu[hidden]{display:none}
-.menu em{font:400 11px var(--f-mono);color:var(--sig);font-style:normal}
+/* problems grid */
+.probhead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.probhead h2{font-weight:400;font-size:clamp(34px,3.4vw,46px);letter-spacing:-.03em;line-height:1.05;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.probhead p{color:var(--soft);max-width:40ch}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule)}
+.cell{padding:clamp(28px,3.4vw,44px) clamp(22px,2.6vw,36px);display:flex;flex-direction:column;min-height:420px}
+.cell + .cell{border-left:1px solid var(--rule)}
+.cell .mono{display:flex;align-items:center;gap:10px;color:var(--mute)}
+.cell .mono i{width:7px;height:7px;border-radius:50%}
+.cell h3{font-weight:500;font-size:clamp(22px,1.9vw,27px);line-height:1.15;letter-spacing:-.02em;margin-top:18px;max-width:16ch}
+.cell .stat{font-weight:400;font-size:clamp(68px,7vw,104px);line-height:.95;letter-spacing:-.055em;margin-top:30px}
+.cell .of{color:var(--mute);font-size:15px;margin-top:8px;max-width:24ch}
+.cell .fix{margin-top:auto;padding-top:26px;border-top:1px solid var(--rule);font-size:16px;color:var(--soft)}
+.cell .fix b{display:block;font:400 10px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:10px}
+.src{font-size:13px;color:var(--mute);padding:18px clamp(24px,6vw,88px);border-bottom:1px solid var(--rule)}
 
-/* ---------- rail ---------- */
-.rail{position:fixed;right:calc(var(--gut) * .45);top:50%;transform:translateY(-50%);z-index:40;mix-blend-mode:difference;color:#fff;display:flex;gap:10px;align-items:stretch}
-.rail ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font:400 10px/1 var(--f-mono);letter-spacing:.08em}
-.rail li{opacity:.3;transition:opacity .4s,transform .4s var(--ease)}
-.rail li.on{opacity:1;transform:translateX(-4px)}
-.rail-bar{width:1px;background:rgba(255,255,255,.2);position:relative}
-.rail-bar i{position:absolute;left:0;top:0;width:1px;height:100%;background:#fff;transform-origin:top;transform:scaleY(0)}
+/* steps */
+.steps{display:grid;gap:0;border-top:1px solid var(--rule);margin-top:8px}
+.steps li{display:grid;grid-template-columns:60px minmax(0,1fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.steps .mono{color:var(--mute);padding-top:5px}
+.steps h3{font-weight:500;font-size:21px;letter-spacing:-.01em;color:var(--ink)}
+.steps p{margin-top:4px}
 
-/* ---------- buttons ---------- */
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:0 26px;font:500 14px/1 var(--f-body);letter-spacing:.01em;border-radius:999px;position:relative;overflow:hidden;transition:color .4s,background .4s,border-color .4s;will-change:transform}
-.btn i{font-style:normal;transition:transform .5s var(--ease)}
-.btn:hover i{transform:translateX(5px)}
-.btn-solid{background:var(--ink);color:var(--black)}
-.btn-solid::before{content:"";position:absolute;inset:0;background:var(--sig);transform:translateY(101%);transition:transform .6s var(--ease);border-radius:inherit}
-.btn-solid:hover::before{transform:none}
-.btn span,.btn i{position:relative}
-.btn-line{border:1px solid rgba(245,240,234,.35)}
-.btn-line:hover{border-color:var(--ink);background:rgba(245,240,234,.06)}
+/* research */
+.papers{border-top:1px solid var(--rule);margin-top:26px}
+.paper{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:18px 0;border-bottom:1px solid var(--rule);transition:padding .35s var(--ease)}
+.paper:hover{padding-left:8px}
+.paper h3{font-weight:500;font-size:17px;color:var(--ink);line-height:1.35}
+.paper .who{font-size:13px;color:var(--mute);margin-top:3px}
+.paper .res{grid-column:1;font-size:15px;color:var(--soft)}
+.paper .go{grid-row:1;grid-column:2;font:400 10px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);white-space:nowrap;padding-top:6px}
+.paper:hover .go{text-decoration:underline;text-underline-offset:4px}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:8px;vertical-align:middle}
+.note{margin-top:22px;font-size:15px;color:var(--soft);padding:16px 18px;border:1px dashed var(--rule)}
 
-/* ============ 01 HERO ============ */
-.hero{position:relative;min-height:100svh;height:100svh;padding:96px var(--gut) 0;display:grid;grid-template-columns:1fr minmax(0,380px);grid-template-rows:auto 1fr auto auto;overflow:hidden}
-.hero-top{grid-column:1/-1;display:flex;justify-content:space-between;color:var(--mute);gap:20px;padding-right:46px}
-.hero-title{grid-column:1/-1;grid-row:3;margin:0;font-size:clamp(64px,12.2vw,210px);line-height:.9;letter-spacing:-.055em;align-self:end;position:relative;z-index:2}
-.hl{display:block;overflow:hidden;padding-top:.04em}
-.hl-i{display:block}
-.hl-2{padding-left:.55em}
-.hero-title em{font-style:normal;color:rgba(245,240,234,.4)}
-.hero-copy{grid-column:1;grid-row:2;align-self:end;justify-self:start;max-width:440px;padding-bottom:28px;position:relative;z-index:2}
-.hero-lead{font:500 clamp(20px,1.7vw,26px)/1.22 var(--f-body);letter-spacing:-.015em;margin:0 0 14px}
-.hero-sub{color:var(--mute);margin:0;font-size:16px}
-.hero-annot{position:absolute;inset:0;pointer-events:none;color:var(--mute)}
-.hero-annot span{position:absolute;line-height:1.7}
-.hero-annot b{color:var(--ink);font-weight:400}
-.hero-annot .a2{right:calc(var(--gut) + 50px);top:52%;text-align:right}
-.hero-eeg{grid-column:1/-1;grid-row:4;height:clamp(70px,11vh,110px);margin:18px calc(var(--gut) * -1) 0;position:relative;border-top:1px solid var(--line)}
-.eeg-labels{position:absolute;left:var(--gut);top:10px;display:flex;flex-direction:column;gap:clamp(10px,2.4vh,24px);color:var(--mute);font-size:9px;z-index:1}
-.scroll-cue{position:absolute;right:var(--gut);bottom:calc(clamp(70px,11vh,110px) + 34px);display:flex;align-items:center;gap:10px;color:var(--mute);z-index:3}
-.scroll-cue i{width:1px;height:42px;background:linear-gradient(var(--ink),transparent);animation:cue 2s var(--ease) infinite;transform-origin:top}
-@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+/* waitlist: night to dawn, in the same halftone language as the hero */
+.dawn{position:relative;height:240vh;background:var(--dark)}
+.dawn .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--w)}
+.dawn .pin::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 40% at 50% 40%,rgba(6,6,7,.7),rgba(6,6,7,0) 72%);pointer-events:none}
+.dawn .txt{position:relative;z-index:2;width:100%;padding:0 var(--gut);transform:translateY(calc((1 - var(--te,0)) * 15vh))}
+.dawn h2{font-weight:500;font-size:clamp(50px,8vw,120px);line-height:1;letter-spacing:-.05em;display:flex;justify-content:center;gap:.24em;flex-wrap:wrap}
+.slot{display:inline-grid;justify-items:start;height:1.08em;overflow:hidden;vertical-align:bottom}
+.slot > span{grid-area:1/1;display:block;transform:translateY(calc(var(--r,0) * -110%));transition:none}
+#s1{justify-items:end}
+.slot > span + span{transform:translateY(calc((1 - var(--r,0)) * 110%))}
+.slot .days{background:linear-gradient(100deg,#FFB08F 0%,#E65B43 45%,#FFC9AE 70%,#E65B43 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 7s linear infinite}
+@keyframes flow{to{background-position:200% 0}}
+.dawn .end{opacity:var(--te,0);transform:translateY(calc((1 - var(--te,0)) * 18px));pointer-events:none}
+.dawn.live .end{pointer-events:auto}
+.dawn .lead{margin-top:18px;color:var(--wsoft);font-size:18px}
+.form{max-width:520px;margin:28px auto 0;padding:1px;border-radius:24px;background:linear-gradient(110deg,rgba(243,244,246,.16),rgba(255,150,112,.7) 30%,rgba(243,244,246,.16) 55%,rgba(230,91,67,.65) 80%,rgba(243,244,246,.16));background-size:200% 100%;animation:flow 8s linear infinite}
+.form form{display:grid;gap:10px;padding:18px;border-radius:23px;background:rgba(10,10,12,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);text-align:left}
+.fld label{display:block;font:400 10px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--wmute);margin:0 0 7px 4px}
+.fld input{width:100%;height:48px;padding:0 16px;border-radius:12px;border:1px solid rgba(243,244,246,.14);background:rgba(243,244,246,.05);font:400 16px "Hanken Grotesk",sans-serif;color:var(--w);transition:border-color .25s,background .25s,box-shadow .25s}
+.fld input::placeholder{color:rgba(243,244,246,.32)}
+.fld input:focus{outline:none;border-color:rgba(255,140,110,.8);background:rgba(243,244,246,.08);box-shadow:0 0 0 4px rgba(230,91,67,.15)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.form .btn{width:100%;justify-content:center;height:50px;margin-top:4px;background:var(--w);color:var(--dark)}
+.form .btn:disabled{opacity:.6;cursor:default}
+.st{min-height:20px;text-align:center;font-size:14px;color:var(--wsoft)}
+.st.ok{color:#FFB08F}
+.fine{font-size:12px;color:var(--wmute);margin-top:14px}
 
-/* ============ section heads ============ */
-.sec-head{padding-top:clamp(90px,14vh,160px)}
+/* faq */
+details{border-top:1px solid var(--rule)}
+details:last-child{border-bottom:1px solid var(--rule)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font-weight:500;font-size:19px;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:300;font-size:24px;line-height:1;transition:transform .4s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 20px;max-width:60ch}
 
-/* ============ 02 PROBLEM ============ */
-.problem{position:relative;height:100svh;overflow:hidden}
-.problem::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(9,9,11,.55) 30%,rgba(9,9,11,.55) 70%,transparent);pointer-events:none}
-.problem-in{position:relative;height:100%;display:grid;grid-template-rows:auto 1fr auto;padding:0 var(--gut) 26px}
-.problem .sec-head{padding-top:clamp(84px,11vh,120px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.problem .sec-head .tag{margin:0;order:2}
-.problem .h2{font-size:clamp(32px,4.2vw,64px)}
-.panels{position:relative}
-.panel{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:1fr auto;column-gap:4vw;align-items:center}
-.panel-num{font-size:clamp(130px,23vw,380px);line-height:.82;display:flex;align-items:flex-start;letter-spacing:-.06em;font-weight:500}
-.panel-num sup{font-size:.32em;color:var(--sig);margin-left:.04em;line-height:1;top:0;padding-top:.08em}
-.panel-side{display:grid;gap:18px;align-content:center}
-.panel-desc{font:500 clamp(26px,3vw,48px)/1.02 var(--f-body);letter-spacing:-.03em;margin:0;max-width:13ch}
-.panel-cap{color:var(--mute);line-height:1.7;max-width:44ch;margin:0;font-size:10.5px}
-.dots{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;max-width:360px}
-.dots i{aspect-ratio:1;border-radius:50%;background:rgba(245,240,234,.13);transition:background .5s,transform .5s var(--ease),box-shadow .5s}
-.dots i.lit{background:var(--sig);box-shadow:0 0 10px rgba(230,91,67,.6);transform:scale(1.1)}
-.panel-wave{grid-column:1/-1;height:clamp(80px,15vh,150px);position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.wl{position:absolute;right:0;top:-22px;color:var(--mute);font-size:9px}
-.problem-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-top:14px}
-.problem-foot .source{margin:0;max-width:62ch;font-size:12px}
-.ticks{display:flex;gap:6px;flex-wrap:wrap}
-.ticks button{padding:10px 14px;border:1px solid var(--line);border-radius:999px;color:var(--mute);transition:all .4s;min-height:40px;font-size:10px}
-.ticks button.on{border-color:var(--sig);color:var(--ink);background:rgba(230,91,67,.12)}
+/* footer, Aspera-like */
+footer{background:var(--dark);color:var(--w);padding:28px var(--gut) 22px}
+.fgrid{max-width:1360px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr .7fr;border:1px dashed rgba(243,244,246,.35)}
+.fgrid > div{padding:20px 22px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.fgrid > div + div{border-left:1px dashed rgba(243,244,246,.35)}
+.fgrid p{font-size:15px;color:var(--wsoft)}
+.fgrid a{text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.fgrid .mono{color:var(--wmute)}
+.ring{align-items:center;justify-content:center!important}
+.ring svg{width:110px;height:110px;animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bigmark{max-width:1360px;margin:26px auto 0}
+.bigmark svg{width:100%;height:auto;aspect-ratio:454/114;color:#E9E2D6}
+.legal{max-width:1360px;margin:16px auto 0;font-size:12px;color:var(--wmute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
-/* ============ light sections ============ */
-.light{background:var(--ink);color:var(--char);position:relative;z-index:2}
-.light .tag,.light .tag-s{color:#C9432C}
+/* liquid chrome backdrop for the light sections: soft, low contrast, drifts with scroll */
+.liquid{position:fixed;left:0;right:0;top:-12vh;height:124vh;z-index:-1;pointer-events:none;background:var(--light);overflow:hidden}
+.liquid svg{width:100%;height:100%;opacity:.42;transform:translate3d(0,var(--ly,0),0) scale(1.06);will-change:transform}
+.liquid::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 45%,rgba(236,237,239,.55),rgba(236,237,239,0) 75%)}
 
-/* ============ 03 TRACKING ============ */
-.tracking{padding-bottom:clamp(80px,12vh,140px);border-radius:28px 28px 0 0;margin-top:-28px}
-.versus{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1.25fr);margin-top:clamp(48px,8vh,96px);align-items:stretch}
-.vs-label{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px}
-.vs-label .display{font-size:clamp(38px,4vw,64px)}
-.vs-track .vs-label .display{color:rgba(23,20,20,.35)}
-.eq{font-size:11px}
-.vs-track .eq{color:rgba(23,20,20,.5)}
-.vs-heath .eq{color:#C9432C}
-.dash{background:#E9E6E3;padding:22px;display:grid;gap:16px;filter:grayscale(1);border:1px solid rgba(23,20,20,.08)}
-.dash-top{display:flex;justify-content:space-between;color:rgba(23,20,20,.5)}
-.dash-score{display:flex;align-items:flex-end;gap:12px}
-.dash-score b{font-size:96px;color:rgba(23,20,20,.75)}
-.dash-score span{color:rgba(23,20,20,.5);padding-bottom:10px}
-.dash-hyp{width:100%;height:80px}
-.dash-hyp rect{fill:rgba(23,20,20,.28)}
-.dash-rows{display:flex;gap:18px;flex-wrap:wrap;color:rgba(23,20,20,.5)}
-.dash-rows b{color:rgba(23,20,20,.8);font-weight:500;margin-left:4px}
-.dash-note{color:rgba(23,20,20,.45);border-top:1px dashed rgba(23,20,20,.2);padding-top:12px;margin:0}
-.vs-cap{color:rgba(23,20,20,.45);margin:12px 0 0;font-size:9.5px}
-.vs-mid{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
-.vs-mid svg{position:absolute;inset:0;width:100%;height:100%}
-.vs-mid span{position:relative;background:var(--ink);padding:6px 4px;font-size:9px;color:rgba(23,20,20,.55);writing-mode:vertical-rl;transform:rotate(180deg)}
-.flow{fill:none;stroke:#C9432C;stroke-width:1;stroke-dasharray:4 7;vector-effect:non-scaling-stroke;animation:flow 1.4s linear infinite;opacity:.6}
-.f2{animation-duration:1.9s}.f3{animation-duration:1.1s;opacity:.9}
-@keyframes flow{to{stroke-dashoffset:-22}}
-.live{background:var(--black);color:var(--ink);position:relative;height:clamp(320px,44vh,440px);display:grid;grid-template-rows:1fr auto;overflow:hidden}
-.live canvas{position:absolute;inset:0}
-.pipe{position:relative;display:flex;align-items:center;gap:8px;padding:16px 18px;flex-wrap:wrap;background:linear-gradient(transparent,rgba(9,9,11,.9));grid-row:2}
-.pipe span{padding:7px 10px;border:1px solid rgba(245,240,234,.18);border-radius:999px;color:var(--mute);transition:all .35s;font-size:10px}
-.pipe span.on{color:var(--black);background:var(--sig);border-color:var(--sig);box-shadow:0 0 22px rgba(230,91,67,.55)}
-.pipe i{flex:1 1 10px;height:1px;background:rgba(245,240,234,.2);min-width:8px}
-.live-log{position:absolute;right:16px;top:14px;text-align:right;color:var(--mute);font-size:9.5px;line-height:1.9;z-index:1}
-.live-log b{color:var(--sig);font-weight:400}
-.stats3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(60px,10vh,120px);border-top:1px solid rgba(23,20,20,.15)}
-.st{padding:28px 28px 32px 0;display:grid;align-content:start;gap:14px}
-.st + .st{padding-left:28px;border-left:1px solid rgba(23,20,20,.15)}
-.st b{font-size:clamp(72px,8vw,132px);font-weight:500;line-height:.85;letter-spacing:-.055em;color:var(--char)}
-.st b small{font-size:.38em}
-.st p{margin:0;max-width:34ch;color:rgba(23,20,20,.72)}
-.st-dark{background:var(--char);color:var(--ink);padding:28px!important;border:0!important}
-.st-dark .tag-s{color:var(--sig)!important}
-.st-dark p{color:rgba(245,240,234,.6)}
-.st-dark .st-big{font:500 clamp(24px,2.3vw,34px)/1.12 var(--f-body);letter-spacing:-.02em;color:var(--ink)}
+/* text that moves with the scroll (scrubbed both ways, eased) */
+.sc{opacity:calc(.1 + .9 * var(--v,1));transform:translate3d(0,calc((1 - var(--v,1)) * 46px),0);transition:opacity .5s linear,transform .8s cubic-bezier(.2,.7,.2,1)}
+.steps li.sc,.paper.sc,details.sc{transform:translate3d(calc((1 - var(--v,1)) * 64px),0,0)}
+.cell.sc .stat{display:inline-block;transform:translate3d(0,calc((1 - var(--v,1)) * 30px),0);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.split h2,.probhead h2{border-bottom:0!important;position:relative;letter-spacing:calc(-.03em + (1 - var(--v,1)) * .07em);transition:letter-spacing .8s cubic-bezier(.2,.7,.2,1)}
+.split h2::after,.probhead h2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);transform-origin:left;transform:scaleX(var(--v,1));transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 
-/* ============ 04 HOW ============ */
-.how{position:relative;height:100svh;overflow:hidden}
-.how-in{height:100%;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,400px);grid-template-rows:auto 1fr auto;padding:0 calc(var(--gut) + 30px) 26px var(--gut);column-gap:2vw}
-.how-head{grid-column:1/-1;padding-top:clamp(84px,11vh,120px);display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px}
-.how-head .tag{margin:0;order:2}
-.how-head .h2{font-size:clamp(32px,4.2vw,64px)}
-.how-words{grid-column:1;grid-row:2;list-style:none;margin:0;padding:0;align-self:center;display:grid;gap:.02em;font-size:clamp(64px,8vw,148px);font-weight:500}
-.how-words li{line-height:.84}
-.how-words button{font:inherit;letter-spacing:-.05em;color:rgba(245,240,234,.16);transition:color .6s var(--ease),-webkit-text-stroke-color .6s,transform .8s var(--ease);display:block;text-align:left}
-.how-words li.on button{color:var(--ink);-webkit-text-stroke-color:var(--ink);transform:translateX(.08em)}
-.how-words li[data-s="2"].on button{color:var(--sig);-webkit-text-stroke-color:var(--sig)}
-.how-panel{grid-column:3;grid-row:2;align-self:center;position:relative;display:grid;gap:20px}
-.how-stage{grid-area:1/1;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .8s var(--ease);pointer-events:none}
-.how-stage.on{opacity:1;transform:none;pointer-events:auto}
-.how-t{font:500 clamp(22px,2vw,30px)/1.15 var(--f-body);letter-spacing:-.02em;margin:12px 0 18px}
-.kv{list-style:none;margin:0;padding:0;display:grid;font-size:10.5px}
-.kv li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line);color:var(--ink)}
-.kv span{color:var(--mute)}
-.how-viz{height:190px;position:relative;border:1px solid var(--line);background:rgba(9,9,11,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.viz-tag{position:absolute;right:10px;bottom:8px;color:var(--mute);font-size:9px}
-.how-steps{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:repeat(5,1fr);position:relative;border-top:1px solid var(--line);padding-top:14px;color:var(--mute);font-size:10px}
-.how-steps span{transition:color .4s}
-.how-steps span.on{color:var(--ink)}
-.how-prog{position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--sig);transform-origin:left;transform:scaleX(0)}
-
-/* ============ 05 NIGHT ============ */
-.night{padding-bottom:clamp(70px,10vh,120px)}
-.night-pin{min-height:100svh;padding-bottom:20px;background:var(--ink)}
-.night-head{padding-top:clamp(76px,9vh,110px);display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px}
-.night-head .tag{margin:0;order:2}
-.night .h2{font-size:clamp(32px,4.2vw,64px);max-width:20ch}
-.chart{display:grid;grid-template-columns:62px minmax(0,1fr);grid-template-rows:minmax(200px,31vh) auto;margin-top:clamp(26px,4vh,50px)}
-.chart-y{display:block;position:relative;color:rgba(23,20,20,.55);font-size:10px}
-.chart-y span{position:absolute;left:0;transform:translateY(-50%)}
-.chart-y span:nth-child(1){top:6.7%}.chart-y span:nth-child(2){top:31.7%}.chart-y span:nth-child(3){top:56.7%}.chart-y span:nth-child(4){top:86.7%}
-.chart-plot{position:relative;touch-action:pan-y}
-.hyp{width:100%;height:100%;overflow:visible}
-.hyp .grid line{stroke:rgba(23,20,20,.1);stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:2 4}
-.hyp-ghost{fill:none;stroke:rgba(23,20,20,.14);stroke-width:1.5;vector-effect:non-scaling-stroke}
-.hyp-line{fill:none;stroke:var(--char);stroke-width:2.2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
-.zone{transition:opacity .4s}
-.z1{fill:#EBD9C8}.z2{fill:#F2C4B8}.z3{fill:#CBD5E6}
-.zone.dim{opacity:.35}
-.zone-labels{position:absolute;inset:0;pointer-events:none}
-.zone-labels span{position:absolute;bottom:4px;transform:translateX(-50%);font-size:10px;color:var(--char)}
-.zone-labels i{position:absolute;width:11px;height:11px;border-radius:50%;background:var(--sig);transform:translate(-50%,-50%);box-shadow:0 0 0 0 rgba(230,91,67,.5);animation:ping 2.4s infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(230,91,67,.5)}100%{box-shadow:0 0 0 14px rgba(230,91,67,0)}}
-.playhead{position:absolute;top:-10px;bottom:0;left:0;width:1px;background:var(--sig);pointer-events:none}
-.playhead::after{content:"";position:absolute;bottom:-4px;left:-4px;width:9px;height:9px;border-radius:50%;background:var(--sig)}
-.ph-time{position:absolute;top:-22px;left:6px;background:var(--sig);color:var(--ink);padding:3px 6px;font-size:10px;white-space:nowrap}
-.chart-x{grid-column:2;display:flex;justify-content:space-between;color:rgba(23,20,20,.55);padding-top:12px;font-size:10px}
-.chart-note{color:rgba(23,20,20,.55);margin:14px 0 0 62px;font-size:9.5px}
-.info{margin-top:clamp(18px,3vh,36px);display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:4vw;border-top:1px solid rgba(23,20,20,.18);padding-top:24px}
-.info-title{display:grid;gap:8px;align-content:start}
-.info-zone{color:#C9432C}
-.info-name{font-size:clamp(38px,3.6vw,60px);color:var(--char)}
-.info-stage{color:rgba(23,20,20,.55)}
-.info-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:0}
-.info-grid dt{color:rgba(23,20,20,.5);margin-bottom:8px;font-size:10px}
-.info-grid dd{margin:0;font-size:15.5px;line-height:1.45}
-.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(34px,5vh,60px)}
-.mode span{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.mode i{width:14px;height:14px}
-.m1 i{background:#EBD9C8}.m2 i{background:#F2C4B8}.m3 i{background:#CBD5E6}
-.mode p{margin:0;font-size:16px;max-width:36ch}
-
-/* ============ 06 SCIENCE ============ */
-.science{background:var(--char);position:relative;z-index:2;padding-bottom:clamp(80px,12vh,140px)}
-.sci-intro{max-width:58ch;color:var(--mute);margin:28px 0 0;font-size:18px}
-.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:40px}
-.ev{display:inline-flex;align-items:center;gap:8px;font:400 10px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
-.ev::before{content:"";width:10px;height:10px;border-radius:50%;flex:none}
-.ev-est::before{background:var(--ink)}
-.ev-early::before{background:transparent;border:1.5px solid var(--lav)}
-.ev-hyp::before{background:transparent;border:1.5px dashed var(--sig)}
-.ev-test::before{background:var(--sig)}
-.chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(40px,6vh,70px);border-top:1px solid var(--line)}
-.chapters button{display:flex;align-items:flex-end;gap:16px;padding:22px 18px 22px 0;text-align:left;border-bottom:1px solid var(--line);position:relative;color:var(--mute);transition:color .4s;min-height:44px}
-.chapters button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--sig);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
-.chapters button[aria-selected=true]{color:var(--ink)}
-.chapters button[aria-selected=true]::after{transform:none}
-.chapters em{font-style:normal;font-size:clamp(40px,4vw,64px);font-weight:500;line-height:.85}
-.chapters button[aria-selected=true] em{color:var(--sig)}
-.chapters span{font:500 clamp(16px,1.4vw,21px)/1.1 var(--f-body);padding-bottom:4px}
-.ch-body{position:relative;margin-top:clamp(36px,5vh,60px)}
-.ch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:5vw}
-.ch[hidden]{display:none}
-.ch-text{display:grid;gap:18px;align-content:start}
-.ch-stat{font-size:clamp(76px,9vw,150px);font-weight:500;line-height:.85;letter-spacing:-.055em;color:var(--ink);white-space:nowrap}
-.ch-stat small{font-size:.4em;color:var(--mute)}
-.ch-lead{font:500 clamp(20px,1.7vw,25px)/1.25 var(--f-body);letter-spacing:-.015em;margin:0;max-width:34ch}
-.cite{display:flex;flex-wrap:wrap;align-items:center;gap:12px;color:var(--mute);margin:0;font-size:10px}
-.finds{margin-top:10px;border-top:1px solid var(--line)}
-.find{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:15px 0;border-bottom:1px solid var(--line);font-size:16px;min-height:48px;transition:color .3s}
-.find:hover{color:#fff}
-.find i{margin-left:auto;font-style:normal;font-family:var(--f-mono);color:var(--sig);transition:transform .4s var(--ease)}
-.find[aria-expanded=true] i{transform:rotate(45deg)}
-.find .ev::before{margin:0}
-.find-d{padding:4px 0 18px 22px;color:var(--mute);border-bottom:1px solid var(--line)}
-.find-d p{margin:0 0 8px;max-width:52ch}
-.find-d .mono{font-size:10px;color:var(--lav)}
-.limit{margin:6px 0 0;padding:14px 16px;border-left:2px solid var(--sig);background:rgba(230,91,67,.07);font-size:15px}
-.limit .mono{display:block;color:var(--sig);margin-bottom:6px;font-size:10px}
-.bars{display:grid;gap:10px;margin:6px 0}
-.bar{display:grid;grid-template-columns:100px minmax(0,1fr) 80px;align-items:center;gap:12px}
-.bar span{color:var(--mute);font-size:10px}
-.bar i{height:10px;background:rgba(245,240,234,.08);position:relative;overflow:hidden}
-.bar i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--w) * 400%);max-width:100%;background:var(--lav);transform-origin:left;transform:scaleX(var(--s,0));transition:transform 1.4s var(--ease)}
-.bar.hi i::after{background:linear-gradient(90deg,var(--sig) 82%,rgba(230,91,67,.4))}
-.bar b{font-weight:400;text-align:right}
-.ch-viz{display:grid;grid-template-rows:auto minmax(300px,1fr) auto;gap:12px;border:1px solid var(--line);padding:16px;background:rgba(9,9,11,.45)}
-.viz-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--mute);font-size:10px}
-.viz-read{color:var(--sig)}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
-.seg button{padding:8px 12px;border-radius:999px;font:400 10px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);min-height:34px;transition:all .3s}
-.seg button.on{background:var(--ink);color:var(--black)}
-.ch-viz canvas{min-height:300px}
-.viz-note{color:var(--mute);margin:0;font-size:9.5px}
-.ledger{margin-top:clamp(80px,12vh,140px)}
-.ledger-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
-.filters{display:flex;gap:6px;flex-wrap:wrap}
-.filters button{padding:10px 14px;border:1px solid var(--line);border-radius:999px;color:var(--mute);min-height:40px;font-size:10px;transition:all .3s}
-.filters button.on{background:var(--ink);color:var(--black);border-color:var(--ink)}
-.lrow{border-top:1px solid var(--line)}
-.lrow:last-child{border-bottom:1px solid var(--line)}
-.lrow[hidden]{display:none}
-.lbtn{display:grid;grid-template-columns:54px minmax(0,2fr) minmax(0,1.3fr) 110px minmax(0,1.3fr) 24px;gap:16px;align-items:center;width:100%;text-align:left;padding:18px 0;min-height:56px;transition:background .3s}
-.lbtn:hover{background:rgba(245,240,234,.03)}
-.lbtn .lch{font:400 11px var(--f-mono);color:var(--sig)}
-.lbtn .lf{font-size:16.5px;font-weight:500}
-.lbtn .lr{color:var(--ink);font-family:var(--f-mono);font-size:12px}
-.lbtn .ls{font:400 10px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.lbtn .lsrc{color:var(--mute);font-size:14px}
-.lbtn .lx{font-family:var(--f-mono);color:var(--sig);transition:transform .4s var(--ease)}
-.lrow.open .lx{transform:rotate(45deg)}
-.ldet{padding:0 0 20px 70px;color:var(--mute);max-width:90ch}
-.ldet p{margin:0 0 6px}
-
-/* ============ 07 DIFFERENCE ============ */
-.diff{padding-bottom:clamp(80px,12vh,140px)}
-.diff-sub{font:500 clamp(20px,1.8vw,26px)/1.2 var(--f-body);margin:22px 0 0;color:rgba(23,20,20,.6)}
-.cmp-wrap{margin-top:clamp(40px,7vh,80px);overflow-x:auto}
-.cmp{width:100%;border-collapse:separate;border-spacing:0;min-width:640px}
-.cmp th{font:400 10.5px/1.4 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(23,20,20,.55);padding:0 8px 18px;text-align:center;width:14%;vertical-align:bottom;transition:color .3s}
-.cmp th:first-child{width:30%;text-align:left}
-.cmp td{padding:20px 8px;border-top:1px solid rgba(23,20,20,.14);text-align:center;transition:background .3s}
-.cmp td:first-child{text-align:left;font:500 clamp(18px,1.7vw,24px)/1 var(--f-body);letter-spacing:-.01em}
-.cmp tbody tr:not(.me):hover td{background:rgba(23,20,20,.04)}
-.cmp .col-on{background:rgba(23,20,20,.04)}
-.cmp th.col-on{color:var(--char);background:none}
-.d{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--char);transform:scale(0);transition:transform .7s var(--ease)}
-.d.no{width:14px;height:1.5px;border-radius:0;background:rgba(23,20,20,.3)}
-.cmp.in .d{transform:scale(1)}
-.cmp tr.me td{background:var(--char);color:var(--ink);border:0;padding:26px 8px}
-.cmp tr.me td:first-child{border-radius:14px 0 0 14px;padding-left:24px}
-.cmp tr.me td:last-child{border-radius:0 14px 14px 0}
-.cmp tr.me .d{background:var(--sig);box-shadow:0 0 0 0 rgba(230,91,67,.6);animation:ping 2.4s infinite}
-.cmp tr.me svg{width:100px;height:auto;aspect-ratio:454/114;color:var(--ink)}
-.cmp tr.gap td{border:0;padding:8px}
-.me-note{display:block;font:400 9px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:8px}
-
-/* ============ 08 FUTURE ============ */
-.future{position:relative;min-height:130svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:clamp(100px,16vh,180px) 0 0}
-.future-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:80svh}
-.future-text{align-self:center;position:relative;z-index:2}
-.future-text .h2{max-width:12ch}
-.future-p{font:400 clamp(19px,1.6vw,23px)/1.45 var(--f-body);max-width:36ch;margin:36px 0 0;color:rgba(245,240,234,.78)}
-.future-q{font-size:clamp(28px,2.8vw,44px);line-height:1.02;max-width:16ch;margin:36px 0 0;color:var(--ink)}
-.orbit{list-style:none;margin:0;padding:0;position:absolute;inset:0;pointer-events:none}
-.orbit li{position:absolute;left:var(--x);top:var(--y);color:var(--mute);display:flex;align-items:center;gap:8px;animation:float 7s ease-in-out infinite;font-size:10px}
-.orbit li:nth-child(2n){animation-delay:-3s}
-.orbit li::before{content:"";width:6px;height:6px;border-radius:50%;border:1px solid var(--lav)}
-@keyframes float{50%{transform:translateY(-10px)}}
-.marquee{margin-top:clamp(40px,8vh,90px);white-space:nowrap;font-size:clamp(72px,10vw,170px);font-weight:500;letter-spacing:-.05em;border-top:1px solid var(--line);padding-top:.1em;overflow:hidden}
-.mq{display:inline-flex;gap:.4em;will-change:transform}
-.mq span{color:rgba(245,240,234,.1)}
-.mq span:nth-child(5n+2){color:rgba(245,240,234,.08)}
-
-/* ============ 09 END ============ */
-.end{position:relative;height:100svh;overflow:hidden;display:grid;place-items:center}
-.end-in{position:relative;z-index:2;display:grid;justify-items:center;text-align:center;gap:22px;padding:0 var(--gut);margin-top:34vh}
-.end-mark{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);width:64vw;height:auto;aspect-ratio:454/114;color:var(--ink);opacity:0;z-index:2}
-@media (max-width:860px){.end-mark{width:84vw;top:23.5%}}
-.end-tag{font-size:clamp(44px,6.6vw,112px);margin:0;font-weight:500;letter-spacing:-.055em}
-.end-copy{margin:0;font-size:clamp(17px,1.4vw,21px);color:rgba(245,240,234,.72);max-width:40ch}
-.end-glow{position:absolute;left:50%;bottom:-30vh;width:120vw;height:70vh;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(230,91,67,.42),rgba(230,91,67,.12) 55%,transparent);pointer-events:none;filter:blur(10px)}
-
-.foot{position:relative;z-index:2;background:var(--black);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center;padding:28px var(--gut);border-top:1px solid var(--line);color:var(--mute);font-size:13px}
-.foot-mark{width:80px;height:auto;aspect-ratio:454/114;color:var(--ink)}
-.foot p{margin:0;max-width:80ch}
-
-/* ============ responsive ============ */
-@media (max-width:1100px){
-  .how-in{grid-template-columns:minmax(0,1fr) minmax(0,360px)}
-  .how-panel{grid-column:2}
-  .info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .lbtn{grid-template-columns:44px minmax(0,2fr) minmax(0,1.2fr) minmax(0,1.2fr) 20px}
-  .lbtn .ls{display:none}
-}
-@media (max-width:860px){
-  .nav-links{display:none}
-  .menu-btn{display:block}
-  .status{display:none}
-  .rail{display:none}
-  .hero{grid-template-columns:1fr;grid-template-rows:auto 1fr auto auto auto;padding-top:84px}
-  .hero-top{padding-right:0}
-  .hero-top span:last-child{display:none}
-  .hero-title{grid-row:3;font-size:clamp(56px,17vw,130px)}
-  .hl-2{padding-left:0}
-  .hero-copy{grid-column:1;grid-row:4;padding-top:18px}
-  .hero-eeg{grid-row:5}
-  .hero-annot .a2{display:none}
-  .scroll-cue{display:none}
-  .panel{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;align-content:start;row-gap:16px;padding-top:4vh}
-  .panel-num{font-size:clamp(96px,28vw,200px)}
-  .panel-wave{height:110px;align-self:end}
-  .panel-cap,.ticks,.wl{display:none}
-  .problem .h2{font-size:28px}
-  .panel-desc{font-size:24px}
-  .dots{max-width:230px;gap:3px}
-  .problem-foot .source{font-size:10px}
-  .problem-in{padding-bottom:16px}
-  .dots{max-width:300px}
-  .problem-foot .source{font-size:11px}
-  .versus{grid-template-columns:1fr}
-  .vs-mid{height:80px}
-  .vs-mid span{writing-mode:horizontal-tb;transform:none}
-  .vs-mid svg{transform:rotate(90deg) scale(.2,4);opacity:.6}
-  .stats3{grid-template-columns:1fr}
-  .st + .st{padding-left:0;border-left:0;border-top:1px solid rgba(23,20,20,.15)}
-  .how-in{grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;padding-right:var(--gut)}
-  .how-words{grid-row:2;grid-column:1;display:flex;gap:.25em;font-size:clamp(32px,10vw,64px);margin-top:16px}
-  .how-panel{grid-column:1;grid-row:3;align-self:end;padding-bottom:14px}
-  .how-viz{height:140px}
-  .how-t{font-size:20px;margin:8px 0 10px}
-  .kv{display:none}
-  .how-steps{grid-row:4;grid-template-columns:repeat(5,1fr);font-size:8px;gap:4px}
-  .chart{grid-template-columns:44px minmax(0,1fr);grid-template-rows:240px auto}
-  .chart-y{font-size:8.5px}
-  .chart-note{margin-left:0}
-  .info{grid-template-columns:1fr;gap:18px}
-  .info-grid{grid-template-columns:1fr 1fr;gap:18px}
-  .modes{grid-template-columns:1fr}
-  .chapters{grid-template-columns:1fr}
-  .chapters button{padding:14px 0}
-  .ch{grid-template-columns:1fr}
-  .ch-viz{grid-template-rows:auto 260px auto}
-  .lbtn{grid-template-columns:40px minmax(0,1fr) 20px;gap:10px}
-  .lbtn .lr,.lbtn .lsrc{display:none}
-  .ldet{padding-left:50px}
-  .future-in{grid-template-columns:1fr;min-height:auto}
-  .future{min-height:auto;padding-bottom:0}
-  .orbit{position:relative;display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:40px;inset:auto}
-  .orbit li{position:static;animation:none}
-  .foot{grid-template-columns:1fr;gap:14px}
-  .cmp{min-width:0;table-layout:fixed}
-  .cmp th{font-size:7.5px;letter-spacing:.03em;padding:0 2px 12px;width:auto}
-  .cmp th:first-child{width:30%}
-  .cmp td{padding:14px 2px}
-  .cmp td:first-child{font-size:14px}
-  .cmp tr.me td{padding:18px 2px}
-  .cmp tr.me td:first-child{padding-left:12px}
-  .cmp tr.me svg{width:58px}
-  .me-note{display:none}
-  .d{width:10px;height:10px}.d.no{width:10px}
-}
-@media (max-width:520px){
-  .info-grid{grid-template-columns:1fr}
-  .ctas .btn{flex:1 1 auto;justify-content:center}
-  .dash-score b{font-size:72px}
-}
-
-/* reduced motion */
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
-  .grain{display:none}
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .sc,.fadein{opacity:1!important;transform:none!important}
+  .liquid svg{transform:scale(1.06)!important}
+  .dawn{height:auto}.dawn .pin{position:relative;height:auto;min-height:100svh;padding:110px 0}
 }
-.rm .problem,.rm .how{height:auto;overflow:visible}
-.rm .panels{display:grid;gap:60px}
-.rm .panel{position:relative;inset:auto;opacity:1!important;visibility:visible!important;transform:none!important}
-.rm .how-in{height:auto;min-height:100svh}
-.rm .how-stage{grid-area:auto;opacity:1;transform:none;margin-bottom:24px}
-.rm .how-panel{grid-auto-rows:auto}
-.rm .end-mark{opacity:1}
-.rm .end-in{margin-top:0}
+@media (max-width:900px){
+  .nav .links{display:none}
+  .split{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr}
+  .cell{min-height:0}
+  .cell + .cell{border-left:0;border-top:1px solid var(--rule)}
+  .cell .fix{margin-top:26px}
+  .fgrid{grid-template-columns:1fr}
+  .fgrid > div + div{border-left:0;border-top:1px dashed rgba(243,244,246,.35)}
+  .fgrid > div{min-height:0}
+}
+@media (max-width:560px){
+  .row2{grid-template-columns:1fr}
+  .dawn h2{font-size:clamp(44px,12.5vw,60px)}
+  .dawn .lead{font-size:16px}
+  .form form{padding:14px}
+  .fld input{height:44px}
+  .ring{display:none!important}
+}
+@media (max-height:720px){.dawn .lead,.dawn .fine{display:none}}
 </style>
 </head>
-<body class="is-loading">
+<body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="wordmark" viewBox="0 0 454 114">
-    <path fill="currentColor" fill-rule="evenodd" d="M0 0h20v75h42V0h20v114H62V91H20v23H0Z M104 0h66v16h-46v33h42v15h-42v34h48v16h-68Z M182 114L213 0h22l31 114h-20l-7-24h-30l-7 24Z M213 74h22l-11-46Z M278 0h80v16h-30v98h-20V16h-30Z M372 0h20v75h42V0h20v114h-20V91h-42v23h-20Z"/>
-  </symbol>
+  <symbol id="wm" viewBox="0 0 454 114"><path fill="currentColor" fill-rule="evenodd" d="M0 0h20v75h42V0h20v114H62V91H20v23H0Z M104 0h66v16h-46v33h42v15h-42v34h48v16h-68Z M182 114L213 0h22l31 114h-20l-7-24h-30l-7 24Z M213 74h22l-11-46Z M278 0h80v16h-30v98h-20V16h-30Z M372 0h20v75h42V0h20v114h-20V91h-42v23h-20Z"/></symbol>
 </svg>
 
-<!-- Loader -->
-<div class="loader" id="loader" aria-hidden="true">
-  <svg class="loader-mark"><use href="#wordmark"/></svg>
-  <div class="loader-line"><canvas data-wave="loader"></canvas></div>
-  <div class="loader-meta mono"><span>Calibrating signal</span><span class="loader-count">000</span></div>
-</div>
-
-<canvas id="gl" aria-hidden="true"></canvas>
-<div class="atmos" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
+<div class="liquid" aria-hidden="true"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <filter id="lq" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.0011 0.0042" numOctaves="3" seed="11" result="n"/>
+    <feGaussianBlur in="n" stdDeviation="11" result="b"/>
+    <feSpecularLighting in="b" surfaceScale="38" specularConstant="1.1" specularExponent="22" lighting-color="#fff" result="s"><feDistantLight azimuth="235" elevation="44"/></feSpecularLighting>
+    <feDiffuseLighting in="b" surfaceScale="38" diffuseConstant="1" lighting-color="#fff" result="d"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting>
+    <feComposite in="s" in2="d" operator="arithmetic" k1="0" k2=".55" k3=".7" k4="0"/>
+    <feColorMatrix type="matrix" values=".33 .33 .33 0 0  .33 .33 .33 0 .004  .33 .33 .33 0 .018  0 0 0 0 1"/>
+  </filter>
+  <g transform="rotate(-32 800 500)"><rect x="-500" y="-700" width="2600" height="2400" filter="url(#lq)"/></g>
+</svg></div>
 
 <header class="nav" id="nav">
-  <a href="#top" class="nav-mark" aria-label="Heath, back to top"><svg><use href="#wordmark"/></svg></a>
-  <nav class="nav-links" aria-label="Sections">
-    <a href="#problem">Problem</a>
-    <a href="#technology">Technology</a>
-    <a href="#night">The night</a>
-    <a href="#science">Science</a>
-    <a href="#difference">Difference</a>
-  </nav>
-  <div class="nav-right">
-    <span class="status mono"><i></i>In development</span>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr">Menu</span></button>
+
+  <div class="in">
+    <a href="#top" aria-label="Heath, back to top"><svg class="mark"><use href="#wm"/></svg></a>
+    <nav class="links" aria-label="Sections"><a href="#what">What is Heath</a><a href="#problems">The problems</a><a href="#how">How it works</a><a href="#research">Research</a></nav>
+    <a href="#join" class="pill">Join the waitlist</a>
   </div>
 </header>
 
-<div class="menu" id="menu" hidden>
-  <a href="#problem"><em>02</em>The problem</a>
-  <a href="#tracking"><em>03</em>Tracking isn't enough</a>
-  <a href="#technology"><em>04</em>How Heath works</a>
-  <a href="#night"><em>05</em>One night</a>
-  <a href="#science"><em>06</em>The science</a>
-  <a href="#difference"><em>07</em>The difference</a>
-  <a href="#future"><em>08</em>The future</a>
+<main id="top">
+
+<!-- 1. Hero -->
+<section class="hero" data-tone="dark" aria-labelledby="h1">
+  <canvas class="field-cv" id="heroField" aria-hidden="true"></canvas>
+  <div class="copy">
+    <h1 id="h1" class="fadein">Sleep, unbroken.</h1>
+    <p class="sub fadein d1">A wearable that reads your brain while you sleep, and plays quiet, perfectly timed sound to keep your night whole.</p>
+    <div class="cta fadein d2">
+      <a href="#join" class="btn btn-w">Join the waitlist <span class="ar">→</span></a>
+      <span class="status mono"><span class="g" data-t="In development"><span>In development</span></span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></span>
+    </div>
+  </div>
+  <svg class="cue fadein d3" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+</section>
+
+<div class="frame">
+
+  <!-- "Being built by people at": fill BUILT_BY in the script at the bottom; hidden until then -->
+  <section id="built" hidden class="block" style="padding-top:28px;padding-bottom:28px" aria-label="Being built by people at">
+    <div style="display:flex;gap:36px;flex-wrap:wrap;align-items:center"><span class="mono" style="color:var(--mute)">Being built by people at</span><ul id="builtList" style="display:flex;gap:40px;flex-wrap:wrap;font-weight:500;font-size:18px;color:var(--soft)"></ul></div>
+  </section>
+
+  <!-- 2. What Heath is, in one statement -->
+  <section class="block statement" id="what" aria-label="What is Heath">
+    <p id="stmt">At Heath, we're building a wearable that listens to your brain through the night and answers with quiet, precisely timed sound, so you fall asleep faster, stay asleep, and wake up restored.</p>
+  </section>
+
+  <!-- 3. The problems -->
+  <section id="problems" aria-labelledby="pTitle">
+    <div class="block" style="border-bottom:0;padding-bottom:40px">
+      <div class="probhead sc"><h2 id="pTitle">The problem</h2><p>Sleep breaks in three places. Heath is built for each one.</p></div>
+    </div>
+    <div class="grid3">
+      <article class="cell sc">
+        <span class="mono"><i style="background:var(--p1)"></i>01 · Falling asleep</span>
+        <h3>You lie awake, waiting for sleep.</h3>
+        <p class="stat chrome">15%</p><p class="of">of US adults take too long to fall asleep.</p>
+        <p class="fix"><b>How Heath helps</b>As you drift off, quiet sound timed to your brain's alpha rhythm.</p>
+      </article>
+      <article class="cell sc">
+        <span class="mono"><i style="background:var(--p2)"></i>02 · Staying asleep</span>
+        <h3>You wake in the night, and the night breaks.</h3>
+        <p class="stat chrome">18%</p><p class="of">of US adults can't stay asleep.</p>
+        <p class="fix"><b>How Heath helps</b>Watches for the fragile moments before you wake, and steps in quietly.</p>
+      </article>
+      <article class="cell sc">
+        <span class="mono"><i style="background:var(--p3)"></i>03 · Waking restored</span>
+        <h3>You sleep the hours, but wake up tired.</h3>
+        <p class="stat chrome">45%</p><p class="of">of US adults don't wake up feeling rested.</p>
+        <p class="fix"><b>How Heath helps</b>Times sound to your deep-sleep brain waves to help make them stronger.</p>
+      </article>
+    </div>
+    <p class="src">US adults, most days or every day. NCHS Data Brief 559, NHIS 2024.</p>
+  </section>
+
+  <!-- 4. How it works -->
+  <section class="block" id="how" aria-labelledby="hTitle">
+    <div class="split">
+      <div class="sc"><h2 id="hTitle">How it works</h2></div>
+      <div class="body">
+        <p>A sleep tracker tells you how you slept, <strong>after the night is over.</strong> Heath works <strong>during</strong> it.</p>
+        <ol class="steps" style="margin-top:28px">
+          <li><span class="mono">01</span><div><h3>It reads your brain.</h3><p>A thin, dry wearable records your brain waves (EEG) all night.</p></div></li>
+          <li><span class="mono">02</span><div><h3>It responds at the right moment.</h3><p>When your brain reaches a moment where sound can help, Heath plays a quiet tone. The rest of the night, it stays silent.</p></div></li>
+          <li><span class="mono">03</span><div><h3>It learns what works for you.</h3><p>Night after night, it keeps what helps you and drops what doesn't.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Research -->
+  <section class="block" id="research" aria-labelledby="rTitle">
+    <div class="split">
+      <div class="sc"><h2 id="rTitle">The research</h2></div>
+      <div class="body">
+        <p>Heath is built on published sleep science. These studies tested the science, not Heath itself: they explain the design, they are not proof that Heath works.</p>
+        <ol class="papers">
+          <li><a class="paper" href="https://scholar.google.com/scholar?q=Bressler+2024+Scientific+Reports+alpha+auditory+stimulation+sleep+onset" target="_blank" rel="noopener"><span><h3><span class="dot" style="background:var(--p1)"></span>Alpha-timed sound speeds up falling asleep</h3><span class="who">Bressler et al. · Scientific Reports · 2024 · RCT</span></span><span class="res">10.5 min faster than sham, in 21 adults who usually took 30+ min</span><span class="go">Read ↗</span></a></li>
+          <li><a class="paper" href="https://scholar.google.com/scholar?q=Hebron+2024+PLoS+Biology+alpha+phase+auditory+stimulation+sleep" target="_blank" rel="noopener"><span><h3><span class="dot" style="background:var(--p1)"></span>Timing matters: the wrong moment slows sleep</h3><span class="who">Hebron et al. · PLoS Biology · 2024</span></span><span class="res">The phase of the brain rhythm decides which way the effect goes</span><span class="go">Read ↗</span></a></li>
+          <li><a class="paper" href="https://scholar.google.com/scholar?q=Dimitriades+2026+Scientific+Reports+arousal+sleep+infraslow" target="_blank" rel="noopener"><span><h3><span class="dot" style="background:var(--p2)"></span>Sleep has fragile moments on a ~50-second rhythm</h3><span class="who">Dimitriades et al. · Scientific Reports · 2026</span></span><span class="res">154 people</span><span class="go">Read ↗</span></a></li>
+          <li><a class="paper" href="https://scholar.google.com/scholar?q=Sforza+2000+Clinical+Neurophysiology+cardiac+activation+during+arousal+in+humans" target="_blank" rel="noopener"><span><h3><span class="dot" style="background:var(--p2)"></span>Heart rate rises before you stir</h3><span class="who">Sforza et al. · Clinical Neurophysiology · 2000</span></span><span class="res">27 people</span><span class="go">Read ↗</span></a></li>
+          <li><a class="paper" href="https://scholar.google.com/scholar?q=Ngo+2013+Neuron+auditory+closed-loop+stimulation+of+the+sleep+slow+oscillation+enhances+memory" target="_blank" rel="noopener"><span><h3><span class="dot" style="background:var(--p3)"></span>Timed sound strengthens deep-sleep brain waves</h3><span class="who">Ngo et al. · Neuron · 2013; Diep et al. · 2021</span></span><span class="res">+7% on average, +18–22% in people who respond</span><span class="go">Read ↗</span></a></li>
+          <li><a class="paper" href="https://scholar.google.com/scholar?q=Grimaldi+2019+Sleep+strengthening+sleep+autonomic+interaction+acoustic+enhancement+slow+oscillations" target="_blank" rel="noopener"><span><h3><span class="dot" style="background:var(--p3)"></span>It also raises heart-rate variability in deep sleep</h3><span class="who">Grimaldi et al. · Sleep · 2019; Huwiler et al. · 2022</span></span><span class="res">4 of 5 studies positive</span><span class="go">Read ↗</span></a></li>
+          <li><a class="paper" href="https://scholar.google.com/scholar?q=Stanyer+2022+acoustic+stimulation+slow+wave+sleep+systematic+review+meta-analysis" target="_blank" rel="noopener"><span><h3><span class="dot" style="background:var(--p3)"></span>It doesn't add extra deep-sleep minutes</h3><span class="who">Stanyer et al. · 2022 · review of 16 studies</span></span><span class="res">An honest limit that shaped Heath's design</span><span class="go">Read ↗</span></a></li>
+          <li><a class="paper" href="https://scholar.google.com/scholar?q=Mikkelsen+2019+Scientific+Reports+accurate+whole-night+sleep+monitoring+dry-contact+ear-EEG" target="_blank" rel="noopener"><span><h3><span class="dot" style="background:var(--ink)"></span>A dry wearable can read sleep all night</h3><span class="who">Mikkelsen et al. · Scientific Reports · 2019</span></span><span class="res">Close agreement with lab sleep scoring (κ 0.73), 80 nights</span><span class="go">Read ↗</span></a></li>
+        </ol>
+        <p class="note"><strong>Still being tested by Heath:</strong> alpha-timed sound in people who sleep reasonably well (first human study, against sham, about 20 people), and forecasting wake-ups 30–60 seconds ahead, which no published model does yet.</p>
+      </div>
+    </div>
+  </section>
+
 </div>
 
-<aside class="rail" aria-hidden="true">
-  <div class="rail-bar"><i></i></div>
-  <ol>
-    <li data-for="top">01</li><li data-for="problem">02</li><li data-for="tracking">03</li><li data-for="technology">04</li><li data-for="night">05</li><li data-for="science">06</li><li data-for="difference">07</li><li data-for="future">08</li><li data-for="end">09</li>
-  </ol>
-</aside>
-
-<main>
-
-<!-- 01 HERO -->
-<section class="hero" id="top" data-scene="0" data-label="Opening">
-  <div class="hero-top mono">
-    <span>Sleep neurotechnology</span>
-    <span>EEG · Timed sound · Adaptive</span>
-  </div>
-
-  <h1 class="hero-title display" aria-label="Sleep. Unbroken.">
-    <span class="hl"><span class="hl-i">Sleep.</span></span>
-    <span class="hl hl-2"><span class="hl-i">Un<em>broken.</em></span></span>
-  </h1>
-
-  <div class="hero-copy">
-    <p class="hero-lead">Your brain doesn't sleep in straight lines. Your sleep technology shouldn't either.</p>
-    <p class="hero-sub">Meet Heath. A new approach to understanding and responding to your brain throughout the night.</p>
-    <div class="ctas">
-      <a href="#technology" class="btn btn-solid" data-magnetic><span>Explore the technology</span><i>→</i></a>
-      <a href="#science" class="btn btn-line" data-magnetic><span>Discover the science</span></a>
-    </div>
-  </div>
-
-  <div class="hero-annot mono" aria-hidden="true">
-    <span class="a2">α 8–12 Hz<br>δ slow waves</span>
-  </div>
-
-  <div class="hero-eeg" aria-hidden="true">
-    <div class="eeg-labels mono"><span>EEG</span><span>α band</span><span>Response</span></div>
-    <canvas data-wave="hero"></canvas>
-  </div>
-  <a href="#problem" class="scroll-cue mono" aria-label="Scroll to the next section"><span>Scroll</span><i></i></a>
-</section>
-
-<!-- 02 PROBLEM -->
-<section class="problem" id="problem" data-scene="1" data-label="The problem">
-  <div class="problem-in">
-    <header class="sec-head">
-      <span class="mono tag">02 — The problem</span>
-      <h2 class="h2" data-split>Sleep breaks in three places.</h2>
-    </header>
-
-    <div class="panels">
-      <article class="panel" data-i="0">
-        <div class="panel-num display"><span class="count" data-to="15">15</span><sup>%</sup></div>
-        <div class="panel-side">
-          <span class="mono tag-s">01 — Falling asleep</span>
-          <p class="panel-desc">take too long to fall asleep.</p>
-          <div class="dots" data-pct="15" aria-label="15 in 100 US adults"></div>
-          <p class="panel-cap mono">Fig. 2.1 — Alpha holds on. The relaxed-but-awake rhythm should fade at lights-out; a busy brain keeps it running.</p>
+<!-- 6. Waitlist: night slowly turns to dawn -->
+<section class="dawn" id="join" data-tone="dark" aria-labelledby="jTitle">
+  <div class="pin">
+    <canvas class="field-cv" id="dawnField" aria-hidden="true"></canvas>
+    <div class="txt">
+      <h2 id="jTitle" aria-label="Settled nights. Better days.">
+        <span class="slot" id="s1" aria-hidden="true"><span>Settled</span><span>Better</span></span>
+        <span class="slot" id="s2" aria-hidden="true"><span>nights.</span><span class="days">days.</span></span>
+      </h2>
+      <div class="end">
+        <p class="lead">Be the first to hear when Heath is ready.</p>
+        <div class="form">
+          <form id="wl" novalidate>
+            <div class="fld"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required></div>
+            <div class="row2">
+              <div class="fld"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required></div>
+              <div class="fld"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" required></div>
+            </div>
+            <button type="submit" class="btn" id="wlBtn">Join the waitlist <span class="ar">→</span></button>
+            <p class="st" id="st" role="status" aria-live="polite"></p>
+          </form>
         </div>
-        <div class="panel-wave"><canvas data-wave="alpha"></canvas><span class="mono wl">Move across the signal</span></div>
-      </article>
-      <article class="panel" data-i="1">
-        <div class="panel-num display"><span class="count" data-to="18">18</span><sup>%</sup></div>
-        <div class="panel-side">
-          <span class="mono tag-s">02 — Staying asleep</span>
-          <p class="panel-desc">can't stay asleep through the night.</p>
-          <div class="dots" data-pct="18" aria-label="18 in 100 US adults"></div>
-          <p class="panel-cap mono">Fig. 2.2 — Sleep thins out many times a night. Most arousals pass unnoticed. Some become full wake-ups.</p>
-        </div>
-        <div class="panel-wave"><canvas data-wave="arousal"></canvas><span class="mono wl">Move across the signal</span></div>
-      </article>
-      <article class="panel" data-i="2">
-        <div class="panel-num display"><span class="count" data-to="45">45</span><sup>%</sup></div>
-        <div class="panel-side">
-          <span class="mono tag-s">03 — Waking rested</span>
-          <p class="panel-desc">don't wake up feeling rested.</p>
-          <div class="dots" data-pct="45" aria-label="45 in 100 US adults"></div>
-          <p class="panel-cap mono">Fig. 2.3 — Deep sleep is when the body recovers: slow waves peak and the heart shifts into rest mode.</p>
-        </div>
-        <div class="panel-wave"><canvas data-wave="shallow"></canvas><span class="mono wl">Move across the signal</span></div>
-      </article>
-    </div>
-
-    <footer class="problem-foot">
-      <div class="ticks mono"><button data-go="0" class="on">01 Falling asleep</button><button data-go="1">02 Staying asleep</button><button data-go="2">03 Waking rested</button></div>
-      <p class="source">US adults reporting this most days or every day. 45% = adults not waking well-rested (54.8% do). Source: NCHS Data Brief 559, NHIS 2024.</p>
-    </footer>
-  </div>
-</section>
-
-<!-- 03 TRACKING -->
-<section class="tracking light" id="tracking" data-scene="1" data-label="Tracking isn't enough">
-  <div class="wrap">
-    <header class="sec-head">
-      <span class="mono tag">03 — Tracking isn't enough</span>
-      <h2 class="h2 h2-xl" data-split>Tracking sleep doesn't fix it.</h2>
-    </header>
-
-    <div class="versus">
-      <div class="vs-side vs-track">
-        <div class="vs-label"><span class="display">Tracking</span><span class="eq mono">= Observing</span></div>
-        <div class="dash" aria-label="Illustrative sleep tracker readout">
-          <div class="dash-top mono"><span>Last night</span><span>23:12 – 07:04</span></div>
-          <div class="dash-score"><b class="display">78</b><span class="mono">Sleep score</span></div>
-          <svg class="dash-hyp" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"></svg>
-          <div class="dash-rows mono">
-            <span>Deep <b>1h 12m</b></span><span>REM <b>1h 41m</b></span><span>Awake <b>4×</b></span>
-          </div>
-          <p class="dash-note mono">Recorded. Reported. Unchanged.</p>
-        </div>
-        <p class="vs-cap mono">A typical tracker readout · illustrative</p>
+        <p class="fine">We'll only use these details to tell you about Heath.</p>
       </div>
-
-      <div class="vs-mid" aria-hidden="true">
-        <svg viewBox="0 0 120 400" preserveAspectRatio="none"><path class="flow" d="M0 120 C 60 120, 60 200, 120 200"/><path class="flow f2" d="M0 280 C 60 280, 60 200, 120 200"/><path class="flow f3" d="M0 200 H 120"/></svg>
-        <span class="mono">Real time</span>
-      </div>
-
-      <div class="vs-side vs-heath">
-        <div class="vs-label"><span class="display">Heath</span><span class="eq mono">= Reading + Responding + Learning</span></div>
-        <div class="live">
-          <canvas data-wave="live"></canvas>
-          <div class="pipe mono"><span data-p="0">Detect</span><i></i><span data-p="1">Interpret</span><i></i><span data-p="2">Respond</span><i></i><span data-p="3">Learn</span></div>
-          <div class="live-log mono" aria-live="off"></div>
-        </div>
-        <p class="vs-cap mono">Closed-loop response · illustrative simulation</p>
-      </div>
-    </div>
-
-    <div class="stats3">
-      <div class="st">
-        <span class="mono tag-s">Trackers</span>
-        <b class="display"><span class="count" data-to="48">48</span>%</b>
-        <p>of US adults have used a sleep tracker. It shows them the night. It doesn't change it.</p>
-      </div>
-      <div class="st">
-        <span class="mono tag-s">Wearable programs</span>
-        <b class="display"><span class="count" data-to="4.5" data-dec="1">4.5</span><small> min</small></b>
-        <p>faster to fall asleep, pooled across 16 trials and 910 people. No change in insomnia scores.</p>
-      </div>
-      <div class="st st-dark">
-        <span class="mono tag-s">What's missing</span>
-        <p class="st-big">Sound helps or hurts sleep depending on the exact brain moment it lands on.</p>
-        <p>Only EEG sees that moment in real time. Heath is built on it.</p>
-      </div>
-    </div>
-    <p class="source">AASM sleep survey, Jan 2026. Zhu 2026, J Med Internet Res (meta-analysis of 16 RCTs). Ngo 2013, Neuron; Hebron 2024, PLoS Biol.</p>
-  </div>
-</section>
-
-<!-- 04 HOW -->
-<section class="how" id="technology" data-scene="2" data-label="How Heath works">
-  <div class="how-in">
-    <header class="how-head">
-      <span class="mono tag">04 — How Heath works</span>
-      <h2 class="h2" data-split>Your brain. In real time.</h2>
-    </header>
-
-    <ol class="how-words display" aria-label="Three capabilities">
-      <li data-s="0"><button>Read</button></li>
-      <li data-s="1"><button>Time</button></li>
-      <li data-s="2"><button>Learn</button></li>
-    </ol>
-
-    <div class="how-panel">
-      <div class="how-stage" data-s="0">
-        <span class="mono tag-s">01 — Read</span>
-        <p class="how-t">EEG, all night, on a thin dry wearable.</p>
-        <ul class="mono kv"><li><span>Signal</span>Brain activity (EEG)</li><li><span>Also</span>Heart signals</li><li><span>Form</span>Thin, dry wearable</li></ul>
-      </div>
-      <div class="how-stage" data-s="1">
-        <span class="mono tag-s">02 — Time</span>
-        <p class="how-t">Quiet sound at the exact brain moment that helps. Silence when it doesn't.</p>
-        <ul class="mono kv"><li><span>Drifting off</span>Alpha rhythm</li><li><span>Deep sleep</span>Slow-wave up-phase</li><li><span>Fragile</span>30–60 s ahead</li><li><span>Otherwise</span>Silence</li></ul>
-      </div>
-      <div class="how-stage" data-s="2">
-        <span class="mono tag-s">03 — Learn</span>
-        <p class="how-t">Tests what works for you, night after night, and drops what doesn't.</p>
-        <ul class="mono kv"><li><span>Method</span>Sound vs sham</li><li><span>Keeps</span>What works for you</li><li><span>Drops</span>What doesn't</li></ul>
-      </div>
-      <div class="how-viz"><canvas data-wave="stage"></canvas><span class="mono viz-tag">Simulation · illustrative</span></div>
-    </div>
-
-    <div class="how-steps mono" aria-hidden="true">
-      <span>Brain illuminates</span><span>Signals flow</span><span>Analysed</span><span>Sound pulse</span><span>System adapts</span>
-      <i class="how-prog"></i>
     </div>
   </div>
 </section>
 
-<!-- 05 NIGHT -->
-<section class="night light" id="night" data-scene="2" data-label="One night">
-  <div class="night-in wrap">
-    <div class="night-pin">
-    <header class="sec-head night-head">
-      <span class="mono tag">05 — One night. Three problems.</span>
-      <h2 class="h2" data-split>Every stage of sleep deserves a different response.</h2>
-    </header>
-
-    <div class="chart" id="chart">
-      <div class="chart-y mono"><span>Awake</span><span>REM</span><span>Light</span><span>Deep</span></div>
-      <div class="chart-plot" id="plot">
-        <svg class="hyp" viewBox="0 0 800 300" preserveAspectRatio="none" aria-hidden="true">
-          <defs><clipPath id="reveal"><rect id="revealRect" x="0" y="-10" width="0" height="320"/></clipPath></defs>
-          <g id="zones"></g>
-          <g class="grid"><line x1="0" x2="800" y1="20" y2="20"/><line x1="0" x2="800" y1="95" y2="95"/><line x1="0" x2="800" y1="170" y2="170"/><line x1="0" x2="800" y1="260" y2="260"/></g>
-          <path id="hypGhost" class="hyp-ghost"/>
-          <path id="hypLine" class="hyp-line" clip-path="url(#reveal)"/>
-        </svg>
-        <div class="zone-labels mono" id="zoneLabels"></div>
-        <div class="playhead" id="playhead"><span class="mono ph-time">23:00</span></div>
+<!-- 7. FAQ (also helps search engines and AI assistants understand Heath) -->
+<div class="frame">
+  <section class="block" id="faq" aria-labelledby="fTitle">
+    <div class="split">
+      <div class="sc"><h2 id="fTitle">Questions</h2></div>
+      <div class="body">
+        <details open><summary>What is Heath?</summary><p>Heath is a sleep wearable in development. It reads your brain waves through the night and plays quiet, precisely timed sound only at the moments research suggests it can help: to fall asleep faster, stay asleep and wake up restored. The rest of the night it stays silent, and over time it learns what works for you.</p></details>
+        <details><summary>Which sleep problems does Heath address?</summary><p>Three: taking too long to fall asleep, waking up in the night, and not waking up feeling rested. In the US, 15%, 18% and 45% of adults report these (NCHS Data Brief 559, NHIS 2024).</p></details>
+        <details><summary>How is it different from a sleep tracker?</summary><p>A tracker tells you how you slept, after the night is over. Heath is designed to act during the night, responding to your brain in real time.</p></details>
+        <details><summary>Is Heath available?</summary><p>Not yet. Heath is in development and is not a medical device. Join the waitlist to hear first when it's ready.</p></details>
       </div>
-      <div class="chart-x mono"><span>11 PM</span><span>1 AM</span><span>3 AM</span><span>5 AM</span><span>7 AM</span></div>
     </div>
-    <p class="mono chart-note">Illustrative sleep-cycle visualisation — not user or clinical data. Hover or drag across the night.</p>
-
-    <div class="info" id="info" aria-live="polite">
-      <div class="info-title"><span class="mono info-zone">—</span><b class="display info-name">Drifting off</b><span class="mono info-stage">Awake</span></div>
-      <dl class="info-grid">
-        <div><dt class="mono">In the brain</dt><dd data-k="brain"></dd></div>
-        <div><dt class="mono">Heath is designed to</dt><dd data-k="heath"></dd></div>
-        <div><dt class="mono">Signal monitored</dt><dd data-k="signal"></dd></div>
-        <div><dt class="mono">Intended outcome</dt><dd data-k="outcome"></dd></div>
-      </dl>
-    </div>
-    </div>
-
-    <div class="modes">
-      <div class="mode m1"><span class="mono"><i></i>01 Fall asleep</span><p>Alpha-timed sound as you drift off and again after a night waking.</p></div>
-      <div class="mode m2"><span class="mono"><i></i>02 Stay asleep</span><p>Identify fragile moments 30–60 seconds ahead and test quiet sound against doing nothing.</p></div>
-      <div class="mode m3"><span class="mono"><i></i>03 Sleep deeper</span><p>Slow-wave-timed sound during the first deep-sleep cycles.</p></div>
-    </div>
-    <p class="source">Each acts at a different point in the night, so they never compete for the same seconds.</p>
-  </div>
-</section>
-
-<!-- 06 SCIENCE -->
-<section class="science" id="science" data-scene="1" data-label="The science">
-  <div class="wrap">
-    <header class="sec-head">
-      <span class="mono tag">06 — The science</span>
-      <h2 class="h2 h2-xl" data-split>Built around the science of sleep.</h2>
-      <p class="sci-intro">Heath is built on published sleep research. These studies tested the science, not Heath. They give the reasons for the design. They are not proof that Heath works.</p>
-    </header>
-
-    <div class="legend mono" aria-label="Evidence key">
-      <span class="ev ev-est">Established finding</span>
-      <span class="ev ev-early">Early evidence</span>
-      <span class="ev ev-hyp">Heath hypothesis</span>
-      <span class="ev ev-test">Being tested</span>
-    </div>
-
-    <div class="chapters" role="tablist" aria-label="Research chapters">
-      <button role="tab" aria-selected="true" data-ch="0"><em class="display">01</em><span>Fall asleep faster</span></button>
-      <button role="tab" aria-selected="false" data-ch="1"><em class="display">02</em><span>Stay asleep</span></button>
-      <button role="tab" aria-selected="false" data-ch="2"><em class="display">03</em><span>Sleep deeper</span></button>
-    </div>
-
-    <div class="ch-body">
-      <!-- Chapter 1 -->
-      <article class="ch on" data-ch="0" role="tabpanel">
-        <div class="ch-text">
-          <span class="mono tag-s">What the research shows</span>
-          <div class="ch-stat display">−<span class="count" data-to="10.5" data-dec="1">10.5</span><small> min</small></div>
-          <p class="ch-lead">to fall asleep versus sham with alpha-timed sound, in 21 adults who usually took 30+ minutes to fall asleep.</p>
-          <p class="cite mono"><span class="ev ev-early">Early evidence</span> Bressler 2024, Scientific Reports (RCT)</p>
-          <div class="finds">
-            <button class="find" aria-expanded="false"><span class="ev ev-early"></span>Sound at the wrong alpha phase slows sleep onset.<i>+</i></button>
-            <div class="find-d" hidden><p>Timing decides direction: the same sound can help or hinder depending on the alpha phase it lands on.</p><p class="mono">Hebron 2024, PLoS Biology · Rated moderate</p></div>
-            <button class="find" aria-expanded="false"><span class="ev ev-early"></span>Alpha timing runs on a home EEG wearable.<i>+</i></button>
-            <div class="find-d" hidden><p>Alpha-timed sound has been delivered outside the lab, on a home EEG wearable.</p><p class="mono">Bressler 2023, J Neural Eng</p></div>
-            <button class="find" aria-expanded="false"><span class="ev ev-test"></span>Not yet tested: people who sleep reasonably well.<i>+</i></button>
-            <div class="find-d" hidden><p>Heath's first human study will test this, against sham, in about 20 people.</p><p class="mono">Heath · being tested</p></div>
-          </div>
-        </div>
-        <div class="ch-viz">
-          <div class="viz-bar mono"><span>Fig. 6.1 — Alpha fading at sleep onset</span><div class="seg" role="group" aria-label="Condition"><button class="on" data-v="1">Alpha-timed sound</button><button data-v="0">Sham</button></div></div>
-          <canvas data-wave="sci0"></canvas>
-          <p class="mono viz-note">Schematic, not study data. Only the −10.5 min mean difference comes from the study.</p>
-        </div>
-      </article>
-
-      <!-- Chapter 2 -->
-      <article class="ch" data-ch="1" role="tabpanel" hidden>
-        <div class="ch-text">
-          <span class="mono tag-s">What the research shows</span>
-          <div class="ch-stat display">~<span class="count" data-to="50">50</span><small> s</small></div>
-          <p class="ch-lead">Sleep moves between fragile and protected windows on a roughly 50-second rhythm, and arousals sit inside it.</p>
-          <p class="cite mono"><span class="ev ev-early">Early evidence</span> Dimitriades 2026, Scientific Reports (n=154)</p>
-          <div class="finds">
-            <button class="find" aria-expanded="false"><span class="ev ev-early"></span>Heart rate rises before an arousal starts.<i>+</i></button>
-            <div class="find-d" hidden><p>A heart signal leads the arousal, which is why Heath reads brain and heart together.</p><p class="mono">Sforza 2000, Clinical Neurophysiology (n=27) · Rated moderate</p></div>
-            <button class="find" aria-expanded="false"><span class="ev ev-hyp"></span>Forecasting wake-ups 30–60 s ahead.<i>+</i></button>
-            <div class="find-d" hidden><p>No published model forecasts wake-ups yet. Heath is building the first on public sleep data.</p><p class="mono">Heath hypothesis</p></div>
-            <button class="find" aria-expanded="false"><span class="ev ev-hyp"></span>Acting early prevents the wake-up.<i>+</i></button>
-            <div class="find-d" hidden><p>Unproven. If only prediction works, it still times back-to-sleep help and explains bad nights.</p><p class="mono">Heath hypothesis</p></div>
-          </div>
-          <p class="limit"><span class="mono">Limitation</span>Predicting wake-ups is plausible, but prevention remains unproven.</p>
-        </div>
-        <div class="ch-viz">
-          <div class="viz-bar mono"><span>Fig. 6.2 — Fragile and protected windows</span><span class="viz-read" id="sci1read">Hover the trace</span></div>
-          <canvas data-wave="sci1"></canvas>
-          <p class="mono viz-note">Schematic of the ~50 s rhythm. Arousal timing and heart-rate trace are illustrative.</p>
-        </div>
-      </article>
-
-      <!-- Chapter 3 -->
-      <article class="ch" data-ch="2" role="tabpanel" hidden>
-        <div class="ch-text">
-          <span class="mono tag-s">What the research shows</span>
-          <div class="ch-stat display">+18–22<small> %</small></div>
-          <p class="ch-lead">stronger slow waves in people who respond to timed sound, and about 7% on average, at home.</p>
-          <p class="cite mono"><span class="ev ev-est">Established finding</span> Ngo 2013, Neuron; Diep 2021; Philips home study</p>
-          <div class="bars">
-            <div class="bar"><span class="mono">Average</span><i style="--w:.07"></i><b class="mono">+7%</b></div>
-            <div class="bar hi"><span class="mono">Responders</span><i style="--w:.22" class="range"></i><b class="mono">+18–22%</b></div>
-          </div>
-          <div class="finds">
-            <button class="find" aria-expanded="false"><span class="ev ev-early"></span>Timed sound raised heart-rate variability in deep sleep.<i>+</i></button>
-            <div class="find-d" hidden><p>Higher heart-rate variability in deep sleep versus sham. 4 of 5 studies positive.</p><p class="mono">Grimaldi 2019, Sleep; Huwiler 2022 · Rated moderate</p></div>
-            <button class="find" aria-expanded="false"><span class="ev ev-est"></span>Up-phase sound boosts slow waves; wrong-phase sound doesn't.<i>+</i></button>
-            <div class="find-d" hidden><p>The phase of the slow wave the sound lands on decides whether it works.</p><p class="mono">Ngo 2013, Neuron · Rated strong</p></div>
-            <button class="find" aria-expanded="false"><span class="ev ev-test"></span>Learning who it helps.<i>+</i></button>
-            <div class="find-d" hidden><p>30 to 50% of people respond weakly, so Heath is designed to learn who it helps and switch off for those it doesn't.</p><p class="mono">Heath · being tested</p></div>
-          </div>
-          <p class="limit"><span class="mono">Limitation</span>It does not add deep-sleep minutes at home. No change across 16 studies (Stanyer 2022).</p>
-        </div>
-        <div class="ch-viz">
-          <div class="viz-bar mono"><span>Fig. 6.3 — Sound on the slow wave</span><div class="seg" role="group" aria-label="Sound timing"><button class="on" data-v="1">Up-phase</button><button data-v="0">Wrong phase</button></div></div>
-          <canvas data-wave="sci2"></canvas>
-          <p class="mono viz-note">Schematic. Shows where pulses land, not measured amplitudes.</p>
-        </div>
-      </article>
-    </div>
-
-    <div class="ledger">
-      <div class="ledger-head">
-        <h3 class="h3">Evidence ledger</h3>
-        <div class="filters mono" role="group" aria-label="Filter evidence">
-          <button class="on" data-f="all">All</button><button data-f="est">Established</button><button data-f="early">Early</button><button data-f="hyp">Hypothesis</button><button data-f="test">Being tested</button>
-        </div>
-      </div>
-      <div class="ledger-rows" id="ledger"></div>
-      <p class="source">Strength is Heath's own read of study size, controls and replication. "Established" here means rated strong; "early evidence" means rated moderate or not rated. These studies tested the science, not Heath.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 07 DIFFERENCE -->
-<section class="diff light" id="difference" data-scene="1" data-label="The difference">
-  <div class="wrap">
-    <header class="sec-head diff-head">
-      <span class="mono tag">07 — The difference</span>
-      <h2 class="h2 h2-xl" data-split>Not another sleep tracker.</h2>
-      <p class="diff-sub">Nobody acts before sleep breaks.</p>
-    </header>
-    <div class="cmp-wrap">
-      <table class="cmp" id="cmp">
-        <thead><tr><th scope="col"><span class="sr">Product</span></th><th scope="col">Reads the brain</th><th scope="col">Times sound to it</th><th scope="col">Fall asleep</th><th scope="col">Deep sleep</th><th scope="col">Acts before wake-ups</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-    <p class="source">Product claims as of Dec 2026, as documented in Heath's own pitch deck. This is a positioning comparison, not an independently verified assessment of live products. Ozlo helps you fall asleep with masking sound, not brain timing; its EEG product is planned for 2027. Heath is in development: its row shows what it is designed to do.</p>
-  </div>
-</section>
-
-<!-- 08 FUTURE -->
-<section class="future" id="future" data-scene="3" data-label="The future">
-  <div class="future-in wrap">
-    <div class="future-text">
-      <span class="mono tag">08 — The future of sleep</span>
-      <h2 class="h2 h2-xl" data-split>Sleep is the next frontier of human performance.</h2>
-      <p class="future-p" data-reveal>Better sleep isn't just about the hours you spend in bed. It's about what happens inside your brain during those hours.</p>
-      <p class="future-q display" data-reveal>Understand the signals. Respect the rhythms. Give your brain the conditions to rest.</p>
-    </div>
-    <ul class="orbit mono" aria-label="What sleep connects">
-      <li style="--x:58%;--y:14%">Brain activity</li>
-      <li style="--x:86%;--y:26%">Cognitive performance</li>
-      <li style="--x:54%;--y:46%">Recovery</li>
-      <li style="--x:90%;--y:58%">Physical restoration</li>
-      <li style="--x:60%;--y:78%">Sleep</li>
-      <li style="--x:84%;--y:88%">Everyday wellbeing</li>
-    </ul>
-  </div>
-  <div class="marquee display" aria-hidden="true"><div class="mq"><span>Sleep</span><span>Recovery</span><span>Cognition</span><span>Restoration</span><span>Wellbeing</span><span>Sleep</span><span>Recovery</span><span>Cognition</span><span>Restoration</span><span>Wellbeing</span></div></div>
-</section>
-
-<!-- 09 END -->
-<section class="end" id="end" data-scene="4" data-label="Heath">
-  <svg class="end-mark" role="img" aria-label="Heath"><use href="#wordmark"/></svg>
-  <div class="end-in">
-    <p class="end-tag display">Sleep, unbroken.</p>
-    <p class="end-copy">The future of sleep is not simply measured. It's understood.</p>
-    <a href="#technology" class="btn btn-solid" data-magnetic><span>Discover Heath</span><i>→</i></a>
-  </div>
-  <div class="end-glow" aria-hidden="true"></div>
-</section>
+  </section>
+</div>
 
 </main>
 
-<footer class="foot">
-  <svg class="foot-mark"><use href="#wordmark"/></svg>
-  <p>Heath is in development. Nothing on this site is medical advice. The research cited tested the science behind Heath, not Heath itself. Visualisations are illustrative.</p>
-  <a href="#top" class="mono">Back to top ↑</a>
+<footer data-tone="dark">
+  <div class="fgrid">
+    <div><p>Building the first wearable that responds to your brain while you sleep.</p><span class="mono">Heath is in development · Not a medical device</span></div>
+    <div><span class="mono">Stay close</span><a href="#join">Join the waitlist</a></div>
+    <div class="ring" aria-hidden="true">
+      <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><text fill="#F3F4F6" style="font:400 11px 'JetBrains Mono',monospace;letter-spacing:.32em"><textPath href="#circ">SLEEP · UNBROKEN · SLEEP · UNBROKEN ·</textPath></text></svg>
+    </div>
+  </div>
+  <div class="bigmark"><svg role="img" aria-label="Heath"><use href="#wm"/></svg></div>
+  <div class="legal"><span>© 2026 Heath. All rights reserved.</span><span>Sleep, unbroken.</span></div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
-/* HEATH — particle scene.
-   One point cloud that morphs between five procedural forms:
-   0 head of neural filaments · 1 signal field · 2 brain · 3 human figure · 4 wordmark */
-window.HeathScene = async function (canvas, opts = {}) {
-  const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
-  const mobile = matchMedia('(max-width: 860px)').matches;
-  const RM = !!opts.reduced;
-  const N = mobile ? 7000 : 15000;
+(function () {
+  /* ---- edit these ---- */
+  // Names for the "Being built by people at" strip, e.g. ["Company", "University"]. Empty = strip hidden.
+  var BUILT_BY = [];
+  // Where waitlist sign-ups are sent (POST, JSON {name,email,phone}). Connect this before going live.
+  var WAITLIST_ENDPOINT = '/api/waitlist';
+  /* -------------------- */
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: 'high-performance' });
-  const DPR = Math.min(window.devicePixelRatio || 1, 1.75);
-  renderer.setPixelRatio(DPR);
-  renderer.setClearColor(0x000000, 0);
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-  camera.position.set(0, 0, 9);
-  const group = new THREE.Group();
-  scene.add(group);
+  var d = document, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ease(a, b, p) { var t = clamp((p - a) / (b - a)); return t * t * (3 - 2 * t); }
 
-  /* ---------- helpers ---------- */
-  let seed = 7;
-  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); while (!v) v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
-  const dir = () => { const z = rnd() * 2 - 1, a = rnd() * Math.PI * 2, r = Math.sqrt(1 - z * z); return [r * Math.cos(a), z, r * Math.sin(a)]; };
-  const inEll = (p, e) => { const x = (p[0] - e.c[0]) / e.r[0], y = (p[1] - e.c[1]) / e.r[1], z = (p[2] - e.c[2]) / e.r[2]; return x * x + y * y + z * z < 0.985; };
-
-  /* ---------- 0: head ---------- */
-  function head() {
-    const P = new Float32Array(N * 3), K = new Float32Array(N);
-    const prims = [
-      { c: [0, .32, -.12], r: [.9, 1.0, 1.1], w: 3.2 },   // cranium
-      { c: [0, -.34, .3], r: [.7, .78, .78], w: 1.8 },    // face
-      { c: [0, -.93, .42], r: [.42, .3, .42], w: .5 },    // chin
-      { c: [0, -.27, 1.02], r: [.1, .26, .2], w: .12 },   // nose
-      { c: [0, .02, .82], r: [.56, .17, .26], w: .3 },    // brow
-      { c: [.7, -.22, -.06], r: [.1, .22, .14], w: .12 }, // ears
-      { c: [-.7, -.22, -.06], r: [.1, .22, .14], w: .12 },
-    ];
-    const wsum = prims.reduce((a, b) => a + b.w, 0);
-    const brainE = { c: [0, .42, -.14], r: [.7, .64, .84] };
-    const nSurf = Math.floor(N * .8);
-    let i = 0;
-    while (i < nSurf) {
-      let p, kind = 0;
-      if (rnd() < .07) { // neck
-        const a = rnd() * Math.PI * 2, y = -.75 - rnd() * 1.1;
-        p = [Math.cos(a) * .42, y, Math.sin(a) * .42 - .15];
-        if (p[1] < -1.6 && rnd() < .6) continue;
-      } else {
-        let t = rnd() * wsum, e = prims[0];
-        for (const q of prims) { if ((t -= q.w) <= 0) { e = q; break; } }
-        const d = dir();
-        p = [e.c[0] + d[0] * e.r[0], e.c[1] + d[1] * e.r[1], e.c[2] + d[2] * e.r[2]];
-        if (prims.some(q => q !== e && inEll(p, q))) continue;
-        if (p[1] < -.95 && p[2] < 0) continue;
-      }
-      const j = .012;
-      P[i * 3] = p[0] + gauss() * j; P[i * 3 + 1] = p[1] + gauss() * j; P[i * 3 + 2] = p[2] + gauss() * j;
-      K[i] = kind; i++;
-    }
-    for (; i < N; i++) { // inner brain glow
-      const d = dir(), r = Math.cbrt(rnd()) * .98;
-      P[i * 3] = brainE.c[0] + d[0] * brainE.r[0] * r;
-      P[i * 3 + 1] = brainE.c[1] + d[1] * brainE.r[1] * r;
-      P[i * 3 + 2] = brainE.c[2] + d[2] * brainE.r[2] * r;
-      K[i] = 1;
-    }
-    return { P, K };
+  if (BUILT_BY.length) {
+    d.getElementById('builtList').innerHTML = BUILT_BY.map(function (n) { return '<li>' + String(n).replace(/[<&>]/g, '') + '</li>'; }).join('');
+    d.getElementById('built').hidden = false;
   }
 
-  /* ---------- 1: field ---------- */
-  function field() {
-    const P = new Float32Array(N * 3), K = new Float32Array(N);
-    const cols = Math.round(Math.sqrt(N * 2.2)), rows = Math.ceil(N / cols);
-    for (let i = 0; i < N; i++) {
-      const cx = i % cols, cz = Math.floor(i / cols);
-      P[i * 3] = (cx / cols - .5) * 16 + gauss() * .02;
-      P[i * 3 + 1] = -1.9;
-      P[i * 3 + 2] = (cz / rows) * -9 + 2;
-      K[i] = cx % 17 === 0 ? .8 : .1;
-    }
-    return { P, K };
+  /* ---------- halftone fields (drawn dots, no images) ---------- */
+  function hash(i, j) { var n = (i * 374761393 + j * 668265263) | 0; n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967295; }
+  function vnoise(x, y) {
+    var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+    var u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+    var a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), e = hash(xi + 1, yi + 1);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + e) * u * v;
   }
+  function fbm(x, y) { return vnoise(x, y) * .55 + vnoise(x * 2.1, y * 2.1) * .3 + vnoise(x * 4.3, y * 4.3) * .15; }
 
-  /* ---------- 2: brain ---------- */
-  function brain() {
-    const P = new Float32Array(N * 3), K = new Float32Array(N);
-    for (let i = 0; i < N; i++) {
-      const u = rnd();
-      let x, y, z, k = .55;
-      if (u < .7) { // cortex hemispheres with gyri
-        const s = rnd() < .5 ? -1 : 1, d = dir();
-        const g = 1 + .07 * Math.sin(11 * d[0] + 3 * d[1]) * Math.cos(9 * d[1] - 5 * d[2]) + .045 * Math.sin(17 * d[2] + 4 * d[0]) + .03 * Math.sin(23 * d[1] + 7 * d[2]);
-        let dx = d[0];
-        if (dx * s < -.15) dx *= .35; // flatten medial wall
-        x = s * .64 + dx * .62 * g; y = d[1] * .78 * g + .05; z = d[2] * 1.14 * g;
-        if (y < -.45 && z > .5) y = -.45 + (y + .45) * .4; // temporal flatten
-      } else if (u < .79) { // cerebellum
-        const d = dir();
-        x = d[0] * .72; y = -.72 + d[1] * .3; z = -.78 + d[2] * .4;
-        k = .35;
-      } else if (u < .82) { // stem
-        const a = rnd() * Math.PI * 2, t = rnd();
-        x = Math.cos(a) * .14; z = -.3 + Math.sin(a) * .14; y = -.45 - t * 1.0;
-        k = .3;
-      } else { // inner volume
-        const s = rnd() < .5 ? -1 : 1, d = dir(), r = Math.cbrt(rnd()) * .85;
-        x = s * .6 + d[0] * .5 * r; y = d[1] * .62 * r + .05; z = d[2] * 1.0 * r; k = 1;
-      }
-      P[i * 3] = x; P[i * 3 + 1] = y; P[i * 3 + 2] = z; K[i] = k;
-    }
-    return { P, K };
-  }
-
-  /* ---------- sample a 2D drawing into points ---------- */
-  function sample2D(w, h, draw, map) {
-    const c = document.createElement('canvas'); c.width = w; c.height = h;
-    const x = c.getContext('2d'); x.fillStyle = '#fff'; draw(x);
-    const data = x.getImageData(0, 0, w, h).data;
-    const pts = [];
-    for (let y = 0; y < h; y += 1) for (let xx = 0; xx < w; xx += 1) if (data[(y * w + xx) * 4 + 3] > 128) pts.push(xx, y);
-    const P = new Float32Array(N * 3), K = new Float32Array(N);
-    const n = pts.length / 2;
-    for (let i = 0; i < N; i++) {
-      const j = Math.floor(rnd() * n);
-      const px = pts[j * 2] + rnd(), py = pts[j * 2 + 1] + rnd();
-      const r = map(px, py);
-      P[i * 3] = r[0]; P[i * 3 + 1] = r[1]; P[i * 3 + 2] = r[2]; K[i] = r[3];
-    }
-    return { P, K };
-  }
-
-  /* ---------- 3: human figure ---------- */
-  function body() {
-    return sample2D(220, 440, x => {
-      x.beginPath(); x.ellipse(110, 46, 25, 30, 0, 0, Math.PI * 2); x.fill();          // head
-      x.fillRect(100, 70, 20, 22);                                                      // neck
-      x.beginPath();                                                                    // torso
-      x.moveTo(62, 96); x.quadraticCurveTo(110, 84, 158, 96);
-      x.lineTo(150, 170); x.quadraticCurveTo(144, 210, 148, 240);
-      x.lineTo(72, 240); x.quadraticCurveTo(76, 210, 70, 170); x.closePath(); x.fill();
-      x.lineCap = 'round'; x.strokeStyle = '#fff';
-      x.lineWidth = 19; x.beginPath(); x.moveTo(66, 104); x.quadraticCurveTo(46, 170, 40, 250); x.stroke(); // arms
-      x.beginPath(); x.moveTo(154, 104); x.quadraticCurveTo(174, 170, 180, 250); x.stroke();
-      x.lineWidth = 27; x.beginPath(); x.moveTo(92, 236); x.lineTo(86, 420); x.stroke(); // legs
-      x.beginPath(); x.moveTo(128, 236); x.lineTo(134, 420); x.stroke();
-    }, (px, py) => {
-      const s = 4.6 / 440;
-      const isHead = py < 78;
-      return [(px - 110) * s, (220 - py) * s, gauss() * (isHead ? .16 : .12), isHead ? 1 : (py < 240 ? .75 : .6)];
-    });
-  }
-
-  /* ---------- 4: wordmark ---------- */
-  const MARK = 'M0 0h20v75h42V0h20v114H62V91H20v23H0Z M104 0h66v16h-46v33h42v15h-42v34h48v16h-68Z M182 114L213 0h22l31 114h-20l-7-24h-30l-7 24Z M213 74h22l-11-46Z M278 0h80v16h-30v98h-20V16h-30Z M372 0h20v75h42V0h20v114h-20V91h-42v23h-20Z';
-  function mark() {
-    const sc = 2;
-    return sample2D(454 * sc + 8, 114 * sc + 8, x => {
-      x.translate(4, 4); x.scale(sc, sc); x.fill(new Path2D(MARK), 'evenodd');
-    }, (px, py) => {
-      const s = (mobile ? 2.2 : 5.8) / (454 * sc);
-      return [(px - 227 * sc - 4) * s, (57 * sc + 4 - py) * s, gauss() * .03, .6];
-    });
-  }
-
-  const T = [head(), field(), brain(), body(), mark()];
-
-  /* ---------- points geometry ---------- */
-  const g = new THREE.BufferGeometry();
-  T.forEach((t, i) => g.setAttribute('aT' + i, new THREE.BufferAttribute(t.P, 3)));
-  g.setAttribute('position', new THREE.BufferAttribute(T[0].P, 3));
-  const Ka = new Float32Array(N * 4), Rn = new Float32Array(N);
-  for (let i = 0; i < N; i++) { for (let j = 0; j < 4; j++) Ka[i * 4 + j] = T[j].K[i]; Rn[i] = rnd(); }
-  g.setAttribute('aKa', new THREE.BufferAttribute(Ka, 4));
-  g.setAttribute('aKb', new THREE.BufferAttribute(T[4].K, 1));
-  g.setAttribute('aRand', new THREE.BufferAttribute(Rn, 1));
-
-  const U = {
-    uFrom: { value: 0 }, uTo: { value: 0 }, uMix: { value: 1 }, uTime: { value: 0 },
-    uDisperse: { value: 0 }, uSize: { value: mobile ? 2.8 : 2.7 }, uPix: { value: DPR },
-    uGlow: { value: 0 }, uRipT: { value: -99 }, uAlpha: { value: 1 }, uLearn: { value: 0 },
-    cA: { value: new THREE.Color('#F5F0EA') }, cB: { value: new THREE.Color('#B8C8E8') }, cS: { value: new THREE.Color('#E65B43') },
-  };
-
-  const mat = new THREE.ShaderMaterial({
-    uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    vertexShader: `
-      attribute vec3 aT0; attribute vec3 aT1; attribute vec3 aT2; attribute vec3 aT3; attribute vec3 aT4;
-      attribute vec4 aKa; attribute float aKb; attribute float aRand;
-      uniform float uFrom, uTo, uMix, uTime, uDisperse, uSize, uPix, uRipT, uGlow;
-      varying float vK; varying float vSig; varying float vA;
-      vec3 pick(float i){ if(i<.5) return aT0; if(i<1.5) return aT1; if(i<2.5) return aT2; if(i<3.5) return aT3; return aT4; }
-      float pickK(float i){ if(i<.5) return aKa.x; if(i<1.5) return aKa.y; if(i<2.5) return aKa.z; if(i<3.5) return aKa.w; return aKb; }
-      float w(float s, float m){ return (uFrom==s ? 1.-m : 0.) + (uTo==s ? m : 0.); }
-      void main(){
-        float m = clamp(uMix*1.6 - aRand*.6, 0., 1.); m = m*m*(3.-2.*m);
-        vec3 p = mix(pick(uFrom), pick(uTo), m);
-        float k = mix(pickK(uFrom), pickK(uTo), m);
-        vec3 n = normalize(vec3(sin(aRand*91.7)+.001, cos(aRand*57.3), sin(aRand*23.1+1.)));
-        p += n * sin(m*3.14159) * (.5 + aRand*1.2);
-        float fw = w(1., m);
-        p.y += fw * (sin(p.x*.8 + uTime*.7)*.32 + sin(p.z*1.2 - uTime*.45)*.22 + sin(p.x*2.3 + p.z*1.7 + uTime)*.06);
-        p += n * sin(uTime*.9 + aRand*6.283) * .014;
-        float hw = w(0., m);
-        p += n * uDisperse * hw * (1.2 + aRand*3.5);
-        p.y += uDisperse * hw * aRand * 1.5;
-        vec4 mv = modelViewMatrix * vec4(p, 1.);
-        gl_Position = projectionMatrix * mv;
-        float age = uTime - uRipT;
-        float d = length(p);
-        float ring = .8*exp(-pow(d - age*1.9, 2.)*16.) * smoothstep(2.6, .2, age) * step(0., age);
-        vSig = ring;
-        float fil = step(.985, fract(aRand*37.17 + uTime*.05)) * k;
-        vSig += fil * .55;
-        vK = k;
-        gl_PointSize = uSize * (.55 + aRand*.9) * (1. + ring*1.6 + k*.25) * uPix * (7. / -mv.z);
-        vA = (.42 + k*.38) * (1. - uDisperse*hw*.55) * (.75 + .25*sin(uTime*1.7 + aRand*40.)) * (1. + uGlow*k*.9);
-      }`,
-    fragmentShader: `
-      uniform vec3 cA; uniform vec3 cB; uniform vec3 cS; uniform float uGlow; uniform float uAlpha; uniform float uLearn;
-      varying float vK; varying float vSig; varying float vA;
-      void main(){
-        vec2 c = gl_PointCoord - .5; float r = length(c); if(r > .5) discard;
-        float f = smoothstep(.5, 0., r); f *= f;
-        vec3 col = mix(cA, cB, clamp(vK*(.55 + uGlow*.6), 0., 1.));
-        col = mix(col, cS, clamp(vSig*1.3 + uLearn*vK*.35, 0., 1.));
-        gl_FragColor = vec4(col, vA * f * uAlpha * (1. + vSig*2.2));
-      }`,
-  });
-  const points = new THREE.Points(g, mat);
-  points.frustumCulled = false;
-  group.add(points);
-
-  /* ---------- neural filaments ---------- */
-  const FC = mobile ? 40 : 80, FS = 48;
-  const fp = new Float32Array(FC * (FS - 1) * 2 * 3), fprog = new Float32Array(FC * (FS - 1) * 2), fseed = new Float32Array(FC * (FS - 1) * 2);
-  let fi = 0;
-  for (let c = 0; c < FC; c++) {
-    const ctrl = [];
-    for (let k = 0; k < 4; k++) { const d = dir(), r = .45 + rnd() * .55; ctrl.push(new THREE.Vector3(d[0] * r, d[1] * r, d[2] * r)); }
-    const pts = new THREE.CatmullRomCurve3(ctrl).getPoints(FS - 1);
-    const s = rnd();
-    for (let k = 0; k < FS - 1; k++) {
-      for (const q of [k, k + 1]) {
-        fp[fi * 3] = pts[q].x; fp[fi * 3 + 1] = pts[q].y; fp[fi * 3 + 2] = pts[q].z;
-        fprog[fi] = q / (FS - 1); fseed[fi] = s; fi++;
-      }
-    }
-  }
-  const fg = new THREE.BufferGeometry();
-  fg.setAttribute('position', new THREE.BufferAttribute(fp, 3));
-  fg.setAttribute('aProg', new THREE.BufferAttribute(fprog, 1));
-  fg.setAttribute('aSeed', new THREE.BufferAttribute(fseed, 1));
-  const FU = { uTime: U.uTime, uFil: { value: 1 }, cB: U.cB, cS: U.cS };
-  const fmat = new THREE.ShaderMaterial({
-    uniforms: FU, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    vertexShader: `attribute float aProg; attribute float aSeed; varying float vP; varying float vS;
-      void main(){ vP = aProg; vS = aSeed; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`,
-    fragmentShader: `uniform float uTime; uniform float uFil; uniform vec3 cB; uniform vec3 cS; varying float vP; varying float vS;
-      void main(){
-        float h = fract(uTime*(.12 + vS*.18) + vS*7.);
-        float g = exp(-pow((vP - h)*14., 2.));
-        vec3 col = mix(cB, cS, smoothstep(.2, .9, g));
-        gl_FragColor = vec4(col, uFil * (.08 + g));
-      }`,
-  });
-  const fil = new THREE.LineSegments(fg, fmat);
-  fil.frustumCulled = false;
-  group.add(fil);
-
-  /* ---------- state layout ---------- */
-  const L = mobile ? [
-    { x: 0, y: .9, s: 1.0 }, { x: 0, y: 0, s: .8 }, { x: 0, y: .25, s: .8 }, { x: 0, y: .3, s: .9 }, { x: 0, y: 1.5, s: 1 },
-  ] : [
-    { x: 1.5, y: .35, s: 1.3 }, { x: 0, y: 0, s: 1 }, { x: -.25, y: .05, s: 1.02 }, { x: 1.7, y: -.15, s: .95 }, { x: 0, y: .8, s: 1 },
-  ];
-  const FL = [{ p: [0, .42, -.14], s: [.7, .64, .84] }, null, { p: [0, .05, 0], s: [1.15, .74, 1.05] }, { p: [0, 1.75, 0], s: [.24, .26, .2] }, null];
-
-  const st = { from: 0, to: 0, mix: 1, heroP: 0 };
-  const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
-  addEventListener('pointermove', e => { mouse.tx = e.clientX / innerWidth * 2 - 1; mouse.ty = e.clientY / innerHeight * 2 - 1; }, { passive: true });
-
-  let mixTween = null;
-  function setState(s) {
-    if (s === st.to) return;
-    st.from = st.mix > .5 ? st.to : st.from;
-    st.to = s; st.mix = 0;
-    if (mixTween) mixTween.kill();
-    if (RM || !window.gsap) { st.mix = 1; return; }
-    mixTween = gsap.to(st, { mix: 1, duration: 2.2, ease: 'power2.inOut' });
-  }
-
-  function resize() {
-    const w = innerWidth, h = innerHeight;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h; camera.updateProjectionMatrix();
-  }
-  addEventListener('resize', resize);
-  resize();
-
-  const lerp = (a, b, t) => a + (b - a) * t;
-  const ease = t => t * t * (3 - 2 * t);
-  let t0 = performance.now(), last = 0, running = true;
-  document.addEventListener('visibilitychange', () => { running = !document.hidden; });
-
-  function frame(now) {
-    requestAnimationFrame(frame);
-    if (!running || !api.visible) return;
-    const t = (now - t0) / 1000 * (RM ? .25 : 1);
-    if (RM && now - last < 60) return; last = now;
-    U.uTime.value = t;
-    U.uFrom.value = st.from; U.uTo.value = st.to; U.uMix.value = st.mix;
-    U.uDisperse.value = st.heroP;
-    mouse.x += (mouse.tx - mouse.x) * .04; mouse.y += (mouse.ty - mouse.y) * .04;
-
-    const m = ease(st.mix), a = L[st.from], b = L[st.to];
-    group.position.set(lerp(a.x, b.x, m), lerp(a.y, b.y, m), 0);
-    const sc = lerp(a.s, b.s, m) * (1 + (st.to === 0 ? st.heroP * .25 : 0));
-    group.scale.setScalar(sc);
-    const rot = [ -1.2 + Math.sin(t * .2) * .32, 0, t * .16, Math.sin(t * .3) * .25, Math.sin(t * .25) * .12 ];
-    const rx = [.05, .28, .12, 0, 0];
-    group.rotation.y = lerp(rot[st.from], rot[st.to], m) + mouse.x * .3;
-    group.rotation.x = lerp(rx[st.from], rx[st.to], m) + mouse.y * .12;
-
-    // filaments follow head / brain / figure head
-    const fa = FL[st.from], fb = FL[st.to];
-    const wa = fa ? 1 - m : 0, wb = fb ? m : 0;
-    const A = fa || fb, B = fb || fa;
-    if (A) {
-      const k = fa && fb ? m : (fa ? 0 : 1);
-      fil.position.set(lerp(A.p[0], B.p[0], k), lerp(A.p[1], B.p[1], k), lerp(A.p[2], B.p[2], k));
-      fil.scale.set(lerp(A.s[0], B.s[0], k), lerp(A.s[1], B.s[1], k), lerp(A.s[2], B.s[2], k));
-    }
-    FU.uFil.value = (wa + wb) * (1 - st.heroP * (st.to === 0 ? 1 : 0)) * (.6 + U.uGlow.value * .6);
-    renderer.render(scene, camera);
-  }
-  requestAnimationFrame(frame);
-
-  const api = {
-    visible: true,
-    setState,
-    setHero(p) { st.heroP = p; },
-    setGlow(v) { U.uGlow.value = v; },
-    setLearn(v) { U.uLearn.value = v; },
-    setAlpha(v) { U.uAlpha.value = v; },
-    ripple() { U.uRipT.value = U.uTime.value; },
-  };
-  return api;
-};
-</script>
-<script>
-/* HEATH — interactions, canvases and scroll choreography */
-{
-const $ = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const TOUCH = matchMedia('(hover: none)').matches;
-const MOBILE = () => innerWidth <= 860;
-const C = { ink: '#F5F0EA', grey: '#DADCE2', lav: '#B8C8E8', sig: '#E65B43', char: '#171414', black: '#09090B' };
-const HAS_GSAP = !!(window.gsap && window.ScrollTrigger);
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-if (RM) document.documentElement.classList.add('rm');
-if (HAS_GSAP) gsap.registerPlugin(ScrollTrigger);
-
-/* ---------- smooth scroll ---------- */
-let lenis = null;
-if (HAS_GSAP && !RM && window.Lenis) {
-  lenis = new Lenis({ lerp: .085, smoothWheel: true, wheelMultiplier: .95 });
-  lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add(t => lenis.raf(t * 1000));
-  gsap.ticker.lagSmoothing(0);
-}
-function goTo(target) {
-  const el = typeof target === 'string' ? $(target) : target;
-  if (!el) return;
-  if (lenis) { lenis.resize && lenis.resize(); lenis.scrollTo(el.getBoundingClientRect().top + scrollY, { duration: 1.8, force: true, easing: t => 1 - Math.pow(1 - t, 4) }); }
-  else el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
-}
-document.addEventListener('click', e => {
-  const a = e.target.closest('a[href^="#"]');
-  if (!a) return;
-  const id = a.getAttribute('href');
-  if (id.length < 2) return;
-  e.preventDefault();
-  closeMenu();
-  goTo(id);
-});
-
-/* ---------- menu ---------- */
-const menuBtn = $('#menuBtn'), menu = $('#menu');
-function closeMenu() { if (!menu.hidden) { menu.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); lenis && lenis.start(); } }
-menuBtn.addEventListener('click', () => {
-  const open = menu.hidden;
-  menu.hidden = !open;
-  menuBtn.setAttribute('aria-expanded', String(open));
-  if (open) { lenis && lenis.stop(); HAS_GSAP && !RM && gsap.from($$('a', menu), { y: 40, opacity: 0, stagger: .05, duration: .8, ease: 'expo.out' }); }
-  else lenis && lenis.start();
-});
-addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
-
-/* ---------- magnetic buttons ---------- */
-if (!TOUCH) {
-  if (!RM) $$('[data-magnetic]').forEach(b => {
-    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .22}px,${(e.clientY - r.top - r.height / 2) * .3}px)`; });
-    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
-  });
-}
-
-const pad = n => String(n).padStart(2, '0');
-
-/* ---------- split headings ---------- */
-$$('[data-split]').forEach(el => {
-  const words = el.textContent.trim().split(/\s+/);
-  el.setAttribute('aria-label', el.textContent.trim());
-  el.innerHTML = words.map(w => `<span class="w" aria-hidden="true"><span class="wi">${w}</span></span>`).join(' ');
-});
-
-/* ---------- dots ---------- */
-$$('.dots').forEach(d => { d.innerHTML = '<i></i>'.repeat(100); });
-function lightDots(d, on) {
-  const n = +d.dataset.pct;
-  $$('i', d).forEach((i, k) => { i.style.transitionDelay = on ? (k * 14) + 'ms' : '0ms'; i.classList.toggle('lit', on && k < n); });
-}
-
-/* ---------- counters ---------- */
-function count(el) {
-  const to = parseFloat(el.dataset.to), dec = +(el.dataset.dec || 0);
-  if (!HAS_GSAP || RM) { el.textContent = to.toFixed(dec); return; }
-  const o = { v: 0 };
-  gsap.to(o, { v: to, duration: 1.8, ease: 'power3.out', onUpdate: () => { el.textContent = o.v.toFixed(dec); } });
-}
-
-/* =========================================================
-   CANVAS WAVES
-   ========================================================= */
-const waves = [];
-const DPR = Math.min(devicePixelRatio || 1, 2);
-function wave(el, draw, state = {}) {
-  const ctx = el.getContext('2d');
-  const w = { el, ctx, draw, vis: false, W: 0, H: 0, mx: -1, my: -1, s: state };
-  const size = () => { const r = el.getBoundingClientRect(); w.W = r.width; w.H = r.height; el.width = Math.max(1, r.width * DPR); el.height = Math.max(1, r.height * DPR); };
-  new ResizeObserver(size).observe(el); size();
-  new IntersectionObserver(es => { w.vis = es[0].isIntersecting; }, { rootMargin: '80px' }).observe(el);
-  el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); w.mx = e.clientX - r.left; w.my = e.clientY - r.top; });
-  el.addEventListener('pointerleave', () => { w.mx = -1; w.my = -1; });
-  waves.push(w);
-  return w;
-}
-function tick(now) {
-  const t = now / 1000 * (RM ? .2 : 1);
-  for (const w of waves) {
-    if (!w.vis || !w.W) continue;
-    const { ctx } = w;
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    ctx.clearRect(0, 0, w.W, w.H);
-    w.draw(w, t, ctx, w.W, w.H);
-  }
-  requestAnimationFrame(tick);
-}
-requestAnimationFrame(tick);
-
-const n1 = (x, t) => Math.sin(x * 1.71 + t * 13.1) * Math.sin(x * .773 - t * 7.3) * .5 + Math.sin(x * 3.3 + t * 21) * .2;
-const bump = (w, x, r = 110) => w.mx < 0 ? 0 : Math.exp(-Math.pow((x - w.mx) / r, 2));
-function line(ctx, W, fn, step = 2) { ctx.beginPath(); for (let x = 0; x <= W; x += step) { const y = fn(x); x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); }
-function mono(ctx, txt, x, y, col = 'rgba(245,240,234,.5)', align = 'left') { ctx.font = '9px "JetBrains Mono", monospace'; ctx.fillStyle = col; ctx.textAlign = align; ctx.fillText(txt.toUpperCase(), x, y); }
-
-const D = {
-  loader(w, t, ctx, W, H) {
-    const p = w.s.p || 0;
-    ctx.strokeStyle = C.ink; ctx.lineWidth = 1.2; ctx.globalAlpha = .9;
-    line(ctx, W * p, x => H / 2 + (Math.sin(x * .09 - t * 9) * .55 + n1(x * .05, t) * .5) * H * .32 * (1 - x / W * .3));
-    ctx.fillStyle = C.sig; ctx.beginPath(); ctx.arc(W * p, H / 2 + Math.sin(W * p * .09 - t * 9) * H * .17, 3, 0, 7); ctx.fill();
-  },
-  hero(w, t, ctx, W, H) {
-    const rows = [.22, .52, .82];
-    rows.forEach((r, ch) => {
-      const amp = H * (ch === 1 ? .1 : .07);
-      ctx.strokeStyle = ch === 2 ? C.sig : (ch === 1 ? C.lav : C.ink);
-      ctx.globalAlpha = ch === 0 ? .5 : .75; ctx.lineWidth = 1;
-      if (ch === 2) {
-        // response track: flat with quiet pulses at times
-        ctx.beginPath();
-        for (let x = 0; x <= W; x += 2) {
-          const ph = (x * .012 - t * 1.3) % (Math.PI * 2);
-          const pulse = Math.exp(-Math.pow(((x + t * 120) % 340) - 170, 2) / 40) * 1.4;
-          const y = H * r - pulse * amp * Math.sin(x * .6) - bump(w, x) * Math.sin(x * .3 + t * 8) * amp * .8;
-          x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+  function Field(cv, shape) {
+    var ctx = cv.getContext('2d'), w = 0, h = 0, dpr = Math.min(devicePixelRatio || 1, 2), cell = 7, t = Math.random() * 100, last = 0, on = true, self = this;
+    this.tint = [143, 166, 214]; this.p = 0;
+    function size() { var r = cv.getBoundingClientRect(); w = r.width; h = r.height; cell = w < 600 ? 5.5 : 7; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = 'rgb(' + self.tint.join(',') + ')';
+      ctx.beginPath();
+      var sc = 1 / 150, cols = Math.ceil(w / cell), rows = Math.ceil(h / cell);
+      for (var j = 0; j < rows; j++) {
+        var y = j * cell + cell / 2, yn = y / h;
+        for (var i = 0; i < cols; i++) {
+          var x = i * cell + cell / 2;
+          var v = shape(fbm(x * sc + t * .035, y * sc * 1.7 - t * .012), x / w, yn, self.p);
+          if (v <= .06) continue;
+          var r = Math.min(v, 1) * cell * .56;
+          ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 6.2832);
         }
-        ctx.stroke();
-        return;
       }
-      line(ctx, W, x => {
-        const sp = Math.exp(-Math.pow(((x + t * 90 * (ch + 1)) % 900) - 450, 2) / 2400) * Math.sin(x * .55 + t * 18) * .9;
-        const v = Math.sin(x * .035 + t * 2.4 + ch) * .55 + Math.sin(x * (ch === 1 ? .22 : .11) - t * 5.3 + ch * 2) * .35 + n1(x * .1, t + ch) * .35 + sp;
-        return H * r + v * amp * (1 + bump(w, x, 140) * 1.8);
-      });
-    });
-    ctx.globalAlpha = 1;
-  },
-  alpha(w, t, ctx, W, H) {
-    const mid = H / 2, lo = W * .12;
-    ctx.strokeStyle = 'rgba(245,240,234,.2)'; ctx.setLineDash([2, 4]); ctx.beginPath(); ctx.moveTo(lo, 0); ctx.lineTo(lo, H); ctx.stroke(); ctx.setLineDash([]);
-    mono(ctx, 'Lights out', lo + 6, 12);
-    // ideal fade envelope
-    ctx.strokeStyle = C.lav; ctx.globalAlpha = .55; ctx.setLineDash([4, 5]);
-    line(ctx, W, x => mid - H * .36 * (x < lo ? 1 : Math.max(0, 1 - (x - lo) / (W * .4))), 6); ctx.setLineDash([]);
-    mono(ctx, 'Alpha should fade', W * .34, mid - H * .2, C.lav);
-    // actual alpha persists
-    ctx.globalAlpha = 1; ctx.strokeStyle = C.ink; ctx.lineWidth = 1.3;
-    line(ctx, W, x => mid + Math.sin(x * .19 - t * 10) * H * .34 * (.8 + .2 * Math.sin(x * .012 + t)) * (1 + bump(w, x) * .5) + n1(x * .08, t) * 6, 1.5);
-    mono(ctx, 'Alpha holds on', W - 8, H - 8, C.sig, 'right');
-  },
-  arousal(w, t, ctx, W, H) {
-    const mid = H / 2, sp = 70, period = 340;
-    const off = t * sp;
-    ctx.strokeStyle = C.ink; ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    for (let x = 0; x <= W; x += 1.5) {
-      const u = x + off, k = ((u % period) + period) % period;
-      const burst = Math.exp(-Math.pow((k - period * .7) / 14, 2));
-      const y = mid + Math.sin(u * .03) * H * .26 + burst * Math.sin(u * 1.4) * H * .38 * (1 + bump(w, x) * .4) + n1(u * .05, 0) * 4;
-      x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      ctx.fill();
     }
-    ctx.stroke();
-    // arousal markers
-    for (let n = Math.floor(off / period) - 1; n < (off + W) / period + 1; n++) {
-      const x = n * period + period * .7 - off;
-      if (x < -20 || x > W + 20) continue;
-      const wake = ((n % 3) + 3) % 3 === 2;
-      ctx.strokeStyle = wake ? C.sig : 'rgba(245,240,234,.35)'; ctx.setLineDash([2, 3]);
-      ctx.beginPath(); ctx.moveTo(x, 4); ctx.lineTo(x, H - 4); ctx.stroke(); ctx.setLineDash([]);
-      mono(ctx, wake ? 'Wake-up' : 'Arousal · passes', x + 6, 12, wake ? C.sig : 'rgba(245,240,234,.5)');
+    function loop(now) {
+      if (on && now - last > 40) { t += RM ? 0 : .09; draw(); last = now; }
+      if (!RM) requestAnimationFrame(loop);
     }
-  },
-  shallow(w, t, ctx, W, H) {
-    const mid = H / 2;
-    ctx.strokeStyle = C.lav; ctx.globalAlpha = .45; ctx.setLineDash([4, 5]);
-    line(ctx, W, x => mid + Math.sin(x * .022 - t * .9) * H * .4, 3); ctx.setLineDash([]);
-    mono(ctx, 'Deep, slow waves', 8, 12, C.lav);
-    ctx.globalAlpha = 1; ctx.strokeStyle = C.ink; ctx.lineWidth = 1.3;
-    line(ctx, W, x => mid + Math.sin(x * .022 - t * .9) * H * .13 * (1 + bump(w, x, 160) * 1.6) + n1(x * .06, t) * 5 + Math.sin(x * .2 + t * 3) * 3, 1.5);
-    mono(ctx, 'Shallow night', W - 8, H - 8, C.sig, 'right');
-  },
-  live(w, t, ctx, W, H) {
-    const now = W * .82, mid = H * .42, k = .028, speed = 60, amp = H * .2;
-    const phase = x => (x - now) * k + t * speed * k;
-    // grid
-    ctx.strokeStyle = 'rgba(245,240,234,.06)';
-    for (let x = 0; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-    // signal until now
-    ctx.strokeStyle = C.ink; ctx.lineWidth = 1.3;
-    ctx.beginPath();
-    for (let x = 0; x <= now; x += 1.5) { const p = phase(x); const y = mid - Math.sin(p) * amp - n1(x * .07 + t * 4, t) * 7 - Math.sin(x * .25 + t * 9) * 3; x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
-    ctx.stroke();
-    // future: dotted prediction
-    ctx.beginPath(); ctx.strokeStyle = 'rgba(184,200,232,.5)'; ctx.setLineDash([2, 4]);
-    for (let x = now; x <= W; x += 3) { const y = mid - Math.sin(phase(x)) * amp; x === now ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
-    ctx.stroke(); ctx.setLineDash([]);
-    // now line
-    ctx.strokeStyle = C.sig; ctx.beginPath(); ctx.moveTo(now, 10); ctx.lineTo(now, H - 60); ctx.stroke();
-    mono(ctx, 'Now', now + 6, 20, C.sig);
-    mono(ctx, 'EEG · slow wave', 14, 20);
-    // pulses on the rising edge (phase = 2πn), every second cycle is silent
-    const p0 = phase(0), p1 = phase(now);
-    for (let n = Math.ceil(p0 / (Math.PI * 2)); n <= Math.floor(p1 / (Math.PI * 2)); n++) {
-      const x = now + (n * Math.PI * 2 - p1) / k;
-      const active = n % 3 !== 0;
-      const age = (now - x) / (speed);
-      if (active) {
-        ctx.fillStyle = C.sig; ctx.beginPath(); ctx.arc(x, mid, 3.5, 0, 7); ctx.fill();
-        const r = 4 + age * 26;
-        ctx.strokeStyle = `rgba(230,91,67,${Math.max(0, .7 - age * .25)})`; ctx.beginPath(); ctx.arc(x, mid, r, 0, 7); ctx.stroke();
-        ctx.fillStyle = 'rgba(230,91,67,.9)'; ctx.fillRect(x - .5, H - 92, 1, 18);
-        mono(ctx, 'Sound', x + 4, H - 78, C.sig);
-      } else {
-        ctx.strokeStyle = 'rgba(245,240,234,.35)'; ctx.beginPath(); ctx.arc(x, mid, 3.5, 0, 7); ctx.stroke();
-        mono(ctx, 'Silent', x + 4, H - 78, 'rgba(245,240,234,.4)');
-      }
-    }
-  },
-  stage(w, t, ctx, W, H) {
-    const s = w.s.stage || 0;
-    if (s === 0) {
-      const ch = [['EEG · raw', C.ink, .16, .35], ['EEG · alpha band', C.lav, .5, .6], ['Heart rate', C.sig, .82, .2]];
-      ch.forEach(([lab, col, r, a], i) => {
-        ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.globalAlpha = .9;
-        line(ctx, W, x => {
-          if (i === 2) { const k = (x + t * 50) % 70; return H * r - (k < 4 ? (k * 4) : k < 8 ? (32 - k * 4) : 0) * .7 - Math.sin(x * .02 + t) * 3; }
-          return H * r + (Math.sin(x * (i ? .3 : .09) - t * (i ? 12 : 4)) * .6 + n1(x * .1, t + i) * (i ? .2 : .8)) * H * .1 * (i ? (.6 + .4 * Math.sin(x * .02 - t)) : 1);
-        }, 1.5);
-        ctx.globalAlpha = 1; mono(ctx, lab, 8, H * r - H * .12, 'rgba(245,240,234,.55)');
-      });
-    } else if (s === 1) {
-      const mid = H * .48, k = .035, amp = H * .26;
-      const gate = x => Math.sin((x + t * 40) * .006) > -.2;
-      ctx.strokeStyle = C.lav; ctx.lineWidth = 1.3;
-      line(ctx, W, x => mid - Math.sin(x * k - t * 2.2) * amp - n1(x * .08, t) * 3, 1.5);
-      for (let n = 0; n < 30; n++) {
-        const x = (n * Math.PI * 2 + t * 2.2) / k;
-        const xx = x % (W + 200) - 20;
-        if (xx < 0 || xx > W) continue;
-        if (gate(xx)) { ctx.fillStyle = C.sig; ctx.beginPath(); ctx.arc(xx, mid, 3.5, 0, 7); ctx.fill(); ctx.fillRect(xx - .5, H - 26, 1, 14); }
-      }
-      // gate band
-      ctx.fillStyle = 'rgba(245,240,234,.05)';
-      for (let x = 0; x < W; x += 2) if (!gate(x)) ctx.fillRect(x, 0, 2, H - 30);
-      mono(ctx, 'Pulse on rising edge', 8, 14, C.sig);
-      mono(ctx, 'Shaded = silence', W - 8, 14, 'rgba(245,240,234,.5)', 'right');
-    } else {
-      const nights = 14, rows = ['Alpha onset', 'Pre-arousal', 'Slow-wave'];
-      const lw = Math.min(90, W * .3), cw = (W - lw - 14) / nights, ch = (H - 40) / 3;
-      const prog = (t * 2.2) % (nights + 4);
-      rows.forEach((r, ri) => {
-        mono(ctx, r, 8, 24 + ri * ch + ch / 2, 'rgba(245,240,234,.6)');
-        for (let n = 0; n < nights; n++) {
-          if (n > prog) continue;
-          const x = lw + n * cw, y = 14 + ri * ch;
-          const dropped = ri === 2 && n >= 8;
-          const sham = (n * 7 + ri * 3) % 4 === 0;
-          const good = ri === 2 ? false : ((n * 5 + ri) % 3 !== 0);
-          ctx.globalAlpha = dropped ? .18 : 1;
-          if (sham) { ctx.strokeStyle = 'rgba(245,240,234,.5)'; ctx.strokeRect(x + 2, y + 4, cw - 4, ch - 10); }
-          else { ctx.fillStyle = good ? C.sig : 'rgba(184,200,232,.55)'; ctx.fillRect(x + 2, y + 4, cw - 4, ch - 10); }
-          ctx.globalAlpha = 1;
-        }
-        if (ri === 2 && prog > 8) { ctx.strokeStyle = C.sig; ctx.beginPath(); ctx.moveTo(lw + 8 * cw, 14 + ri * ch + ch / 2 - 3); ctx.lineTo(W - 4, 14 + ri * ch + ch / 2 - 3); ctx.stroke(); mono(ctx, 'Dropped for this person', W - 6, 14 + ri * ch + ch / 2 - 8, C.sig, 'right'); }
-      });
-      mono(ctx, 'Nights →', lw, H - 6, 'rgba(245,240,234,.5)');
-      mono(ctx, '□ sham  ■ sound', W - 6, H - 6, 'rgba(245,240,234,.5)', 'right');
-    }
-  },
-  sci0(w, t, ctx, W, H) {
-    const on = w.s.v !== 0;
-    const tracks = [{ lab: 'Sham', fade: .78, y: .3, col: 'rgba(245,240,234,.75)' }, { lab: 'Alpha-timed sound', fade: .5, y: .72, col: C.lav }];
-    const x0 = 30, x1 = W - 20;
-    tracks.forEach((tr, i) => {
-      const active = on ? i === 1 : i === 0;
-      ctx.globalAlpha = active ? 1 : .3;
-      const fx = x0 + (x1 - x0) * tr.fade;
-      ctx.strokeStyle = tr.col; ctx.lineWidth = 1.2;
-      line(ctx, W, x => {
-        if (x < x0) return H * tr.y;
-        const env = x < fx - 60 ? 1 : x < fx ? (fx - x) / 60 : 0;
-        return H * tr.y + Math.sin(x * .32 - t * 10) * H * .1 * env * (1 + bump(w, x) * .5) + n1(x * .05, t) * (env ? 3 : 1.5) + (x > fx ? Math.sin(x * .03 - t) * H * .04 : 0);
-      }, 1.2);
-      mono(ctx, tr.lab, x0, H * tr.y - H * .15, active ? (i ? C.lav : C.ink) : 'rgba(245,240,234,.4)');
-      ctx.fillStyle = active ? C.ink : 'rgba(245,240,234,.4)';
-      ctx.fillRect(fx, H * tr.y - H * .12, 1, H * .24);
-      mono(ctx, 'Asleep', fx + 5, H * tr.y + H * .14, active ? C.ink : 'rgba(245,240,234,.4)');
-      if (i === 1 && on) for (let k = 0; k < 14; k++) { const x = x0 + 22 + k * ((fx - x0 - 30) / 14); ctx.fillStyle = C.sig; ctx.fillRect(x, H * tr.y + H * .16, 2, 8); }
-    });
-    ctx.globalAlpha = 1;
-    const a = x0 + (x1 - x0) * .5, b = x0 + (x1 - x0) * .78, y = H * .51;
-    ctx.strokeStyle = C.sig; ctx.beginPath(); ctx.moveTo(a, y); ctx.lineTo(b, y); ctx.moveTo(a, y - 5); ctx.lineTo(a, y + 5); ctx.moveTo(b, y - 5); ctx.lineTo(b, y + 5); ctx.stroke();
-    mono(ctx, '−10.5 min, mean vs sham', (a + b) / 2, y - 8, C.sig, 'center');
-    ctx.strokeStyle = 'rgba(245,240,234,.2)'; ctx.beginPath(); ctx.moveTo(x0, H - 18); ctx.lineTo(x1, H - 18); ctx.stroke();
-    mono(ctx, 'Lights out', x0, H - 4); mono(ctx, 'Time →', x1, H - 4, 'rgba(245,240,234,.5)', 'right');
-  },
-  sci1(w, t, ctx, W, H) {
-    const x0 = 10, x1 = W - 10, span = 200; // seconds shown
-    const sx = s => x0 + (s / span) * (x1 - x0);
-    const fr = s => Math.sin((s / 50) * Math.PI * 2 - Math.PI / 2); // fragility, period 50 s
-    const shift = (t * 6) % 50;
-    // windows
-    for (let s = 0; s < span; s += 1) { const f = fr(s + shift); if (f > .2) { ctx.fillStyle = `rgba(230,91,67,${(f - .2) * .14})`; ctx.fillRect(sx(s), 0, sx(1) - sx(0) + 1, H - 22); } }
-    // fragility curve
-    ctx.strokeStyle = C.lav; ctx.lineWidth = 1.3;
-    line(ctx, W, x => { const s = (x - x0) / (x1 - x0) * span; return H * .36 - fr(s + shift) * H * .2; }, 2);
-    mono(ctx, 'Fragility · ~50 s rhythm', x0 + 4, 14, C.lav);
-    // arousal events + heart rate
-    const ar = [];
-    for (let k = -1; k < 6; k++) { const s = k * 50 + 25 - shift + 3; if (k % 2 === 0) ar.push(s); }
-    ctx.strokeStyle = C.sig; ctx.lineWidth = 1.2;
-    line(ctx, W, x => { const s = (x - x0) / (x1 - x0) * span; let hr = 0; for (const a of ar) { const d = a - s; if (d > 0 && d < 12) hr += (12 - d) / 12; else if (d <= 0 && d > -6) hr += 1 + d / 6; } return H * .78 - hr * H * .12 - Math.sin(s * 2.1) * 2; }, 2);
-    mono(ctx, 'Heart rate', x0 + 4, H * .7, C.sig);
-    for (const a of ar) { const x = sx(a); if (x < x0 || x > x1) continue; ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(x, H * .36 - fr(a + shift) * H * .2, 4, 0, 7); ctx.fill(); mono(ctx, 'Arousal', x + 6, H * .36 - fr(a + shift) * H * .2 - 8, C.ink); ctx.strokeStyle = 'rgba(245,240,234,.2)'; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(x, 20); ctx.lineTo(x, H - 22); ctx.stroke(); ctx.setLineDash([]); }
-    ctx.strokeStyle = 'rgba(245,240,234,.2)'; ctx.beginPath(); ctx.moveTo(x0, H - 18); ctx.lineTo(x1, H - 18); ctx.stroke();
-    for (let s = 0; s <= span; s += 50) mono(ctx, s + ' s', sx(s), H - 4, 'rgba(245,240,234,.45)', s === 0 ? 'left' : s === span ? 'right' : 'center');
-    // hover readout
-    const read = document.getElementById('sci1read');
-    if (w.mx >= 0) {
-      const s = (w.mx - x0) / (x1 - x0) * span, f = fr(s + shift);
-      ctx.strokeStyle = C.ink; ctx.beginPath(); ctx.moveTo(w.mx, 0); ctx.lineTo(w.mx, H - 18); ctx.stroke();
-      if (read) read.textContent = f > .2 ? 'Fragile window' : f < -.2 ? 'Protected window' : 'Transition';
-    } else if (read && read.textContent !== 'Hover the trace') read.textContent = 'Hover the trace';
-  },
-  sci2(w, t, ctx, W, H) {
-    const up = w.s.v !== 0, mid = H * .45, k = .022, sp = 1.4;
-    const ph = x => x * k - t * sp;
-    ctx.strokeStyle = 'rgba(245,240,234,.12)'; ctx.beginPath(); ctx.moveTo(0, mid); ctx.lineTo(W, mid); ctx.stroke();
-    ctx.strokeStyle = C.ink; ctx.lineWidth = 1.4;
-    line(ctx, W, x => mid - Math.sin(ph(x)) * H * .28 * (up ? (1 + .08 * Math.max(0, Math.sin(ph(x) * .5))) : 1) * (1 + bump(w, x) * .2) - n1(x * .05, t) * 3, 1.5);
-    // pulses
-    const target = up ? 0 : Math.PI; // rising zero-crossing vs falling
-    const p0 = ph(0), p1 = ph(W);
-    for (let n = Math.ceil((p0 - target) / (Math.PI * 2)); n <= Math.floor((p1 - target) / (Math.PI * 2)); n++) {
-      const x = (n * Math.PI * 2 + target + t * sp) / k;
-      if (x < 0 || x > W) continue;
-      const y = mid - Math.sin(ph(x)) * H * .28;
-      ctx.fillStyle = up ? C.sig : 'rgba(245,240,234,.55)';
-      ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fill();
-      for (let b = 0; b < 3; b++) ctx.fillRect(x - 6 + b * 5, H - 40, 2, 12);
-    }
-    mono(ctx, up ? 'Pulses on the rising edge' : 'Pulses at the wrong phase', 8, 14, up ? C.sig : 'rgba(245,240,234,.6)');
-    mono(ctx, 'Pink-noise pulses', 8, H - 46, 'rgba(245,240,234,.5)');
-    mono(ctx, up ? 'Slow waves strengthened' : 'No boost', W - 8, 14, up ? C.lav : 'rgba(245,240,234,.5)', 'right');
-  },
-};
-
-$$('canvas[data-wave]').forEach(c => { const k = c.dataset.wave; if (D[k]) c._w = wave(c, D[k], { v: 1, stage: 0 }); });
-
-/* ---------- segmented toggles ---------- */
-$$('.seg').forEach(seg => {
-  const cv = seg.closest('.ch-viz').querySelector('canvas');
-  seg.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    $$('button', seg).forEach(x => x.classList.toggle('on', x === b));
-    if (cv._w) cv._w.s.v = +b.dataset.v;
-  });
-});
-
-/* =========================================================
-   TRACKING — dashboard + pipeline
-   ========================================================= */
-{
-  const svg = $('.dash-hyp');
-  const lv = [0, 2, 3, 2, 1, 2, 3, 2, 0, 2, 1, 2, 3, 2, 1, 2, 0, 2, 1, 2, 2, 1, 0];
-  svg.innerHTML = lv.map((l, i) => `<rect x="${i * (300 / lv.length) + 1}" y="${l * 18}" width="${300 / lv.length - 2}" height="${80 - l * 18}"/>`).join('');
-  const steps = $$('.pipe span'), log = $('.live-log');
-  const msgs = [['Detect', 'Slow-wave rising edge'], ['Interpret', 'Deep sleep · cycle 1'], ['Respond', 'Pulse · 50 ms pink noise'], ['Learn', 'Logged: sound vs silent']];
-  let k = 0;
-  const lines = [];
-  setInterval(() => {
-    if (RM) return;
-    steps.forEach((s, i) => s.classList.toggle('on', i === k));
-    const d = new Date();
-    lines.unshift(`${pad(d.getMinutes())}:${pad(d.getSeconds())} <b>${msgs[k][0]}</b> ${msgs[k][1]}`);
-    lines.length = Math.min(lines.length, 4);
-    log.innerHTML = lines.join('<br>');
-    k = (k + 1) % 4;
-  }, 1100);
-  if (RM) steps.forEach(s => s.classList.add('on'));
-}
-
-/* =========================================================
-   NIGHT TIMELINE
-   ========================================================= */
-const Y = [20, 95, 170, 260];
-const NAMES = ['Awake', 'REM', 'Light', 'Deep'];
-const SEG = [[0, .57, 0], [.57, .96, 2], [.96, 1.73, 3], [1.73, 2.02, 2], [2.02, 2.27, 1], [2.27, 2.51, 2], [2.51, 3.08, 3], [3.08, 3.47, 2], [3.47, 3.55, 0], [3.55, 3.85, 2], [3.85, 4.24, 1], [4.24, 4.71, 2], [4.71, 5.0, 3], [5.0, 5.53, 2], [5.53, 5.61, 0], [5.61, 5.96, 2], [5.96, 6.53, 1], [6.53, 7.12, 2], [7.12, 7.2, 0], [7.2, 7.51, 2], [7.51, 7.8, 1], [7.8, 8, 0]];
-const ZONES = [[0, .96, 1], [.96, 1.73, 3], [2.51, 3.08, 3], [3.23, 3.47, 2], [4.71, 5.0, 3], [5.29, 5.53, 2], [6.88, 7.12, 2]];
-const INFO = {
-  drift: { name: 'Drifting off', zone: '01 · Fall asleep', brain: 'Alpha, the relaxed-but-awake rhythm, has to fade for sleep to begin. A busy brain holds on to it.', heath: 'Play short, quiet sound pulses timed to the alpha rhythm so it fades sooner.', signal: 'Alpha rhythm phase · EEG', outcome: 'Fall asleep faster. Measured as time to sleep on EEG, sound vs sham.' },
-  wake: { name: 'Night waking', zone: '01 · Fall asleep', brain: 'A full wake-up. Once awake, it can be hard to drift back.', heath: 'Use the same alpha-timed mode to help you drift back to sleep.', signal: 'Alpha rhythm phase · EEG', outcome: 'Less time awake after first falling asleep.' },
-  fragile: { name: 'Fragile window', zone: '02 · Stay asleep', brain: 'Sleep swings between fragile and protected windows on a ~50 s rhythm. Heart rate rises before an arousal starts.', heath: 'Spot fragile moments 30–60 s ahead, then test quiet sound against doing nothing.', signal: 'EEG + heart rate', outcome: 'Fewer arousals becoming wake-ups. Prediction is plausible; prevention is unproven.' },
-  light: { name: 'Light sleep', zone: 'No intervention', brain: 'Sleep thins out many times a night. Most arousals pass unnoticed.', heath: 'Watch, and stay silent unless a fragile moment is forming.', signal: 'EEG + heart rate', outcome: 'Undisturbed sleep. Silence is the default.' },
-  deep: { name: 'Deep sleep', zone: '03 · Sleep deeper', brain: 'Slow waves peak and the heart shifts into rest mode. This is when the body recovers.', heath: 'Play soft pink-noise pulses on the rising edge of slow waves in the first 2–3 cycles. Pause every few seconds; switch off for people it doesn’t help.', signal: 'Slow-wave phase · EEG', outcome: 'Stronger slow waves and higher HRV in deep sleep. Not more deep-sleep minutes.' },
-  rem: { name: 'REM', zone: 'No intervention', brain: 'Dreaming sleep. Brain activity looks close to waking.', heath: 'Stay silent. None of Heath’s three modes act during REM.', signal: 'EEG · to know when not to act', outcome: 'REM left undisturbed.' },
-  morning: { name: 'Morning', zone: 'Learn', brain: 'Waking up.', heath: 'Ask how fast you drifted off and how rested you feel, alongside the night’s EEG.', signal: 'Your morning rating', outcome: 'Each night informs what Heath tries next.' },
-};
-{
-  const X = h => h / 8 * 800;
-  let d = '';
-  SEG.forEach(([a, b, s], i) => { d += i ? ` V${Y[s]} H${X(b)}` : `M${X(a)} ${Y[s]} H${X(b)}`; });
-  $('#hypLine').setAttribute('d', d);
-  $('#hypGhost').setAttribute('d', d);
-  $('#zones').innerHTML = ZONES.map(([a, b, z]) => `<rect class="zone z${z}" data-z="${z}" x="${X(a)}" y="0" width="${X(b) - X(a)}" height="300"/>`).join('');
-  $('#zoneLabels').innerHTML = ZONES.map(([a, b, z]) => `<span style="left:${(a + b) / 16 * 100}%">0${z}</span>`).join('') +
-    SEG.filter(s => s[2] === 0 && s[0] > 1 && s[0] < 7.5).map(s => `<i style="left:${s[0] / 8 * 100}%;top:${20 / 300 * 100}%"></i>`).join('');
-}
-const plot = $('#plot'), ph = $('#playhead'), phT = $('.ph-time', ph), rr = $('#revealRect'), info = $('#info');
-let nightScrollH = 0, hoverH = null, lastKey = '';
-function infoKey(h) {
-  const seg = SEG.find(s => h >= s[0] && h < s[1]) || SEG[SEG.length - 1];
-  const zone = ZONES.find(z => h >= z[0] && h < z[1]);
-  const st = seg[2];
-  if (st === 0) return h < 1 ? 'drift' : h > 7.7 ? 'morning' : 'wake';
-  if (st === 3) return 'deep';
-  if (st === 1) return 'rem';
-  if (zone && zone[2] === 2) return 'fragile';
-  if (zone && zone[2] === 1) return 'drift';
-  return 'light';
-}
-function stageName(h) { const seg = SEG.find(s => h >= s[0] && h < s[1]) || SEG[SEG.length - 1]; return NAMES[seg[2]]; }
-function renderNight(h, reveal) {
-  h = clamp(h, 0, 7.999);
-  ph.style.left = (h / 8 * 100) + '%';
-  const mins = Math.round(h * 60), hh = (23 + Math.floor(mins / 60)) % 24, mm = mins % 60;
-  phT.textContent = `${pad(hh)}:${pad(mm)} · ${stageName(h)}`;
-  phT.style.transform = h > 6.6 ? 'translateX(calc(-100% - 12px))' : '';
-  rr.setAttribute('width', (reveal ?? h) / 8 * 800);
-  const k = infoKey(h);
-  if (k !== lastKey) {
-    lastKey = k;
-    const o = INFO[k];
-    $('.info-name', info).textContent = o.name;
-    $('.info-zone', info).textContent = o.zone;
-    $('.info-stage', info).textContent = 'Stage · ' + stageName(h);
-    $$('dd', info).forEach(dd => { dd.textContent = o[dd.dataset.k]; });
-    if (HAS_GSAP && !RM) gsap.fromTo($$('.info-name, dd', info), { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .6, stagger: .04, ease: 'expo.out' });
-    const z = ZONES.find(z => h >= z[0] && h < z[1]);
-    $$('.zone').forEach(r => r.classList.toggle('dim', !!z && +r.dataset.z !== z[2]));
+    this.redraw = draw;
+    size(); draw();
+    addEventListener('resize', function () { size(); draw(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { on = es[0].isIntersecting; }).observe(cv);
+    if (!RM) requestAnimationFrame(loop);
   }
-}
-function plotH(e) { const r = plot.getBoundingClientRect(); return clamp((e.clientX - r.left) / r.width, 0, 1) * 8; }
-plot.addEventListener('pointermove', e => { hoverH = plotH(e); renderNight(hoverH, Math.max(hoverH, nightScrollH)); });
-plot.addEventListener('pointerdown', e => { hoverH = plotH(e); renderNight(hoverH, Math.max(hoverH, nightScrollH)); });
-plot.addEventListener('pointerleave', () => { hoverH = null; renderNight(nightScrollH); });
-renderNight(RM ? 0 : 0, RM ? 8 : 0);
 
-/* =========================================================
-   SCIENCE — tabs, finds, ledger
-   ========================================================= */
-{
-  const tabs = $$('.chapters button'), chs = $$('.ch');
-  const show = i => {
-    tabs.forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
-    chs.forEach((c, k) => {
-      const on = k === i;
-      c.hidden = !on; c.classList.toggle('on', on);
-      if (on) {
-        $$('.count', c).forEach(count);
-        $$('.bar i', c).forEach(b => { b.style.setProperty('--s', 0); requestAnimationFrame(() => requestAnimationFrame(() => b.style.setProperty('--s', 1))); });
-        if (HAS_GSAP && !RM) gsap.fromTo(c.children, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .9, stagger: .08, ease: 'expo.out' });
-      }
-    });
-    HAS_GSAP && ScrollTrigger.refresh();
-  };
-  tabs.forEach((b, i) => b.addEventListener('click', () => show(i)));
-  $('.chapters').addEventListener('keydown', e => {
-    const i = tabs.findIndex(b => b.getAttribute('aria-selected') === 'true');
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = (i + (e.key === 'ArrowRight' ? 1 : 2)) % 3; show(n); tabs[n].focus(); }
+  // hero: a band of slow "night clouds", denser up top, thinning toward the bottom
+  new Field(d.getElementById('heroField'), function (n, x, y) {
+    var band = 1 - Math.min(Math.abs(y - .34) * 1.9, 1);
+    return (n - .5) * 2.6 + band * .6 - .3;
   });
-  $$('.find').forEach(b => b.addEventListener('click', () => {
-    const d = b.nextElementSibling, open = b.getAttribute('aria-expanded') !== 'true';
-    b.setAttribute('aria-expanded', String(open)); d.hidden = !open;
-    if (open && HAS_GSAP && !RM) gsap.from(d, { height: 0, opacity: 0, duration: .5, ease: 'expo.out', clearProps: 'height' });
-  }));
 
-  const L = [
-    ['01', 'Alpha-timed sound speeds sleep onset', '−10.5 min vs sham, n=21', 'Moderate', 'Bressler 2024, Sci Rep', 'early', '21 adults who usually took 30+ minutes to fall asleep. Randomised, sound vs sham.'],
-    ['01', 'Wrong alpha phase slows onset', 'Phase decides direction', 'Moderate', 'Hebron 2024, PLoS Biol', 'early', 'The same sound helps or hinders depending on the alpha phase it lands on.'],
-    ['01', 'Alpha timing runs on a home EEG wearable', 'Feasibility', 'Not rated', 'Bressler 2023, J Neural Eng', 'early', 'Alpha-timed sound delivered outside the lab.'],
-    ['02', 'Arousals follow a ~50 s rhythm', 'n=154', 'Moderate', 'Dimitriades 2026, Sci Rep', 'early', 'Sleep swings between fragile and protected windows on a slow rhythm of roughly 50 s, and arousals sit inside it.'],
-    ['02', 'Heart rate rises before arousals', 'n=27', 'Moderate', 'Sforza 2000, Clin Neurophysiol', 'early', 'A heart signal leads the arousal.'],
-    ['03', 'Timed sound strengthens slow waves', '+7% avg, +18–22% responders', 'Strong', 'Ngo 2013, Neuron; Diep 2021', 'est', 'Up-phase sound boosts slow waves; wrong-phase sound doesn’t. Home figures from the Philips home study and Diep 2021.'],
-    ['03', 'It raises heart-rate variability', '4 of 5 studies positive', 'Moderate', 'Grimaldi 2019, Sleep; Huwiler 2022', 'early', 'Higher heart-rate variability in deep sleep versus sham.'],
-    ['03', 'It doesn’t add deep-sleep minutes', 'No change across 16 studies', 'Strong (null)', 'Stanyer 2022', 'est', 'A limit Heath designs around. Heath does not claim more deep-sleep minutes.'],
-    ['All', 'Dry wearable EEG reads sleep all night', 'κ 0.73 vs lab scoring, 80 nights', 'Moderate', 'Mikkelsen 2019', 'early', 'Agreement between a dry wearable and lab sleep scoring.'],
-    ['02', 'Wake-ups can be forecast 30–60 s ahead', 'No published model yet', '—', 'Heath', 'hyp', 'No published model forecasts wake-ups yet. Heath is building the first on public sleep data.'],
-    ['02', 'Acting early prevents a wake-up', 'Unproven', '—', 'Heath', 'hyp', 'Prediction is plausible; prevention is unproven. If only prediction works, it still times back-to-sleep help and explains bad nights.'],
-    ['01', 'Alpha-timed sound in people who sleep reasonably well', 'Not yet tested', '—', 'Heath first human study', 'test', 'Planned: versus sham, about 20 people.'],
-    ['All', 'Per-person learning: keep what works, drop what doesn’t', 'In development', '—', 'Heath', 'test', '30 to 50% respond weakly to slow-wave sound, so Heath tests each mode per person over successive nights.'],
-  ];
-  const EVN = { est: 'Established finding', early: 'Early evidence', hyp: 'Heath hypothesis', test: 'Being tested' };
-  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  $('#ledger').innerHTML = L.map((r, i) => `
-    <div class="lrow" data-c="${r[5]}">
-      <button class="lbtn" aria-expanded="false" aria-controls="ld${i}">
-        <span class="lch">${r[0]}</span><span class="lf"><span class="ev ev-${r[5]}" title="${EVN[r[5]]}"></span> ${esc(r[1])}</span><span class="lr">${esc(r[2])}</span><span class="ls">${esc(r[3])}</span><span class="lsrc">${esc(r[4])}</span><span class="lx">+</span>
-      </button>
-      <div class="ldet" id="ld${i}" hidden><p>${esc(r[6])}</p><p class="mono" style="font-size:10px;color:var(--lav)">${EVN[r[5]]} · ${esc(r[4])} · ${esc(r[2])}</p></div>
-    </div>`).join('');
-  $$('.lbtn').forEach(b => b.addEventListener('click', () => {
-    const row = b.parentElement, open = !row.classList.contains('open');
-    row.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); b.nextElementSibling.hidden = !open;
-    HAS_GSAP && ScrollTrigger.refresh();
-  }));
-  $$('.filters button').forEach(f => f.addEventListener('click', () => {
-    $$('.filters button').forEach(x => x.classList.toggle('on', x === f));
-    const v = f.dataset.f;
-    const rows = $$('.lrow');
-    rows.forEach(r => { r.hidden = v !== 'all' && r.dataset.c !== v; });
-    if (HAS_GSAP && !RM) gsap.fromTo(rows.filter(r => !r.hidden), { opacity: 0, x: -12 }, { opacity: 1, x: 0, stagger: .04, duration: .5, ease: 'expo.out' });
-    HAS_GSAP && ScrollTrigger.refresh();
-  }));
-}
-
-/* =========================================================
-   COMPARISON
-   ========================================================= */
-{
-  const rows = [['Oura, Whoop', [0, 0, 0, 0, 0]], ['Ozlo', [0, 0, 1, 0, 0]], ['Elemind', [1, 1, 1, 0, 0]], ['NextSense', [1, 1, 0, 1, 0]]];
-  const cols = ['Reads the brain', 'Times sound to it', 'Fall asleep', 'Deep sleep', 'Acts before wake-ups'];
-  const cell = (v, c, i) => `<td data-c="${c}"><span class="d${v ? '' : ' no'}" style="transition-delay:${i * 60 + c * 70}ms" role="img" aria-label="${cols[c]}: ${v ? 'yes' : 'no'}"></span></td>`;
-  $('#cmp tbody').innerHTML = rows.map(([n, v], i) => `<tr><td>${n}</td>${v.map((x, c) => cell(x, c, i)).join('')}</tr>`).join('') +
-    `<tr class="gap"><td colspan="6"></td></tr><tr class="me"><td><svg aria-label="Heath"><use href="#wordmark"/></svg><span class="me-note">In development · intended</span></td>${[1, 1, 1, 1, 1].map((x, c) => cell(x, c, 5)).join('')}</tr>`;
-  const t = $('#cmp');
-  t.addEventListener('pointerover', e => {
-    const td = e.target.closest('td[data-c],th'); if (!td) return;
-    const c = td.dataset.c ?? (td.cellIndex - 1);
-    $$('td,th', t).forEach(x => x.classList.toggle('col-on', String(x.dataset.c ?? (x.cellIndex - 1)) === String(c) && c >= 0 && !x.closest('.me')));
+  // waitlist: the same field, but light rises from below as you scroll and the dots warm from night-blue to dawn-orange
+  var dawnField = new Field(d.getElementById('dawnField'), function (n, x, y, p) {
+    var dx = x - .5, dy = y - 1.08, dist = Math.sqrt(dx * dx * 1.4 + dy * dy);
+    var glow = p * (1.05 - dist * 1.5);
+    var band = (1 - p) * (1 - Math.min(Math.abs(y - .3) * 2, 1)) * .5;
+    return (n - .45) * 2.2 + band + glow - .1;
   });
-  t.addEventListener('pointerleave', () => $$('.col-on', t).forEach(x => x.classList.remove('col-on')));
-  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { t.classList.add('in'); o.disconnect(); } }, { threshold: .3 }).observe(t);
-}
 
-/* =========================================================
-   SCENE
-   ========================================================= */
-let scene = null;
-const sceneReady = (window.HeathScene ? window.HeathScene($('#gl'), { reduced: RM }) : Promise.reject())
-  .then(s => { scene = s; return s; })
-  .catch(err => { console.warn('3D scene unavailable', err); $('#gl').style.display = 'none'; return null; });
-
-/* =========================================================
-   LOADER + INTRO
-   ========================================================= */
-const loaderCv = $('[data-wave="loader"]')._w;
-function intro() {
-  document.body.classList.remove('is-loading');
-  if (!HAS_GSAP || RM) { $('#loader').remove(); return; }
-  const tl = gsap.timeline();
-  tl.to('#loader', { yPercent: -100, duration: 1.1, ease: 'expo.inOut' })
-    .set('#loader', { display: 'none' })
-    .from('.hl-i', { yPercent: 105, duration: 1.4, stagger: .14, ease: 'expo.out' }, '-=.55')
-    .from('.hero-title em', { color: '#F5F0EA', duration: 1.6, ease: 'power2.out' }, '-=.8')
-    .from(['.hero-lead', '.hero-sub', '.ctas'], { y: 30, opacity: 0, duration: 1, stagger: .1, ease: 'expo.out' }, '-=1.2')
-    .from(['.hero-top', '.hero-annot span', '.hero-eeg', '.nav', '.rail', '.scroll-cue'], { opacity: 0, duration: 1.2, stagger: .06 }, '-=1');
-}
-{
-  const cnt = $('.loader-count');
-  if (!HAS_GSAP || RM) { Promise.race([sceneReady, new Promise(r => setTimeout(r, 1500))]).then(intro); }
-  else {
-    const o = { p: 0 };
-    const minTime = gsap.to(o, { p: 1, duration: 1.7, ease: 'power2.inOut', onUpdate: () => { cnt.textContent = String(Math.round(o.p * 100)).padStart(3, '0'); if (loaderCv) loaderCv.s.p = o.p; } });
-    Promise.all([minTime.then ? minTime.then() : null, Promise.race([sceneReady, new Promise(r => setTimeout(r, 4000))]), document.fonts ? document.fonts.ready : null]).then(() => setTimeout(intro, 150));
+  /* ---------- nav tone ---------- */
+  var nav = d.getElementById('nav'), darks = d.querySelectorAll('[data-tone="dark"]');
+  function navTone() {
+    var over = false;
+    darks.forEach(function (s) { var r = s.getBoundingClientRect(); if (r.top <= 34 && r.bottom > 34) over = true; });
+    nav.classList.toggle('light', !over);
   }
-}
 
-/* =========================================================
-   SCROLL CHOREOGRAPHY
-   ========================================================= */
-if (HAS_GSAP) {
-  const ST = ScrollTrigger;
+  /* ---------- statement: words fill in as you read ---------- */
+  var stmt = d.getElementById('stmt');
+  stmt.innerHTML = stmt.textContent.split(' ').map(function (wd) { return '<span class="w">' + wd + '</span>'; }).join(' ');
+  var words = stmt.querySelectorAll('.w');
+  function stmtFill() {
+    var r = stmt.getBoundingClientRect(), p = clamp((innerHeight * .85 - r.top) / (innerHeight * .55 + r.height * .4));
+    var n = words.length;
+    words.forEach(function (el, i) { var a = clamp(p * n * 1.15 - i); el.style.color = 'rgba(14,15,18,' + (.16 + a * .84).toFixed(3) + ')'; });
+  }
 
-  // header hide on scroll down
-  let lastY = 0;
-  ST.create({ start: 0, end: 'max', onUpdate: s => { const y = s.scroll(); $('#nav').classList.toggle('hide', y > lastY && y > 400 && menu.hidden); lastY = y; } });
+  /* ---------- waitlist scene ---------- */
+  var dawn = d.getElementById('join'), pin = dawn.querySelector('.pin'), s1 = d.getElementById('s1'), s2 = d.getElementById('s2');
+  var NIGHT = [143, 166, 214], DAWN = [255, 146, 106];
+  function setScene(p) {
+    var c = ease(.08, .62, p);
+    dawnField.p = c;
+    dawnField.tint = NIGHT.map(function (v, i) { return Math.round(v + (DAWN[i] - v) * c); });
+    s1.style.setProperty('--r', ease(.34, .5, p).toFixed(4));
+    s2.style.setProperty('--r', ease(.4, .56, p).toFixed(4));
+    pin.style.setProperty('--te', ease(.58, .74, p).toFixed(4));
+    dawn.classList.toggle('live', p > .62);
+    if (RM) dawnField.redraw();
+  }
+  function progress() { var r = dawn.getBoundingClientRect(), total = r.height - innerHeight; return total > 0 ? clamp(-r.top / total) : 1; }
 
-  // rail + nav highlight + scene state: measured from the DOM, so pin spacing can't skew it
-  const railItems = $$('.rail li'), secs = $$('main > section'), navA = $$('.nav-links a');
-  let curSec = null;
-  const checkSec = () => {
-    const mid = innerHeight * .5;
-    const sec = secs.find(s => { const r = s.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; });
-    if (sec && sec !== curSec) {
-      curSec = sec;
-      railItems.forEach(li => li.classList.toggle('on', li.dataset.for === sec.id));
-      navA.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + sec.id || (sec.id === 'tracking' && a.getAttribute('href') === '#problem')));
-      sceneReady.then(s2 => s2 && s2.setState(+sec.dataset.scene));
-    }
-    // skip rendering while an opaque section fully covers the viewport
-    if (scene) scene.visible = !$$('.light, .science').some(s => { const r = s.getBoundingClientRect(); return r.top <= 0 && r.bottom >= innerHeight; });
-  };
-  if (lenis) lenis.on('scroll', checkSec); else addEventListener('scroll', checkSec, { passive: true });
-  sceneReady.then(checkSec);
-  ST.create({ start: 0, end: 'max', onUpdate: s => gsap.set('.rail-bar i', { scaleY: s.progress }) });
-
-  if (!RM) {
-    // headings
-    $$('[data-split]').forEach(el => gsap.from($$('.wi', el), { yPercent: 110, rotate: 3, duration: 1.2, ease: 'expo.out', stagger: .05, scrollTrigger: { trigger: el, start: 'top 88%' } }));
-    $$('[data-reveal]').forEach(el => gsap.from(el, { y: 40, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
-
-    // hero transform
-    gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true, onUpdate: s => scene && scene.setHero(s.progress) } })
-      .to('.hero-title', { yPercent: -18, scale: .92, opacity: .1, transformOrigin: 'left bottom', ease: 'none' }, 0)
-      .to('.hero-copy', { y: -80, opacity: 0, ease: 'none' }, 0)
-      .to('.hero-annot', { opacity: 0, ease: 'none' }, 0);
-
-    // PROBLEM pinned sequence
-    const panels = $$('.panel'), ticks = $$('.ticks button');
-    gsap.set(panels.slice(1), { autoAlpha: 0 });
-    let cur = -1;
-    const activate = i => {
-      if (i === cur) return; cur = i;
-      ticks.forEach((b, k) => b.classList.toggle('on', k === i));
-      panels.forEach((p, k) => lightDots($('.dots', p), k === i));
-      count($('.count', panels[i]));
-    };
-    const ptl = gsap.timeline({ scrollTrigger: { trigger: '#problem', start: 'top top', end: '+=260%', pin: true, scrub: 1, onUpdate: s => activate(s.progress < .36 ? 0 : s.progress < .7 ? 1 : 2), onEnter: () => activate(0) } });
-    panels.forEach((p, i) => {
-      if (i === 0) { ptl.to({}, { duration: .6 }); return; }
-      const prev = panels[i - 1];
-      ptl.to($('.panel-num', prev), { yPercent: -40, opacity: 0, duration: 1, ease: 'power2.in' })
-        .to([$('.panel-side', prev), $('.panel-wave', prev)], { y: -40, opacity: 0, duration: .8 }, '<')
-        .set(prev, { autoAlpha: 0 })
-        .set(p, { autoAlpha: 1 })
-        .fromTo($('.panel-num', p), { yPercent: 50, opacity: 0, clipPath: 'inset(100% 0 0 0)' }, { yPercent: 0, opacity: 1, clipPath: 'inset(0% 0 0 0)', duration: 1.1, ease: 'power3.out' })
-        .fromTo([$('.panel-side', p), $('.panel-wave', p)], { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: .9, stagger: .1 }, '<.15')
-        .to({}, { duration: .6 });
+  /* ---------- text that moves as you scroll ---------- */
+  d.querySelectorAll('.steps li, .paper, #faq details').forEach(function (el) { el.classList.add('sc'); });
+  var scs = Array.prototype.slice.call(d.querySelectorAll('.sc')), liquid = d.querySelector('.liquid');
+  function scrub() {
+    var vh = innerHeight;
+    scs.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top > vh * 1.2 || r.bottom < -vh * .2) return;
+      var lag = el.classList.contains('cell') ? Array.prototype.indexOf.call(el.parentNode.children, el) * vh * .06 : 0;
+      var v = clamp((vh * .96 - r.top - lag) / (vh * .42));
+      el.style.setProperty('--v', (v * v * (3 - 2 * v)).toFixed(3));
     });
-    ticks.forEach((b, i) => b.addEventListener('click', () => {
-      const st = ptl.scrollTrigger, y = st.start + (st.end - st.start) * [0.05, .55, .98][i];
-      lenis ? lenis.scrollTo(y, { duration: 1.4 }) : scrollTo({ top: y, behavior: 'smooth' });
-    }));
-
-    // TRACKING counters
-    $$('.stats3 .count').forEach(el => ST.create({ trigger: el, start: 'top 85%', once: true, onEnter: () => count(el) }));
-    gsap.from('.vs-side', { y: 60, opacity: 0, duration: 1.2, stagger: .2, ease: 'expo.out', scrollTrigger: { trigger: '.versus', start: 'top 80%' } });
-    gsap.from('.st', { y: 60, opacity: 0, duration: 1.1, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: '.stats3', start: 'top 85%' } });
-
-    // HOW pinned
-    const words = $$('.how-words li'), stages = $$('.how-stage'), stepEls = $$('.how-steps span');
-    const stageCv = $('[data-wave="stage"]')._w;
-    let hs = -1, howActive = false, rip = 0;
-    const setStage = i => {
-      if (i === hs) return; hs = i;
-      words.forEach((w, k) => w.classList.toggle('on', k === i));
-      stages.forEach((s, k) => s.classList.toggle('on', k === i));
-      if (stageCv) stageCv.s.stage = i;
-    };
-    setStage(0);
-    const howST = ST.create({ trigger: '#technology', start: 'top top', end: '+=300%', pin: true, scrub: true,
-      onToggle: s => { howActive = s.isActive; if (!s.isActive && scene) { scene.setGlow(0); scene.setLearn(0); } },
-      onUpdate: s => {
-        const p = s.progress;
-        setStage(p < .34 ? 0 : p < .67 ? 1 : 2);
-        gsap.set('.how-prog', { scaleX: p });
-        stepEls.forEach((e, k) => e.classList.toggle('on', p >= k / 5));
-        if (scene) { scene.setGlow(clamp(p * 2.5, 0, 1)); scene.setLearn(clamp((p - .67) * 3, 0, 1)); }
-      } });
-    words.forEach((w, i) => $('button', w).addEventListener('click', () => {
-      const y = howST.start + (howST.end - howST.start) * (i / 3 + .16);
-      lenis ? lenis.scrollTo(y, { duration: 1.4 }) : scrollTo({ top: y, behavior: 'smooth' });
-    }));
-    setInterval(() => { if (howActive && hs === 1 && scene) scene.ripple(); }, 1500);
-    gsap.from(['.how-words li', '.how-panel'], { x: -40, opacity: 0, duration: 1.2, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: '#technology', start: 'top 70%' } });
-
-    // NIGHT pinned scrub
-    ST.create(MOBILE() ? { trigger: '#chart', start: 'top 75%', end: 'bottom 15%', scrub: true,
-      onUpdate: s => { nightScrollH = s.progress * 8; if (hoverH === null) renderNight(nightScrollH); } } : { trigger: '.night-pin', start: 'top top', end: '+=160%', pin: true, scrub: true,
-      onUpdate: s => { nightScrollH = s.progress * 8; if (hoverH === null) renderNight(nightScrollH); } });
-    gsap.from('.zone', { scaleY: 0, transformOrigin: '50% 100%', duration: 1, stagger: .06, ease: 'expo.out', scrollTrigger: { trigger: '#chart', start: 'top 85%' } });
-
-    // SCIENCE
-    ST.create({ trigger: '.ch-body', start: 'top 80%', once: true, onEnter: () => { $$('.ch.on .count').forEach(count); $$('.ch.on .bar i').forEach(b => b.style.setProperty('--s', 1)); } });
-    gsap.from('.chapters button', { y: 40, opacity: 0, duration: 1, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: '.chapters', start: 'top 85%' } });
-    gsap.from('.lrow', { y: 24, opacity: 0, duration: .8, stagger: .04, ease: 'expo.out', scrollTrigger: { trigger: '#ledger', start: 'top 85%' } });
-
-    // DIFFERENCE
-    gsap.from('.cmp tbody tr', { x: -40, opacity: 0, duration: 1, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: '#cmp', start: 'top 80%' } });
-
-    // FUTURE
-    gsap.to('.mq', { xPercent: -30, ease: 'none', scrollTrigger: { trigger: '.future', start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.from('.orbit li', { opacity: 0, scale: .6, duration: 1, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: '.future', start: 'top 50%' } });
-
-    // END — particles resolve into the wordmark, then the wordmark takes over
-    gsap.timeline({ scrollTrigger: { trigger: '#end', start: 'top top', end: '+=120%', pin: true, scrub: true,
-      onUpdate: s => { if (scene) scene.setAlpha(1 - clamp((s.progress - .35) * 1.6, 0, .85)); },
-      onLeaveBack: () => scene && scene.setAlpha(1) } })
-      .from('.end-in > :not(.end-mark)', { y: 60, opacity: 0, stagger: .1, duration: .5 }, 0)
-      .to('.end-mark', { opacity: 1, duration: .5 }, .45)
-      .from('.end-glow', { opacity: 0, scale: .6, duration: .8 }, 0);
-  } else {
-    $$('.count').forEach(el => { el.textContent = (+el.dataset.to).toFixed(+(el.dataset.dec || 0)); });
-    $$('.dots').forEach(d => lightDots(d, true));
-    $$('.bar i').forEach(b => b.style.setProperty('--s', 1));
-    $('#cmp').classList.add('in');
-    $$('.how-stage').forEach(s => s.classList.add('on'));
-    $$('.how-words li').forEach(s => s.classList.add('on'));
-    renderNight(0, 8);
+    liquid.style.setProperty('--ly', (Math.sin(scrollY / 1100) * 4).toFixed(2) + 'vh');
   }
-  addEventListener('load', () => ST.refresh());
-} else {
-  // no GSAP: static fallback
-  document.documentElement.classList.add('rm');
-  $$('.dots').forEach(d => lightDots(d, true));
-  $('#cmp').classList.add('in');
-  $$('.how-stage, .how-words li').forEach(s => s.classList.add('on'));
-  renderNight(0, 8);
-}
-}
+
+  var ticking = false;
+  function frame() { ticking = false; navTone(); stmtFill(); if (!RM) scrub(); if (!RM) setScene(progress()); }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  addEventListener('resize', frame);
+  if (RM) setScene(1);
+  frame();
+
+  // "Join the waitlist" lands on the finished dawn with the form ready
+  function goJoin() {
+    var top = dawn.getBoundingClientRect().top + scrollY;
+    scrollTo({ top: RM ? top : top + (dawn.offsetHeight - innerHeight) * .92, behavior: 'auto' });
+    frame();
+    setTimeout(function () { d.getElementById('name').focus({ preventScroll: true }); }, 60);
+  }
+  d.querySelectorAll('a[href="#join"]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); goJoin(); if (history.replaceState) history.replaceState(null, '', '#join'); });
+  });
+  if (location.hash === '#join') setTimeout(goJoin, 60);
+
+
+  /* ---------- waitlist form ---------- */
+  var form = d.getElementById('wl'), st = d.getElementById('st'), btn = d.getElementById('wlBtn');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = form.elements, name = f.name.value.trim(), email = f.email.value.trim().toLowerCase(), phone = f.phone.value.trim();
+    st.className = 'st';
+    if (!name) { st.textContent = 'Please add your name.'; f.name.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { st.textContent = 'That email doesn’t look right.'; f.email.focus(); return; }
+    if (phone.replace(/\D/g, '').length < 7) { st.textContent = 'Please add a phone number we can reach.'; f.phone.focus(); return; }
+    btn.disabled = true; st.textContent = 'One moment…';
+    fetch(WAITLIST_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ name: name, email: email, phone: phone, joinedAt: new Date().toISOString() }) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); st.textContent = 'You’re on the list. We’ll be in touch.'; st.className = 'st ok'; form.reset(); })
+      .catch(function () { st.textContent = 'That didn’t go through. Please try again in a moment.'; })
+      .then(function () { btn.disabled = false; });
+  });
+})();
 </script>
 </body>
 </html>
