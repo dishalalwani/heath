@@ -265,6 +265,54 @@ footer{color:var(--ink);padding:0 0 22px}
 .paper .num{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:.92em;color:var(--ink);letter-spacing:-.02em}
 summary{font-weight:400!important;letter-spacing:-.015em}
 
+/* ---------- problem cards: three living pictures of a broken night ---------- */
+.pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0 clamp(16px,2.4vw,32px) clamp(16px,2.4vw,32px)}
+.pc{position:relative;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;outline:none;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.pc:focus-visible{box-shadow:0 0 0 2px var(--sig)}
+.pc.on{transform:translateY(-4px);box-shadow:0 24px 60px -30px rgba(14,15,18,.45)}
+.pc-a{background:#E2E4E8}
+.pc-d{background:#0B0B0D;color:var(--w)}
+.pc-w{background:#EBE2DA}
+.pc .vis{position:relative;height:clamp(220px,19vw,280px)}
+.pc canvas{position:absolute;inset:0;width:100%;height:100%}
+.pc .tag{position:absolute;left:16px;top:16px;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.7);color:var(--ink);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pc-d .tag{background:rgba(243,244,246,.1);color:var(--w)}
+.pc-d .tag .var{color:var(--w)}
+.pc .state{position:absolute;right:16px;top:16px;display:inline-flex;align-items:center;gap:7px;height:28px;color:var(--mute)}
+.pc-d .state{color:var(--wmute)}
+.pc .state i{width:6px;height:6px;border-radius:50%;background:currentColor;transition:background .4s,box-shadow .4s}
+.pc .state b{font-weight:400}
+.pc .state .s1{display:none}
+.pc.on .state{color:var(--sig)}
+.pc.on .state i{background:var(--sig);box-shadow:0 0 0 4px rgba(230,91,67,.2)}
+.pc.on .state .s0{display:none}
+.pc.on .state .s1{display:inline}
+.pc .txt{padding:22px 24px 26px;display:flex;flex-direction:column;flex:1}
+.pc h3{font-weight:400;font-size:clamp(24px,2.1vw,31px);letter-spacing:-.035em;line-height:1.05}
+.pc .stat{font-weight:200;font-size:clamp(64px,6.4vw,96px);line-height:.95;letter-spacing:-.065em;margin-top:18px}
+.pc-a .stat{color:#1A1B1F}
+.pc-w .stat{background:linear-gradient(100deg,#C4553A,#E8967A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pc .of{font-size:15px;color:var(--mute);margin-top:6px;max-width:26ch}
+.pc-d .of{color:var(--wmute)}
+.pc .fix{margin-top:auto;padding-top:20px;font-size:15.5px;line-height:1.5;color:var(--soft);transition:color .5s}
+.pc-d .fix{color:var(--wsoft)}
+.pc .fix b{display:block;font:400 10px/1 "Geist Mono","JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;transition:color .5s}
+.pc.on .fix{color:var(--ink)}.pc-d.on .fix{color:var(--w)}
+.pc.on .fix b{color:var(--sig)}
+.pc .stat{transition:none}
+@media (max-width:900px){.pcards{grid-template-columns:1fr}.pc .vis{height:220px}}
+
+/* the statement's key word, in signal orange */
+#stmt .w.acc{transition:none}
+
+/* how it works: big words, the one you're on lights up */
+.loop b{font-size:clamp(48px,6.6vw,104px)!important;font-weight:300!important;letter-spacing:-.055em!important}
+.loop li.on b{background:linear-gradient(100deg,#C4553A 0%,#E65B43 45%,#F0A487 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.loop button{grid-template-columns:44px auto minmax(0,1fr)!important;align-items:end!important;padding:18px 0!important}
+.loop em{grid-column:3!important;align-self:end;margin:0 0 .9em 24px!important;max-width:30ch!important;max-height:none!important;opacity:0;transform:translateY(8px);transition:opacity .6s var(--ease),transform .6s var(--ease)!important}
+.loop li.on em{opacity:1;transform:none}
+@media (max-width:700px){.loop button{grid-template-columns:36px minmax(0,1fr)!important}.loop em{grid-column:2!important;margin:8px 0 0!important}.loop li:not(.on) em{display:none}}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -316,44 +364,7 @@ summary{font-weight:400!important;letter-spacing:-.015em}
   <symbol id="wm" viewBox="0 0 454 114"><path fill="currentColor" fill-rule="evenodd" d="M0 0h20v75h42V0h20v114H62V91H20v23H0Z M104 0h66v16h-46v33h42v15h-42v34h48v16h-68Z M182 114L213 0h22l31 114h-20l-7-24h-30l-7 24Z M213 74h22l-11-46Z M278 0h80v16h-30v98h-20V16h-30Z M372 0h20v75h42V0h20v114h-20V91h-42v23h-20Z"/></symbol>
 </svg>
 
-<div class="liquid" aria-hidden="true"><canvas id="lqc"></canvas><script>
-function HeathTexture(cv) {
-  // Paints the liquid-chrome ripple once (same recipe as the old SVG filter: stretched noise, lit like brushed metal), so every browser shows it.
-  var W = 960, H = 600, S = 1600 / W;            // canvas px -> original 1600x1000 units
-  cv.width = W; cv.height = H;
-  function hash(i, j) { var n = (i * 374761393 + j * 668265263 + 4 * 1013904223) | 0; n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967295; }
-  function vn(x, y) {
-    var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
-    var a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), e = hash(xi + 1, yi + 1);
-    return a + (b - a) * u + (c - a) * v + (a - b - c + e) * u * v;
-  }
-  var ca = Math.cos(24 * Math.PI / 180), sa = Math.sin(24 * Math.PI / 180), FX = .005 * 1.5, FY = .019 * 1.5;
-  var h = new Float32Array(W * H);
-  for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
-    var X = x * S - 800, Y = y * S - 500;
-    var u = X * ca - Y * sa, v = X * sa + Y * ca;      // rotate the pattern by 24 degrees
-    var p = u * FX, q = v * FY;
-    h[y * W + x] = vn(p, q) * .5714 + vn(p * 2, q * 2) * .2857 + vn(p * 4, q * 4) * .1429;
-  }
-  var img = cv.getContext('2d').createImageData(W, H), d = img.data;
-  var az = 225 * Math.PI / 180, e1 = 62 * Math.PI / 180, e2 = 72 * Math.PI / 180;
-  var Ls = [Math.cos(az) * Math.cos(e1), Math.sin(az) * Math.cos(e1), Math.sin(e1)];
-  var Ld = [Math.cos(az) * Math.cos(e2), Math.sin(az) * Math.cos(e2), Math.sin(e2)];
-  var Hx = Ls[0], Hy = Ls[1], Hz = Ls[2] + 1, hl = Math.sqrt(Hx * Hx + Hy * Hy + Hz * Hz); Hx /= hl; Hy /= hl; Hz /= hl;
-  var SS = 10 * (window.HEATH_TEX_GAIN || 1);
-  for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
-    var i = y * W + x, xl = x > 0 ? i - 1 : i, xr = x < W - 1 ? i + 1 : i, yu = y > 0 ? i - W : i, yd = y < H - 1 ? i + W : i;
-    var dx = (h[xr] - h[xl]) / ((xr - xl) * S || 1), dy = (h[yd] - h[yu]) / (((yd - yu) / W) * S || 1);
-    var nx = -SS * dx, ny = -SS * dy, nz = 1, nl = Math.sqrt(nx * nx + ny * ny + 1); nx /= nl; ny /= nl; nz /= nl;
-    var spec = Math.pow(Math.max(0, nx * Hx + ny * Hy + nz * Hz), 30);
-    var diff = Math.max(0, nx * Ld[0] + ny * Ld[1] + nz * Ld[2]);
-    var g = (.35 * spec + .65 * diff) * 1.6 - .58 + .3; g = g < 0 ? 0 : g > 1 ? 1 : g;
-    var o = i * 4; d[o] = d[o + 1] = d[o + 2] = Math.round(g * 255); d[o + 3] = 255;
-  }
-  cv.getContext('2d').putImageData(img, 0, 0);
-}
-HeathTexture(document.getElementById('lqc'));
-</script></div>
+
 
 <header class="nav" id="nav">
   <div class="in">
@@ -575,7 +586,7 @@ HeathTexture(document.getElementById('lqc'));
       var v = clamp((vh * .96 - r.top - lag) / (vh * .42));
       el.style.setProperty('--v', (v * v * (3 - 2 * v)).toFixed(3));
     });
-    liquid.style.setProperty('--ly', (Math.sin(scrollY / 1100) * 4).toFixed(2) + 'vh');
+    if (liquid) liquid.style.setProperty('--ly', (Math.sin(scrollY / 1100) * 4).toFixed(2) + 'vh');
   });
   // illustrative hypnogram, drawn in as you scroll. Stage: 0 awake, 1 REM, 2 light, 3 deep
   var SEG = [[0,.07,0],[.07,.12,2],[.12,.22,3],[.22,.25,2],[.25,.28,1],[.28,.31,2],[.31,.38,3],[.38,.43,2],[.43,.445,0],[.445,.48,2],[.48,.53,1],[.53,.59,2],[.59,.62,3],[.62,.69,2],[.69,.705,0],[.705,.74,2],[.74,.81,1],[.81,.89,2],[.89,.905,0],[.905,.94,2],[.94,.97,1],[.97,1,0]];

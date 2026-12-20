@@ -295,6 +295,54 @@ footer{color:var(--ink);padding:0 0 22px}
 .paper .num{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:.92em;color:var(--ink);letter-spacing:-.02em}
 summary{font-weight:400!important;letter-spacing:-.015em}
 
+/* ---------- problem cards: three living pictures of a broken night ---------- */
+.pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0 clamp(16px,2.4vw,32px) clamp(16px,2.4vw,32px)}
+.pc{position:relative;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;outline:none;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.pc:focus-visible{box-shadow:0 0 0 2px var(--sig)}
+.pc.on{transform:translateY(-4px);box-shadow:0 24px 60px -30px rgba(14,15,18,.45)}
+.pc-a{background:#E2E4E8}
+.pc-d{background:#0B0B0D;color:var(--w)}
+.pc-w{background:#EBE2DA}
+.pc .vis{position:relative;height:clamp(220px,19vw,280px)}
+.pc canvas{position:absolute;inset:0;width:100%;height:100%}
+.pc .tag{position:absolute;left:16px;top:16px;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.7);color:var(--ink);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pc-d .tag{background:rgba(243,244,246,.1);color:var(--w)}
+.pc-d .tag .var{color:var(--w)}
+.pc .state{position:absolute;right:16px;top:16px;display:inline-flex;align-items:center;gap:7px;height:28px;color:var(--mute)}
+.pc-d .state{color:var(--wmute)}
+.pc .state i{width:6px;height:6px;border-radius:50%;background:currentColor;transition:background .4s,box-shadow .4s}
+.pc .state b{font-weight:400}
+.pc .state .s1{display:none}
+.pc.on .state{color:var(--sig)}
+.pc.on .state i{background:var(--sig);box-shadow:0 0 0 4px rgba(230,91,67,.2)}
+.pc.on .state .s0{display:none}
+.pc.on .state .s1{display:inline}
+.pc .txt{padding:22px 24px 26px;display:flex;flex-direction:column;flex:1}
+.pc h3{font-weight:400;font-size:clamp(24px,2.1vw,31px);letter-spacing:-.035em;line-height:1.05}
+.pc .stat{font-weight:200;font-size:clamp(64px,6.4vw,96px);line-height:.95;letter-spacing:-.065em;margin-top:18px}
+.pc-a .stat{color:#1A1B1F}
+.pc-w .stat{background:linear-gradient(100deg,#C4553A,#E8967A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pc .of{font-size:15px;color:var(--mute);margin-top:6px;max-width:26ch}
+.pc-d .of{color:var(--wmute)}
+.pc .fix{margin-top:auto;padding-top:20px;font-size:15.5px;line-height:1.5;color:var(--soft);transition:color .5s}
+.pc-d .fix{color:var(--wsoft)}
+.pc .fix b{display:block;font:400 10px/1 "Geist Mono","JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;transition:color .5s}
+.pc.on .fix{color:var(--ink)}.pc-d.on .fix{color:var(--w)}
+.pc.on .fix b{color:var(--sig)}
+.pc .stat{transition:none}
+@media (max-width:900px){.pcards{grid-template-columns:1fr}.pc .vis{height:220px}}
+
+/* the statement's key word, in signal orange */
+#stmt .w.acc{transition:none}
+
+/* how it works: big words, the one you're on lights up */
+.loop b{font-size:clamp(48px,6.6vw,104px)!important;font-weight:300!important;letter-spacing:-.055em!important}
+.loop li.on b{background:linear-gradient(100deg,#C4553A 0%,#E65B43 45%,#F0A487 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.loop button{grid-template-columns:44px auto minmax(0,1fr)!important;align-items:end!important;padding:18px 0!important}
+.loop em{grid-column:3!important;align-self:end;margin:0 0 .9em 24px!important;max-width:30ch!important;max-height:none!important;opacity:0;transform:translateY(8px);transition:opacity .6s var(--ease),transform .6s var(--ease)!important}
+.loop li.on em{opacity:1;transform:none}
+@media (max-width:700px){.loop button{grid-template-columns:36px minmax(0,1fr)!important}.loop em{grid-column:2!important;margin:8px 0 0!important}.loop li:not(.on) em{display:none}}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -330,45 +378,6 @@ summary{font-weight:400!important;letter-spacing:-.015em}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="wm" viewBox="0 0 454 114"><path fill="currentColor" fill-rule="evenodd" d="M0 0h20v75h42V0h20v114H62V91H20v23H0Z M104 0h66v16h-46v33h42v15h-42v34h48v16h-68Z M182 114L213 0h22l31 114h-20l-7-24h-30l-7 24Z M213 74h22l-11-46Z M278 0h80v16h-30v98h-20V16h-30Z M372 0h20v75h42V0h20v114h-20V91h-42v23h-20Z"/></symbol>
 </svg>
-
-<div class="liquid" aria-hidden="true"><canvas id="lqc"></canvas><script>
-function HeathTexture(cv) {
-  // Paints the liquid-chrome ripple once (same recipe as the old SVG filter: stretched noise, lit like brushed metal), so every browser shows it.
-  var W = 960, H = 600, S = 1600 / W;            // canvas px -> original 1600x1000 units
-  cv.width = W; cv.height = H;
-  function hash(i, j) { var n = (i * 374761393 + j * 668265263 + 4 * 1013904223) | 0; n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967295; }
-  function vn(x, y) {
-    var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
-    var a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), e = hash(xi + 1, yi + 1);
-    return a + (b - a) * u + (c - a) * v + (a - b - c + e) * u * v;
-  }
-  var ca = Math.cos(24 * Math.PI / 180), sa = Math.sin(24 * Math.PI / 180), FX = .005 * 1.5, FY = .019 * 1.5;
-  var h = new Float32Array(W * H);
-  for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
-    var X = x * S - 800, Y = y * S - 500;
-    var u = X * ca - Y * sa, v = X * sa + Y * ca;      // rotate the pattern by 24 degrees
-    var p = u * FX, q = v * FY;
-    h[y * W + x] = vn(p, q) * .5714 + vn(p * 2, q * 2) * .2857 + vn(p * 4, q * 4) * .1429;
-  }
-  var img = cv.getContext('2d').createImageData(W, H), d = img.data;
-  var az = 225 * Math.PI / 180, e1 = 62 * Math.PI / 180, e2 = 72 * Math.PI / 180;
-  var Ls = [Math.cos(az) * Math.cos(e1), Math.sin(az) * Math.cos(e1), Math.sin(e1)];
-  var Ld = [Math.cos(az) * Math.cos(e2), Math.sin(az) * Math.cos(e2), Math.sin(e2)];
-  var Hx = Ls[0], Hy = Ls[1], Hz = Ls[2] + 1, hl = Math.sqrt(Hx * Hx + Hy * Hy + Hz * Hz); Hx /= hl; Hy /= hl; Hz /= hl;
-  var SS = 10 * (window.HEATH_TEX_GAIN || 1);
-  for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
-    var i = y * W + x, xl = x > 0 ? i - 1 : i, xr = x < W - 1 ? i + 1 : i, yu = y > 0 ? i - W : i, yd = y < H - 1 ? i + W : i;
-    var dx = (h[xr] - h[xl]) / ((xr - xl) * S || 1), dy = (h[yd] - h[yu]) / (((yd - yu) / W) * S || 1);
-    var nx = -SS * dx, ny = -SS * dy, nz = 1, nl = Math.sqrt(nx * nx + ny * ny + 1); nx /= nl; ny /= nl; nz /= nl;
-    var spec = Math.pow(Math.max(0, nx * Hx + ny * Hy + nz * Hz), 30);
-    var diff = Math.max(0, nx * Ld[0] + ny * Ld[1] + nz * Ld[2]);
-    var g = (.35 * spec + .65 * diff) * 1.6 - .58 + .3; g = g < 0 ? 0 : g > 1 ? 1 : g;
-    var o = i * 4; d[o] = d[o + 1] = d[o + 2] = Math.round(g * 255); d[o + 3] = 255;
-  }
-  cv.getContext('2d').putImageData(img, 0, 0);
-}
-HeathTexture(document.getElementById('lqc'));
-</script></div>
 
 <header class="nav" id="nav">
 
@@ -413,27 +422,30 @@ HeathTexture(document.getElementById('lqc'));
     <div class="block" style="border-bottom:0;padding-bottom:40px">
       <div class="probhead sc"><h2 id="pTitle">Three ways a night breaks</h2><p>Each one shows up in your brain waves first. <span class="hint">Hover a card to see where Heath steps in.</span></p></div>
     </div>
-    <div class="grid3">
-      <article class="cell sc" tabindex="0" data-wave="alpha">
-        <span class="mono"><i style="background:var(--p1)"></i><span class="var">α</span> Falling asleep</span>
-        <h3>You lie awake.</h3>
-        <p class="stat chrome" data-n="15">15%</p><p class="of">of US adults take too long to fall asleep.</p>
-        <svg class="wv" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"><path class="ln"/><g class="mk"></g></svg>
-        <p class="fix"><b>Heath</b>Quiet pulses locked to your alpha rhythm, the 8–12 Hz hum of a mind that won't switch off.</p>
+    <div class="pcards">
+      <article class="pc pc-a sc" tabindex="0" data-vis="lines">
+        <div class="vis"><canvas aria-hidden="true"></canvas><span class="tag mono"><span class="var">α</span> Falling asleep</span><span class="state mono" aria-hidden="true"><i></i><b class="s0">Busy mind</b><b class="s1">Heath on</b></span></div>
+        <div class="txt">
+          <h3>You lie awake.</h3>
+          <p class="stat" data-n="15">15%</p><p class="of">of US adults take too long to fall asleep.</p>
+          <p class="fix"><b>Heath</b>Quiet pulses locked to your alpha rhythm, the 8–12 Hz hum of a mind that won't switch off.</p>
+        </div>
       </article>
-      <article class="cell sc" tabindex="0" data-wave="arousal">
-        <span class="mono"><i style="background:var(--p2)"></i><span class="var">Δ</span> Staying asleep</span>
-        <h3>You wake in the night.</h3>
-        <p class="stat chrome" data-n="18">18%</p><p class="of">of US adults can't stay asleep.</p>
-        <svg class="wv" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"><path class="ln"/><g class="mk"></g></svg>
-        <p class="fix"><b>Heath</b>Watches for the fragile seconds before you stir and tries a quiet answer. If you wake, it helps you back.</p>
+      <article class="pc pc-d sc" tabindex="0" data-vis="ring">
+        <div class="vis"><canvas aria-hidden="true"></canvas><span class="tag mono"><span class="var">Δ</span> Staying asleep</span><span class="state mono" aria-hidden="true"><i></i><b class="s0">Sleep thinning</b><b class="s1">Heath on</b></span></div>
+        <div class="txt">
+          <h3>You wake in the night.</h3>
+          <p class="stat" data-n="18">18%</p><p class="of">of US adults can't stay asleep.</p>
+          <p class="fix"><b>Heath</b>Watches for the fragile seconds before you stir and tries a quiet answer. If you wake, it helps you back.</p>
+        </div>
       </article>
-      <article class="cell sc" tabindex="0" data-wave="slow">
-        <span class="mono"><i style="background:var(--p3)"></i><span class="var">δ</span> Waking rested</span>
-        <h3>You wake up tired.</h3>
-        <p class="stat chrome" data-n="45">45%</p><p class="of">of US adults don't wake up feeling rested.</p>
-        <svg class="wv" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"><path class="ln"/><g class="mk"></g></svg>
-        <p class="fix"><b>Heath</b>Soft sound on the rising edge of each slow wave, the moment research says it strengthens them.</p>
+      <article class="pc pc-w sc" tabindex="0" data-vis="glow">
+        <div class="vis"><canvas aria-hidden="true"></canvas><span class="tag mono"><span class="var">δ</span> Waking rested</span><span class="state mono" aria-hidden="true"><i></i><b class="s0">Shallow waves</b><b class="s1">Heath on</b></span></div>
+        <div class="txt">
+          <h3>You wake up tired.</h3>
+          <p class="stat" data-n="45">45%</p><p class="of">of US adults don't wake up feeling rested.</p>
+          <p class="fix"><b>Heath</b>Soft sound on the rising edge of each slow wave, the moment research says it strengthens them.</p>
+        </div>
       </article>
     </div>
     <p class="src">US adults, most days or every day. NCHS Data Brief 559, NHIS 2024.</p>
@@ -654,12 +666,12 @@ HeathTexture(document.getElementById('lqc'));
 
   /* ---------- statement: words fill in as you read ---------- */
   var stmt = d.getElementById('stmt');
-  stmt.innerHTML = stmt.textContent.split(' ').map(function (wd) { return '<span class="w">' + wd + '</span>'; }).join(' ');
+  stmt.innerHTML = stmt.textContent.split(' ').map(function (wd) { return '<span class="w' + (/^timing/.test(wd) ? ' acc' : '') + '">' + wd + '</span>'; }).join(' ');
   var words = stmt.querySelectorAll('.w');
   function stmtFill() {
     var r = stmt.getBoundingClientRect(), p = clamp((innerHeight * .85 - r.top) / (innerHeight * .55 + r.height * .4));
     var n = words.length;
-    words.forEach(function (el, i) { var a = clamp(p * n * 1.15 - i); el.style.color = 'rgba(14,15,18,' + (.16 + a * .84).toFixed(3) + ')'; });
+    words.forEach(function (el, i) { var a = clamp(p * n * 1.15 - i); el.style.color = (el.classList.contains('acc') ? 'rgba(230,91,67,' : 'rgba(14,15,18,') + (.16 + a * .84).toFixed(3) + ')'; });
   }
 
   /* ---------- waitlist scene ---------- */
@@ -689,7 +701,7 @@ HeathTexture(document.getElementById('lqc'));
       var v = clamp((vh * .96 - r.top - lag) / (vh * .42));
       el.style.setProperty('--v', (v * v * (3 - 2 * v)).toFixed(3));
     });
-    liquid.style.setProperty('--ly', (Math.sin(scrollY / 1100) * 4).toFixed(2) + 'vh');
+    if (liquid) liquid.style.setProperty('--ly', (Math.sin(scrollY / 1100) * 4).toFixed(2) + 'vh');
   }
 
   var ticking = false;
@@ -716,42 +728,95 @@ HeathTexture(document.getElementById('lqc'));
   d.querySelectorAll(".mm nav a").forEach(function (a) { a.addEventListener("click", function () { a.closest(".mm").open = false; }); });
 
 
-  /* ---------- text sections: live brain-wave traces, count-ups, the loop, research filters ---------- */
+  /* ---------- text sections: living card pictures, count-ups, the loop, research filters ---------- */
   (function () {
     var FINE = matchMedia('(hover: hover)').matches;
-    var cells = d.querySelectorAll('.cell[data-wave]'), NS = 'http://www.w3.org/2000/svg';
-    // y(x, t) for each rhythm in a 300 x 64 box. Markers sit where Heath would play sound.
-    var WAVES = {
-      alpha: { y: function (x, t) { var env = .55 + .45 * Math.sin(x / 60 + t * .7); return 32 - 15 * env * Math.sin(x * .27 - t * 6); },
-               marks: function (t) { var out = []; for (var k = 0; k < 12; k++) { var x = (Math.PI / 2 + t * 6 + k * 2 * Math.PI) / .27; if (x > 6 && x < 294) out.push(x); } return out; } },
-      arousal: { y: function (x, t) { var s = (x + t * 40) % 300, burst = Math.exp(-Math.pow((s - 220) / 9, 2)); return 34 - 4 * Math.sin(x * .5 + t * 3) - 3 * Math.sin(x * 1.3 - t * 5) - 24 * burst * Math.sin(x * 1.9); },
-                 marks: function (t) { var x = (180 - t * 40) % 300; if (x < 0) x += 300; return x > 6 && x < 294 ? [x] : []; } },
-      slow: { y: function (x, t) { return 32 - 22 * Math.sin(x * .045 - t * 1.6); },
-              marks: function (t) { var out = []; for (var k = -1; k < 4; k++) { var x = (-.55 + t * 1.6 + k * 2 * Math.PI) / .045; if (x > 6 && x < 294) out.push(x); } return out; } }
+    var cards = Array.prototype.slice.call(d.querySelectorAll('.pc[data-vis]'));
+    var DRAW = {
+      // α: many lines, restless and out of step; with Heath they settle into one slow, even rhythm
+      lines: function (c, w, h, t, k) {
+        var n = 26, amp = 9 - 6 * k;
+        c.lineWidth = 1; c.strokeStyle = 'rgba(14,15,18,.42)';
+        for (var i = 0; i < n; i++) {
+          var y0 = h * .26 + (h * .66) * i / (n - 1), ph = i * (1.9 - 1.6 * k);
+          c.beginPath();
+          for (var x = 0; x <= w; x += 6) {
+            var y = y0 + amp * Math.sin(x * .028 + t * (2.4 - 1.4 * k) + ph) + (1 - k) * 4 * Math.sin(x * .09 - t * 3.1 + i);
+            x ? c.lineTo(x, y) : c.moveTo(x, y);
+          }
+          c.stroke();
+        }
+        if (k > .05) { // Heath's pulses ride one line
+          var yl = h * .26 + (h * .66) * 13 / 25;
+          for (var j = 0; j < 4; j++) {
+            var xx = ((t * 60 + j * w / 4) % w), yy = yl + amp * Math.sin(xx * .028 + t * (2.4 - 1.4 * k) + 13 * (1.9 - 1.6 * k));
+            c.fillStyle = 'rgba(230,91,67,' + (.9 * k) + ')'; c.beginPath(); c.arc(xx, yy, 3, 0, 6.283); c.fill();
+          }
+        }
+      },
+      // Δ: a dotted ring; sleep thins every few seconds and the ring jolts. With Heath, a pulse answers from the centre and the jolt stays small
+      ring: function (c, w, h, t, k) {
+        var cx = w / 2, cy = h * .56, R = Math.min(w, h) * .34, cyc = (t % 4.2) / 4.2;
+        var jolt = Math.exp(-Math.pow((cyc - .62) / .05, 2)) * (1 - .75 * k);
+        for (var r = 0; r < 5; r++) {
+          var rr = R * (.45 + r * .14), m = Math.round(24 + r * 10);
+          for (var i = 0; i < m; i++) {
+            var a = i / m * 6.283 + t * .05 * (r % 2 ? 1 : -1);
+            var wob = 1 + .03 * Math.sin(a * 3 + t * 1.2) + jolt * .22 * Math.sin(a * 7 + r);
+            var px = cx + Math.cos(a) * rr * wob, py = cy + Math.sin(a) * rr * wob;
+            var s = 1 + .6 * (1 - r / 5);
+            c.fillStyle = 'rgba(243,244,246,' + (.35 + .5 * (1 - r / 5)) + ')';
+            c.beginPath(); c.arc(px, py, s, 0, 6.283); c.fill();
+          }
+        }
+        var pr = (cyc < .6 ? cyc / .6 : 1);
+        if (k > .05) {
+          c.strokeStyle = 'rgba(230,91,67,' + (.55 * k * (1 - pr)) + ')'; c.lineWidth = 1.5;
+          c.beginPath(); c.arc(cx, cy, R * 1.15 * pr, 0, 6.283); c.stroke();
+        }
+        c.fillStyle = 'rgba(230,91,67,' + (.5 + .5 * k) + ')';
+        c.beginPath(); c.arc(cx, cy, 3 + 2 * k * (1 - pr), 0, 6.283); c.fill();
+      },
+      // δ: a warm glow that breathes with the slow waves; with Heath each swell runs deeper
+      glow: function (c, w, h, t, k) {
+        var s = .5 + .5 * Math.sin(t * 1.15), rad = Math.min(w, h) * (.32 + .12 * s * (.55 + .45 * k) + .06 * k);
+        var g = c.createRadialGradient(w / 2, h * .58, 0, w / 2, h * .58, rad);
+        g.addColorStop(0, 'rgba(232,140,110,' + (.55 + .25 * k) + ')');
+        g.addColorStop(.55, 'rgba(236,170,145,' + (.25 + .15 * k) + ')');
+        g.addColorStop(1, 'rgba(235,226,218,0)');
+        c.fillStyle = g; c.fillRect(0, 0, w, h);
+        c.strokeStyle = 'rgba(120,70,50,.35)'; c.lineWidth = 1; c.beginPath();
+        for (var x = 0; x <= w; x += 4) { var y = h * .88 - (10 + 8 * k) * Math.sin(x * .02 - t * 1.15); x ? c.lineTo(x, y) : c.moveTo(x, y); }
+        c.stroke();
+        if (k > .05) for (var j = 0; j < 4; j++) { var xx = (j * 6.283 + (t * 1.15) % 6.283) / .02; if (xx > w) continue; var yy = h * .88 - (10 + 8 * k) * Math.sin(xx * .02 - t * 1.15); c.fillStyle = "rgba(230,91,67," + k + ")"; c.beginPath(); c.arc(xx, yy, 3, 0, 6.283); c.fill(); }
+      }
     };
-    var live = [];
-    cells.forEach(function (c) {
-      var W = WAVES[c.dataset.wave], ln = c.querySelector('.ln'), mk = c.querySelector('.mk'), dots = [];
-      for (var k = 0; k < 12; k++) { var ci = d.createElementNS(NS, 'circle'); ci.setAttribute('r', 2.6); mk.appendChild(ci); dots.push(ci); }
-      var item = { c: c, vis: false, draw: function (t) {
-        var p = ''; for (var x = 0; x <= 300; x += 3) p += (x ? 'L' : 'M') + x + ' ' + W.y(x, t).toFixed(1);
-        ln.setAttribute('d', p);
-        var xs = W.marks(t);
-        dots.forEach(function (ci, i) { if (i < xs.length) { ci.setAttribute('cx', xs[i].toFixed(1)); ci.setAttribute('cy', W.y(xs[i], t).toFixed(1)); ci.style.display = ''; } else ci.style.display = 'none'; });
-      } };
-      item.draw(0); live.push(item);
-      function on() { cells.forEach(function (o) { o.classList.toggle('on', o === c); }); }
-      if (FINE) { c.addEventListener('mouseenter', on); c.addEventListener('mouseleave', function () { c.classList.remove('on'); }); }
-      c.addEventListener('focus', on); c.addEventListener('blur', function () { c.classList.remove('on'); });
-      c.addEventListener('click', on);
+    var items = cards.map(function (card) {
+      var cv = card.querySelector('canvas'), ctx = cv.getContext('2d'), it = { card: card, cv: cv, ctx: ctx, k: 0, target: 0, vis: true, w: 0, h: 0 };
+      it.size = function () { var r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2); it.w = r.width; it.h = r.height; cv.width = r.width * dpr; cv.height = r.height * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+      it.draw = function (t) { ctx.clearRect(0, 0, it.w, it.h); DRAW[card.dataset.vis](ctx, it.w, it.h, t, it.k); };
+      it.size();
+      function on() { items.forEach(function (o) { o.target = o === it ? 1 : 0; o.card.classList.toggle('on', o === it); }); }
+      function off() { it.target = 0; card.classList.remove('on'); }
+      if (FINE) { card.addEventListener('mouseenter', on); card.addEventListener('mouseleave', off); }
+      card.addEventListener('focus', on); card.addEventListener('blur', off);
+      card.addEventListener('click', function () { card.classList.contains('on') && !FINE ? off() : on(); });
+      return it;
     });
+    addEventListener('resize', function () { items.forEach(function (it) { it.size(); it.draw(performance.now() / 1000); }); });
     if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { live.forEach(function (it) { if (it.c === e.target) it.vis = e.isIntersecting; }); }); });
-      live.forEach(function (it) { io.observe(it.c); });
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { items.forEach(function (it) { if (it.card === e.target) it.vis = e.isIntersecting; }); }); });
+      items.forEach(function (it) { io.observe(it.card); });
     }
-    if (!RM) {
-      var t0 = performance.now(), lastW = 0;
-      (function tick(now) { if (now - lastW > 33) { lastW = now; var t = (now - t0) / 1000; live.forEach(function (it) { if (it.vis) it.draw(it.c.classList.contains('on') ? t : t * .45); }); } requestAnimationFrame(tick); })(t0);
+    // on touch screens, each card shows Heath at work once it's mostly in view
+    if (!FINE) addEventListener('scroll', function () { items.forEach(function (it) { var r = it.card.getBoundingClientRect(), mid = r.top + r.height / 2; var inMid = mid > innerHeight * .2 && mid < innerHeight * .8; it.target = inMid ? 1 : 0; it.card.classList.toggle('on', inMid); }); }, { passive: true });
+    if (RM) { items.forEach(function (it) { it.k = 1; it.draw(2); }); }
+    else {
+      var lastV = 0;
+      (function tick(now) {
+        if (now - lastV > 33) { lastV = now; var t = now / 1000; items.forEach(function (it) { it.k += (it.target - it.k) * .06; if (it.vis) it.draw(t); }); }
+        requestAnimationFrame(tick);
+      })(0);
     }
 
     // the three numbers count up the first time they come into view (the real figure shows until then)
@@ -776,6 +841,14 @@ HeathTexture(document.getElementById('lqc'));
         loopItems.forEach(function (o) { o.classList.toggle('on', o === li); o.querySelector('button').setAttribute('aria-expanded', o === li); });
       });
     });
+
+    // ...and the word you're scrolling past lights up
+    var loopList = d.getElementById('loopList');
+    if (loopList && !RM) addEventListener('scroll', function () {
+      var r = loopList.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+      var best = null, bd = 1e9; loopItems.forEach(function (li) { var q = li.getBoundingClientRect(), dd = Math.abs(q.top + q.height / 2 - innerHeight * .5); if (dd < bd) { bd = dd; best = li; } });
+      loopItems.forEach(function (o) { o.classList.toggle('on', o === best); o.querySelector('button').setAttribute('aria-expanded', o === best); });
+    }, { passive: true });
 
     // research filters
     var chips = d.querySelectorAll('.chips button'), papers = d.querySelectorAll('.papers li');
