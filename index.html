@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Heath — A wearable that helps your brain sleep through the night</title>
 <meta name="description" content="Heath is a sleep wearable in development. It reads your brain waves while you sleep and plays quiet, precisely timed sound at the moments it can help you fall asleep faster, stay asleep and wake up restored. Join the waitlist.">
-<meta name="claude:search" content="Homepage for Heath, a sleep wearable in development that reads brain waves (EEG) through the night and plays quiet, precisely timed sound to help people fall asleep, stay asleep and wake up restored. Covers the sleep problem Heath addresses, its mission, and a waitlist form (name, email, phone). How it works, the research and an FAQ are on the Agent page (agent.html). Minimal dark and silver design with halftone dot visuals.">
+<meta name="claude:search" content="Homepage for Heath, a sleep wearable in development that reads brain waves (EEG) through the night and plays quiet, precisely timed sound to help people fall asleep, stay asleep and wake up restored. Covers what Heath is, the three sleep problems it targets, how it works, the research behind it, a waitlist form (name, email, phone) and an FAQ. Minimal dark and silver design with halftone dot visuals.">
 <meta name="theme-color" content="#060607">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Heath — Sleep, unbroken.">
@@ -17,20 +17,29 @@
 
 <script type="application/ld+json">
 {
-   "@context" : "https://schema.org",
-   "@graph" : [
-      {
-         "@type" : "Organization",
-         "description" : "Heath is building a sleep wearable that reads brain activity (EEG) through the night and plays quiet, precisely timed sound to help people fall asleep faster, stay asleep and wake up restored. Heath is in development and is not a medical device.",
-         "name" : "Heath",
-         "slogan" : "Sleep, unbroken."
-      },
-      {
-         "@type" : "WebSite",
-         "description" : "A wearable that helps your brain sleep through the night. In development.",
-         "name" : "Heath"
-      }
-   ]
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "Heath",
+      "slogan": "Sleep, unbroken.",
+      "description": "Heath is building a sleep wearable that reads brain activity (EEG) through the night and plays quiet, precisely timed sound to help people fall asleep faster, stay asleep and wake up restored. Heath is in development and is not a medical device."
+    },
+    {
+      "@type": "WebSite",
+      "name": "Heath",
+      "description": "A wearable that helps your brain sleep through the night. In development."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "What is Heath?", "acceptedAnswer": {"@type": "Answer", "text": "Heath is a sleep wearable in development. It reads your brain waves (EEG) through the night and plays quiet, precisely timed sound only at the moments research suggests it can help: to fall asleep faster, stay asleep and wake up restored. It stays silent the rest of the night and learns what works for each person."}},
+        {"@type": "Question", "name": "Which sleep problems does Heath address?", "acceptedAnswer": {"@type": "Answer", "text": "Three: taking too long to fall asleep, waking up in the night, and not waking up feeling rested. In the US, 15%, 18% and 45% of adults report these respectively (NCHS Data Brief 559, NHIS 2024)."}},
+        {"@type": "Question", "name": "How is Heath different from a sleep tracker?", "acceptedAnswer": {"@type": "Answer", "text": "A sleep tracker tells you how you slept, after the night is over. Heath is designed to act during the night, responding to your brain in real time."}},
+        {"@type": "Question", "name": "Is Heath available?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. Heath is in development and is not a medical device. You can join the waitlist to hear first when it is ready."}}
+      ]
+    }
+  ]
 }
 </script>
 
@@ -169,8 +178,7 @@ svg,canvas{display:block}
 @keyframes flow{to{background-position:200% 0}}
 .dawn .end{opacity:var(--te,0);transform:translateY(calc((1 - var(--te,0)) * 18px));pointer-events:none}
 .dawn.live .end{pointer-events:auto}
-.dawn .lead{position:relative;isolation:isolate;width:fit-content;margin:18px auto 0;color:var(--w);font-size:18px}
-.dawn .lead::before{content:"";position:absolute;inset:-4px -16px;z-index:-1;border-radius:999px;background:rgba(6,6,7,.75);filter:blur(8px);pointer-events:none}
+.dawn .lead{margin-top:18px;color:var(--wsoft);font-size:18px}
 .form{max-width:520px;margin:28px auto 0;padding:1px;border-radius:24px;background:linear-gradient(110deg,rgba(243,244,246,.16),rgba(255,150,112,.7) 30%,rgba(243,244,246,.16) 55%,rgba(230,91,67,.65) 80%,rgba(243,244,246,.16));background-size:200% 100%;animation:flow 8s linear infinite}
 .form form{display:grid;gap:10px;padding:18px;border-radius:23px;background:rgba(10,10,12,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);text-align:left}
 .fld label{display:block;font:400 10px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--wmute);margin:0 0 7px 4px}
@@ -182,8 +190,7 @@ svg,canvas{display:block}
 .form .btn:disabled{opacity:.6;cursor:default}
 .st{min-height:20px;text-align:center;font-size:14px;color:var(--wsoft)}
 .st.ok{color:#FFB08F}
-.fine{position:relative;isolation:isolate;display:inline-block;font-size:14px;font-weight:500;color:var(--w);margin-top:20px}
-.fine::before{content:"";position:absolute;inset:-8px -18px;z-index:-1;border-radius:999px;background:rgba(6,6,7,.88);filter:blur(7px);pointer-events:none}
+.fine{font-size:12px;color:var(--wmute);margin-top:14px}
 
 /* faq */
 details{border-top:1px solid var(--rule)}
@@ -295,12 +302,53 @@ footer{color:var(--ink);padding:0 0 22px}
 .paper .num{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:.92em;color:var(--ink);letter-spacing:-.02em}
 summary{font-weight:400!important;letter-spacing:-.015em}
 
-/* problem and mission: a quiet label and plain sentences */
-.prose .body{font-size:clamp(18px,1.5vw,21px);line-height:1.6;max-width:36em}
-.prose .body p + p{margin-top:22px}
-.prose .fill{font-weight:300;font-size:clamp(30px,3.6vw,52px);line-height:1.12;letter-spacing:-.035em;color:var(--ink);max-width:17em;margin-bottom:34px}
-.prose .fill .w{transition:color .25s linear}
-.prose .cite{font-size:13px;color:var(--mute)}
+/* ---------- problem cards: three living pictures of a broken night ---------- */
+.pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0 clamp(16px,2.4vw,32px) clamp(16px,2.4vw,32px)}
+.pc{position:relative;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;outline:none;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.pc:focus-visible{box-shadow:0 0 0 2px var(--sig)}
+.pc.on{transform:translateY(-4px);box-shadow:0 24px 60px -30px rgba(14,15,18,.45)}
+.pc-a{background:#E2E4E8}
+.pc-d{background:#0B0B0D;color:var(--w)}
+.pc-w{background:#EBE2DA}
+.pc .vis{position:relative;height:clamp(220px,19vw,280px)}
+.pc canvas{position:absolute;inset:0;width:100%;height:100%}
+.pc .tag{position:absolute;left:16px;top:16px;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.7);color:var(--ink);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pc-d .tag{background:rgba(243,244,246,.1);color:var(--w)}
+.pc-d .tag .var{color:var(--w)}
+.pc .state{position:absolute;right:16px;top:16px;display:inline-flex;align-items:center;gap:7px;height:28px;color:var(--mute)}
+.pc-d .state{color:var(--wmute)}
+.pc .state i{width:6px;height:6px;border-radius:50%;background:currentColor;transition:background .4s,box-shadow .4s}
+.pc .state b{font-weight:400}
+.pc .state .s1{display:none}
+.pc.on .state{color:var(--sig)}
+.pc.on .state i{background:var(--sig);box-shadow:0 0 0 4px rgba(230,91,67,.2)}
+.pc.on .state .s0{display:none}
+.pc.on .state .s1{display:inline}
+.pc .txt{padding:22px 24px 26px;display:flex;flex-direction:column;flex:1}
+.pc h3{font-weight:400;font-size:clamp(24px,2.1vw,31px);letter-spacing:-.035em;line-height:1.05}
+.pc .stat{font-weight:200;font-size:clamp(64px,6.4vw,96px);line-height:.95;letter-spacing:-.065em;margin-top:18px}
+.pc-a .stat{color:#1A1B1F}
+.pc-w .stat{background:linear-gradient(100deg,#C4553A,#E8967A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pc .of{font-size:15px;color:var(--mute);margin-top:6px;max-width:26ch}
+.pc-d .of{color:var(--wmute)}
+.pc .fix{margin-top:auto;padding-top:20px;font-size:15.5px;line-height:1.5;color:var(--soft);transition:color .5s}
+.pc-d .fix{color:var(--wsoft)}
+.pc .fix b{display:block;font:400 10px/1 "Geist Mono","JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;transition:color .5s}
+.pc.on .fix{color:var(--ink)}.pc-d.on .fix{color:var(--w)}
+.pc.on .fix b{color:var(--sig)}
+.pc .stat{transition:none}
+@media (max-width:900px){.pcards{grid-template-columns:1fr}.pc .vis{height:220px}}
+
+/* the statement's key word, in signal orange */
+#stmt .w.acc{transition:none}
+
+/* how it works: big words, the one you're on lights up */
+.loop b{font-size:clamp(48px,6.6vw,104px)!important;font-weight:300!important;letter-spacing:-.055em!important}
+.loop li.on b{background:linear-gradient(100deg,#C4553A 0%,#E65B43 45%,#F0A487 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.loop button{grid-template-columns:44px auto minmax(0,1fr)!important;align-items:end!important;padding:18px 0!important}
+.loop em{grid-column:3!important;align-self:end;margin:0 0 .9em 24px!important;max-width:30ch!important;max-height:none!important;opacity:0;transform:translateY(8px);transition:opacity .6s var(--ease),transform .6s var(--ease)!important}
+.loop li.on em{opacity:1;transform:none}
+@media (max-width:700px){.loop button{grid-template-columns:36px minmax(0,1fr)!important}.loop em{grid-column:2!important;margin:8px 0 0!important}.loop li:not(.on) em{display:none}}
 
 /* research: an evidence index, the figure leads */
 .ev{margin-top:22px;border-top:1px solid var(--ink)}
@@ -364,8 +412,8 @@ summary{font-weight:400!important;letter-spacing:-.015em}
 
   <div class="in">
     <a href="#top" aria-label="Heath, back to top"><svg class="mark"><use href="#wm"/></svg></a>
-    <nav class="links" aria-label="Main"><a href="#problems">The problem</a><a href="#mission">Our mission</a><a href="agent.html#research">Research</a><a href="agent.html">Agent</a><a href="about.html">About</a></nav>
-    <div class="right"><a href="#join" class="pill">Join the waitlist</a><details class="mm"><summary class="pill" aria-label="Menu">Menu</summary><nav aria-label="Menu"><a href="./">Home</a><a href="agent.html">Agent</a><a href="about.html">About</a><a href="agent.html#research">Research</a><a href="#join">Join the waitlist</a></nav></details></div>
+    <nav class="links" aria-label="Main"><a href="#problems">The problem</a><a href="#how">How it works</a><a href="#research">Research</a><a href="agent.html">Agent</a><a href="about.html">About</a></nav>
+    <div class="right"><a href="#join" class="pill">Join the waitlist</a><details class="mm"><summary class="pill" aria-label="Menu">Menu</summary><nav aria-label="Menu"><a href="./">Home</a><a href="agent.html">Agent</a><a href="about.html">About</a><a href="#research">Research</a><a href="#join">Join the waitlist</a></nav></details></div>
   </div>
 </header>
 
@@ -392,28 +440,86 @@ summary{font-weight:400!important;letter-spacing:-.015em}
     <div style="display:flex;gap:36px;flex-wrap:wrap;align-items:center"><span class="mono" style="color:var(--mute)">Being built by people at</span><ul id="builtList" style="display:flex;gap:40px;flex-wrap:wrap;font-weight:500;font-size:18px;color:var(--soft)"></ul></div>
   </section>
 
-  <!-- 2. The problem -->
-  <section class="block prose" id="problems" aria-labelledby="pTitle">
+  <!-- 2. What Heath is, in one statement -->
+  <section class="block statement" id="what" aria-label="What is Heath">
+    <p class="kicker mono"><span class="var">Δt</span> The whole idea</p>
+    <p id="stmt">Sound can deepen sleep or break it. The difference is timing, down to a fraction of a second. Heath listens to your brain and only speaks when it helps.</p>
+  </section>
+
+  <!-- 3. The problems -->
+  <section id="problems" aria-labelledby="pTitle">
+    <div class="block" style="border-bottom:0;padding-bottom:40px">
+      <div class="probhead sc"><h2 id="pTitle">Three ways a night breaks</h2><p>Each one shows up in your brain waves first. <span class="hint">Hover a card to see where Heath steps in.</span></p></div>
+    </div>
+    <div class="pcards">
+      <article class="pc pc-a sc" tabindex="0" data-vis="lines">
+        <div class="vis"><canvas aria-hidden="true"></canvas><span class="tag mono"><span class="var">α</span> Falling asleep</span><span class="state mono" aria-hidden="true"><i></i><b class="s0">Busy mind</b><b class="s1">Heath on</b></span></div>
+        <div class="txt">
+          <h3>You lie awake.</h3>
+          <p class="stat" data-n="15">15%</p><p class="of">of US adults take too long to fall asleep.</p>
+          <p class="fix"><b>Heath</b>Quiet pulses locked to your alpha rhythm, the 8–12 Hz hum of a mind that won't switch off.</p>
+        </div>
+      </article>
+      <article class="pc pc-d sc" tabindex="0" data-vis="ring">
+        <div class="vis"><canvas aria-hidden="true"></canvas><span class="tag mono"><span class="var">Δ</span> Staying asleep</span><span class="state mono" aria-hidden="true"><i></i><b class="s0">Sleep thinning</b><b class="s1">Heath on</b></span></div>
+        <div class="txt">
+          <h3>You wake in the night.</h3>
+          <p class="stat" data-n="18">18%</p><p class="of">of US adults can't stay asleep.</p>
+          <p class="fix"><b>Heath</b>Watches for the fragile seconds before you stir and tries a quiet answer. If you wake, it helps you back.</p>
+        </div>
+      </article>
+      <article class="pc pc-w sc" tabindex="0" data-vis="glow">
+        <div class="vis"><canvas aria-hidden="true"></canvas><span class="tag mono"><span class="var">δ</span> Waking rested</span><span class="state mono" aria-hidden="true"><i></i><b class="s0">Shallow waves</b><b class="s1">Heath on</b></span></div>
+        <div class="txt">
+          <h3>You wake up tired.</h3>
+          <p class="stat" data-n="45">45%</p><p class="of">of US adults don't wake up feeling rested.</p>
+          <p class="fix"><b>Heath</b>Soft sound on the rising edge of each slow wave, the moment research says it strengthens them.</p>
+        </div>
+      </article>
+    </div>
+    <p class="src">US adults, most days or every day. NCHS Data Brief 559, NHIS 2024.</p>
+  </section>
+
+  <!-- 4. How it works -->
+  <section class="block" id="how" aria-labelledby="hTitle">
     <div class="split">
-      <div class="sc"><h2 id="pTitle">The problem</h2></div>
+      <div class="sc"><h2 id="hTitle">How it works</h2></div>
       <div class="body">
-        <p class="fill">You can spend eight hours in bed and still wake up tired.</p>
-        <p>Some nights you can't drift off. Some nights you're awake at 3 am, looking at the ceiling. And some nights you sleep right through and still get up feeling like you didn't.</p>
-        <p>You're not the only one. In the US, 45% of adults don't wake up feeling rested on most days. A sleep tracker will tell you how the night went, but by then it's morning.</p>
-        <p class="cite">NCHS Data Brief 559, NHIS 2024.</p>
+        <p class="lede2">A tracker reports on last night. <strong>Heath works on tonight.</strong></p>
+        <ol class="loop" id="loopList">
+          <li class="on"><button type="button" aria-expanded="true"><span class="var">01</span><b>Read</b><em>EEG, all night, from a thin, dry wearable.</em></button></li>
+          <li><button type="button" aria-expanded="false"><span class="var">02</span><b>Time</b><em>Sound lands on the right phase of the wave. The rest of the night, silence.</em></button></li>
+          <li><button type="button" aria-expanded="false"><span class="var">03</span><b>Learn</b><em>Every night is a quiet test against doing nothing. What doesn't help you, it drops.</em></button></li>
+        </ol>
+        <p style="margin-top:26px"><a href="agent.html" class="ghost" style="color:var(--ink)">Inside the agent: three modes, and the science →</a></p>
       </div>
     </div>
   </section>
 
-  <!-- 3. The mission -->
-  <section class="block prose" id="mission" aria-labelledby="mTitle">
+  <!-- 5. Research -->
+  <section class="block" id="research" aria-labelledby="rTitle">
     <div class="split">
-      <div class="sc"><h2 id="mTitle">Our mission</h2></div>
+      <div class="sc"><h2 id="rTitle">The research</h2></div>
       <div class="body">
-        <p class="fill">We want to help while you're still asleep.</p>
-        <p>We're building a wearable that reads your brain through the night. When there's a moment sound could help, it plays something quiet. The rest of the time, it leaves you alone.</p>
-        <p>It's early, and we're still building. Before we say it works, we'll test it properly.</p>
-        <p><a href="agent.html" class="ghost" style="color:var(--ink)">See how it works →</a></p>
+        <p>Heath stands on published sleep science. These studies tested the method, not Heath.</p>
+        <div class="chips" role="group" aria-label="Filter studies">
+          <button type="button" class="on" data-f="all">All</button>
+          <button type="button" data-f="1"><span class="var">α</span> Falling asleep</button>
+          <button type="button" data-f="2"><span class="var">Δ</span> Staying asleep</button>
+          <button type="button" data-f="3"><span class="var">δ</span> Deep sleep</button>
+          <button type="button" data-f="w">Wearable</button>
+        </div>
+        <ol class="ev">
+          <li data-k="1"><a href="https://scholar.google.com/scholar?q=Bressler+2024+Scientific+Reports+alpha+auditory+stimulation+sleep+onset" target="_blank" rel="noopener"><span class="fig">−10.5<small>min</small></span><span class="what"><b>Alpha-timed sound helps people fall asleep faster.</b><i>Against sham, in 21 adults who usually took 30+ minutes.</i></span><span class="src2">Bressler et al. · Sci Reports · 2024</span><span class="ar" aria-hidden="true">↗</span></a></li>
+          <li data-k="1"><a href="https://scholar.google.com/scholar?q=Hebron+2024+PLoS+Biology+alpha+phase+auditory+stimulation+sleep" target="_blank" rel="noopener"><span class="fig">φ</span><span class="what"><b>At the wrong phase, the same sound slows sleep down.</b><i>Where on the wave it lands decides which way it goes.</i></span><span class="src2">Hebron et al. · PLoS Biology · 2024</span><span class="ar" aria-hidden="true">↗</span></a></li>
+          <li data-k="2"><a href="https://scholar.google.com/scholar?q=Dimitriades+2026+Scientific+Reports+arousal+sleep+infraslow" target="_blank" rel="noopener"><span class="fig">~50<small>s</small></span><span class="what"><b>Sleep turns fragile on a slow, regular rhythm.</b><i>Seen across 154 people.</i></span><span class="src2">Dimitriades et al. · Sci Reports · 2026</span><span class="ar" aria-hidden="true">↗</span></a></li>
+          <li data-k="2"><a href="https://scholar.google.com/scholar?q=Sforza+2000+Clinical+Neurophysiology+cardiac+activation+during+arousal+in+humans" target="_blank" rel="noopener"><span class="fig">HR<small>↑</small></span><span class="what"><b>Your heart speeds up before you stir.</b><i>Seen in 27 people.</i></span><span class="src2">Sforza et al. · Clin Neurophysiol · 2000</span><span class="ar" aria-hidden="true">↗</span></a></li>
+          <li data-k="3"><a href="https://scholar.google.com/scholar?q=Ngo+2013+Neuron+auditory+closed-loop+stimulation+of+the+sleep+slow+oscillation+enhances+memory" target="_blank" rel="noopener"><span class="fig">+18–22<small>%</small></span><span class="what"><b>Timed sound strengthens deep-sleep waves.</b><i>In people who respond; about +7% on average.</i></span><span class="src2">Ngo et al. 2013 · Diep et al. 2021</span><span class="ar" aria-hidden="true">↗</span></a></li>
+          <li data-k="3"><a href="https://scholar.google.com/scholar?q=Grimaldi+2019+Sleep+strengthening+sleep+autonomic+interaction+acoustic+enhancement+slow+oscillations" target="_blank" rel="noopener"><span class="fig">4<small>/5</small></span><span class="what"><b>It also lifts heart-rate variability in deep sleep.</b><i>Four of five studies found it.</i></span><span class="src2">Grimaldi et al. 2019 · Huwiler et al. 2022</span><span class="ar" aria-hidden="true">↗</span></a></li>
+          <li data-k="3"><a href="https://scholar.google.com/scholar?q=Stanyer+2022+acoustic+stimulation+slow+wave+sleep+systematic+review+meta-analysis" target="_blank" rel="noopener"><span class="fig">±0<small>min</small></span><span class="what"><b>It doesn't add deep-sleep minutes.</b><i>A real limit. Heath is designed around it.</i></span><span class="src2">Stanyer et al. · Review of 16 · 2022</span><span class="ar" aria-hidden="true">↗</span></a></li>
+          <li data-k="w"><a href="https://scholar.google.com/scholar?q=Mikkelsen+2019+Scientific+Reports+accurate+whole-night+sleep+monitoring+dry-contact+ear-EEG" target="_blank" rel="noopener"><span class="fig">κ 0.73</span><span class="what"><b>A dry wearable can read sleep all night.</b><i>Close to lab scoring, across 80 nights.</i></span><span class="src2">Mikkelsen et al. · Sci Reports · 2019</span><span class="ar" aria-hidden="true">↗</span></a></li>
+        </ol>
+        <p class="note"><strong>Still open, and Heath is testing it:</strong> alpha-timed sound in people who sleep reasonably well (first study vs sham, about 20 people), and forecasting wake-ups 30–60 seconds ahead, which no published model does yet.</p>
       </div>
     </div>
   </section>
@@ -448,12 +554,27 @@ summary{font-weight:400!important;letter-spacing:-.015em}
   </div>
 </section>
 
+<!-- 7. FAQ (also helps search engines and AI assistants understand Heath) -->
+<div class="frame">
+  <section class="block" id="faq" aria-labelledby="fTitle">
+    <div class="split">
+      <div class="sc"><h2 id="fTitle">Questions</h2></div>
+      <div class="body">
+        <details open><summary>What is Heath?</summary><p>A sleep wearable in development. It reads your brain waves through the night and plays quiet sound only at the moments research says it can help. The rest of the night it stays silent, and over time it learns what works for you.</p></details>
+        <details><summary>What does it help with?</summary><p>Falling asleep, staying asleep, and waking up rested. In the US, 15%, 18% and 45% of adults struggle with each (NCHS Data Brief 559, NHIS 2024).</p></details>
+        <details><summary>How is it different from a sleep tracker?</summary><p>A tracker tells you how you slept once the night is over. Heath acts during the night, in step with your brain.</p></details>
+        <details><summary>Can I buy it?</summary><p>Not yet. Heath is in development and is not a medical device. Join the waitlist to hear first.</p></details>
+      </div>
+    </div>
+  </section>
+</div>
+
 </main>
 
 <footer>
   <div class="fgrid">
     <div><p>Building the first wearable that responds to your brain while you sleep.</p><span class="mono">In development · Not a medical device</span></div>
-    <div><span class="mono">Explore</span><ul><li><a href="./">Home</a></li><li><a href="agent.html">The agent</a></li><li><a href="about.html">About</a></li><li><a href="agent.html#research">Research</a></li></ul></div>
+    <div><span class="mono">Explore</span><ul><li><a href="./">Home</a></li><li><a href="agent.html">The agent</a></li><li><a href="about.html">About</a></li><li><a href="#research">Research</a></li></ul></div>
     <div><span class="mono">Stay close</span><a href="#join" class="u">Join the waitlist →</a></div>
     <div><span class="mono">Heath</span><span class="sig mono" style="color:var(--ink)">Sleep, unbroken. <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></span></div>
   </div>
@@ -573,15 +694,13 @@ summary{font-weight:400!important;letter-spacing:-.015em}
   }
 
   /* ---------- statement: words fill in as you read ---------- */
-  var fills = Array.prototype.map.call(d.querySelectorAll('.fill'), function (el) {
-    el.innerHTML = el.textContent.split(' ').map(function (wd) { return '<span class="w' + (/^(tired|asleep)/.test(wd) ? ' acc' : '') + '">' + wd + '</span>'; }).join(' ');
-    return { el: el, words: el.querySelectorAll('.w') };
-  });
+  var stmt = d.getElementById('stmt');
+  stmt.innerHTML = stmt.textContent.split(' ').map(function (wd) { return '<span class="w' + (/^timing/.test(wd) ? ' acc' : '') + '">' + wd + '</span>'; }).join(' ');
+  var words = stmt.querySelectorAll('.w');
   function stmtFill() {
-    fills.forEach(function (f) {
-      var r = f.el.getBoundingClientRect(), n = f.words.length, p = clamp((innerHeight * .9 - r.top) / (innerHeight * .4 + r.height * .4));
-      f.words.forEach(function (el, i) { var a = clamp(p * n * 1.15 - i); el.style.color = (el.classList.contains('acc') ? 'rgba(230,91,67,' : 'rgba(14,15,18,') + (.16 + a * .84).toFixed(3) + ')'; });
-    });
+    var r = stmt.getBoundingClientRect(), p = clamp((innerHeight * .85 - r.top) / (innerHeight * .55 + r.height * .4));
+    var n = words.length;
+    words.forEach(function (el, i) { var a = clamp(p * n * 1.15 - i); el.style.color = (el.classList.contains('acc') ? 'rgba(230,91,67,' : 'rgba(14,15,18,') + (.16 + a * .84).toFixed(3) + ')'; });
   }
 
   /* ---------- waitlist scene ---------- */
@@ -600,7 +719,7 @@ summary{font-weight:400!important;letter-spacing:-.015em}
   function progress() { var r = dawn.getBoundingClientRect(), total = r.height - innerHeight; return total > 0 ? clamp(-r.top / total) : 1; }
 
   /* ---------- text that moves as you scroll ---------- */
-  d.querySelectorAll('.prose .body p:not(.fill)').forEach(function (el) { el.classList.add('sc'); });
+  d.querySelectorAll('.steps li, #faq details').forEach(function (el) { el.classList.add('sc'); });
   var scs = Array.prototype.slice.call(d.querySelectorAll('.sc')), liquid = d.querySelector('.liquid');
   function scrub() {
     var vh = innerHeight;
@@ -638,8 +757,137 @@ summary{font-weight:400!important;letter-spacing:-.015em}
   d.querySelectorAll(".mm nav a").forEach(function (a) { a.addEventListener("click", function () { a.closest(".mm").open = false; }); });
 
 
-  // these sections now live on the Agent page; keep old links working
-  if (/^#(research|how|faq)$/.test(location.hash)) location.replace('agent.html' + location.hash);
+  /* ---------- text sections: living card pictures, count-ups, the loop, research filters ---------- */
+  (function () {
+    var FINE = matchMedia('(hover: hover)').matches;
+    var cards = Array.prototype.slice.call(d.querySelectorAll('.pc[data-vis]'));
+    var DRAW = {
+      // α: many lines, restless and out of step; with Heath they settle into one slow, even rhythm
+      lines: function (c, w, h, t, k) {
+        var n = 26, amp = 9 - 6 * k;
+        c.lineWidth = 1; c.strokeStyle = 'rgba(14,15,18,.42)';
+        for (var i = 0; i < n; i++) {
+          var y0 = h * .26 + (h * .66) * i / (n - 1), ph = i * (1.9 - 1.6 * k);
+          c.beginPath();
+          for (var x = 0; x <= w; x += 6) {
+            var y = y0 + amp * Math.sin(x * .028 + t * (2.4 - 1.4 * k) + ph) + (1 - k) * 4 * Math.sin(x * .09 - t * 3.1 + i);
+            x ? c.lineTo(x, y) : c.moveTo(x, y);
+          }
+          c.stroke();
+        }
+        if (k > .05) { // Heath's pulses ride one line
+          var yl = h * .26 + (h * .66) * 13 / 25;
+          for (var j = 0; j < 4; j++) {
+            var xx = ((t * 60 + j * w / 4) % w), yy = yl + amp * Math.sin(xx * .028 + t * (2.4 - 1.4 * k) + 13 * (1.9 - 1.6 * k));
+            c.fillStyle = 'rgba(230,91,67,' + (.9 * k) + ')'; c.beginPath(); c.arc(xx, yy, 3, 0, 6.283); c.fill();
+          }
+        }
+      },
+      // Δ: a dotted ring; sleep thins every few seconds and the ring jolts. With Heath, a pulse answers from the centre and the jolt stays small
+      ring: function (c, w, h, t, k) {
+        var cx = w / 2, cy = h * .56, R = Math.min(w, h) * .34, cyc = (t % 4.2) / 4.2;
+        var jolt = Math.exp(-Math.pow((cyc - .62) / .05, 2)) * (1 - .75 * k);
+        for (var r = 0; r < 5; r++) {
+          var rr = R * (.45 + r * .14), m = Math.round(24 + r * 10);
+          for (var i = 0; i < m; i++) {
+            var a = i / m * 6.283 + t * .05 * (r % 2 ? 1 : -1);
+            var wob = 1 + .03 * Math.sin(a * 3 + t * 1.2) + jolt * .22 * Math.sin(a * 7 + r);
+            var px = cx + Math.cos(a) * rr * wob, py = cy + Math.sin(a) * rr * wob;
+            var s = 1 + .6 * (1 - r / 5);
+            c.fillStyle = 'rgba(243,244,246,' + (.35 + .5 * (1 - r / 5)) + ')';
+            c.beginPath(); c.arc(px, py, s, 0, 6.283); c.fill();
+          }
+        }
+        var pr = (cyc < .6 ? cyc / .6 : 1);
+        if (k > .05) {
+          c.strokeStyle = 'rgba(230,91,67,' + (.55 * k * (1 - pr)) + ')'; c.lineWidth = 1.5;
+          c.beginPath(); c.arc(cx, cy, R * 1.15 * pr, 0, 6.283); c.stroke();
+        }
+        c.fillStyle = 'rgba(230,91,67,' + (.5 + .5 * k) + ')';
+        c.beginPath(); c.arc(cx, cy, 3 + 2 * k * (1 - pr), 0, 6.283); c.fill();
+      },
+      // δ: a warm glow that breathes with the slow waves; with Heath each swell runs deeper
+      glow: function (c, w, h, t, k) {
+        var s = .5 + .5 * Math.sin(t * 1.15), rad = Math.min(w, h) * (.32 + .12 * s * (.55 + .45 * k) + .06 * k);
+        var g = c.createRadialGradient(w / 2, h * .58, 0, w / 2, h * .58, rad);
+        g.addColorStop(0, 'rgba(232,140,110,' + (.55 + .25 * k) + ')');
+        g.addColorStop(.55, 'rgba(236,170,145,' + (.25 + .15 * k) + ')');
+        g.addColorStop(1, 'rgba(235,226,218,0)');
+        c.fillStyle = g; c.fillRect(0, 0, w, h);
+        c.strokeStyle = 'rgba(120,70,50,.35)'; c.lineWidth = 1; c.beginPath();
+        for (var x = 0; x <= w; x += 4) { var y = h * .88 - (10 + 8 * k) * Math.sin(x * .02 - t * 1.15); x ? c.lineTo(x, y) : c.moveTo(x, y); }
+        c.stroke();
+        if (k > .05) for (var j = 0; j < 4; j++) { var xx = (j * 6.283 + (t * 1.15) % 6.283) / .02; if (xx > w) continue; var yy = h * .88 - (10 + 8 * k) * Math.sin(xx * .02 - t * 1.15); c.fillStyle = "rgba(230,91,67," + k + ")"; c.beginPath(); c.arc(xx, yy, 3, 0, 6.283); c.fill(); }
+      }
+    };
+    var items = cards.map(function (card) {
+      var cv = card.querySelector('canvas'), ctx = cv.getContext('2d'), it = { card: card, cv: cv, ctx: ctx, k: 0, target: 0, vis: true, w: 0, h: 0 };
+      it.size = function () { var r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2); it.w = r.width; it.h = r.height; cv.width = r.width * dpr; cv.height = r.height * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+      it.draw = function (t) { ctx.clearRect(0, 0, it.w, it.h); DRAW[card.dataset.vis](ctx, it.w, it.h, t, it.k); };
+      it.size();
+      function on() { items.forEach(function (o) { o.target = o === it ? 1 : 0; o.card.classList.toggle('on', o === it); }); }
+      function off() { it.target = 0; card.classList.remove('on'); }
+      if (FINE) { card.addEventListener('mouseenter', on); card.addEventListener('mouseleave', off); }
+      card.addEventListener('focus', on); card.addEventListener('blur', off);
+      card.addEventListener('click', function () { card.classList.contains('on') && !FINE ? off() : on(); });
+      return it;
+    });
+    addEventListener('resize', function () { items.forEach(function (it) { it.size(); it.draw(performance.now() / 1000); }); });
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { items.forEach(function (it) { if (it.card === e.target) it.vis = e.isIntersecting; }); }); });
+      items.forEach(function (it) { io.observe(it.card); });
+    }
+    // on touch screens, each card shows Heath at work once it's mostly in view
+    if (!FINE) addEventListener('scroll', function () { items.forEach(function (it) { var r = it.card.getBoundingClientRect(), mid = r.top + r.height / 2; var inMid = mid > innerHeight * .2 && mid < innerHeight * .8; it.target = inMid ? 1 : 0; it.card.classList.toggle('on', inMid); }); }, { passive: true });
+    if (RM) { items.forEach(function (it) { it.k = 1; it.draw(2); }); }
+    else {
+      var lastV = 0;
+      (function tick(now) {
+        if (now - lastV > 33) { lastV = now; var t = now / 1000; items.forEach(function (it) { it.k += (it.target - it.k) * .06; if (it.vis) it.draw(t); }); }
+        requestAnimationFrame(tick);
+      })(0);
+    }
+
+    // the three numbers count up the first time they come into view (the real figure shows until then)
+    var stats = Array.prototype.slice.call(d.querySelectorAll('.stat[data-n]'));
+    function countCheck() {
+      if (RM) return;
+      stats = stats.filter(function (s) {
+        var r = s.getBoundingClientRect();
+        if (r.top > innerHeight * .92 || r.bottom < 0) return true;
+        var n = +s.dataset.n, st = performance.now();
+        (function up(now) { var p = Math.min((now - st) / 1300, 1), e = 1 - Math.pow(1 - p, 3); s.textContent = Math.round(n * e) + '%'; if (p < 1) requestAnimationFrame(up); })(st);
+        return false;
+      });
+    }
+    addEventListener('scroll', countCheck, { passive: true });
+    countCheck();
+
+    // how it works: one line open at a time
+    var loopItems = d.querySelectorAll('#loopList li');
+    loopItems.forEach(function (li) {
+      li.querySelector('button').addEventListener('click', function () {
+        loopItems.forEach(function (o) { o.classList.toggle('on', o === li); o.querySelector('button').setAttribute('aria-expanded', o === li); });
+      });
+    });
+
+    // ...and the word you're scrolling past lights up
+    var loopList = d.getElementById('loopList');
+    if (loopList && !RM) addEventListener('scroll', function () {
+      var r = loopList.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+      var best = null, bd = 1e9; loopItems.forEach(function (li) { var q = li.getBoundingClientRect(), dd = Math.abs(q.top + q.height / 2 - innerHeight * .5); if (dd < bd) { bd = dd; best = li; } });
+      loopItems.forEach(function (o) { o.classList.toggle('on', o === best); o.querySelector('button').setAttribute('aria-expanded', o === best); });
+    }, { passive: true });
+
+    // research filters
+    var chips = d.querySelectorAll('.chips button'), papers = d.querySelectorAll('.ev li');
+    chips.forEach(function (b) {
+      b.addEventListener('click', function () {
+        chips.forEach(function (o) { o.classList.toggle('on', o === b); o.setAttribute('aria-pressed', o === b); });
+        papers.forEach(function (li) { li.classList.toggle('off', b.dataset.f !== 'all' && li.dataset.k !== b.dataset.f); });
+      });
+    });
+  })();
 
   /* ---------- waitlist form ---------- */
   var form = d.getElementById('wl'), st = d.getElementById('st'), btn = d.getElementById('wlBtn');
