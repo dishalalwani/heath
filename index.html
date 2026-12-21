@@ -70,6 +70,13 @@ svg,canvas{display:block}
 .nav .mark{width:84px;height:auto;aspect-ratio:454/114;color:currentColor}
 .nav .links{display:flex;gap:30px;font-size:14px;opacity:.8}
 .nav .links a:hover{opacity:1}
+/* over the moving dots: brighter words, each on a soft feathered shadow, so the dots stay visible around them */
+.nav:not(.light) .links{opacity:1;font-weight:500;isolation:isolate}
+.nav .links a{position:relative}
+.nav .links a::before{content:"";position:absolute;inset:-7px -11px;z-index:-1;border-radius:999px;background:rgba(5,5,7,.8);filter:blur(6px);transition:opacity .5s var(--ease);pointer-events:none}
+.nav.light .links a::before{opacity:0}
+.nav:not(.light) .pill:not(:hover){background:rgba(5,5,7,.8);color:var(--w)}
+.nav:not(.light) .pill:hover{background:rgba(44,45,51,.94);color:var(--w)}
 .pill{display:inline-flex;align-items:center;gap:10px;height:38px;padding:0 18px;border-radius:999px;border:1px solid rgba(243,244,246,.4);background:rgba(243,244,246,.08);font:400 11px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;transition:background .3s,border-color .3s,color .3s}
 .pill:hover{background:rgba(243,244,246,.18)}
 .nav.light{color:var(--ink);background:rgba(236,237,239,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--rule)}
