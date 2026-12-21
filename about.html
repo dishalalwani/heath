@@ -355,7 +355,7 @@ summary{font-weight:400!important;letter-spacing:-.015em}
   <div class="in">
     <a href="./" aria-label="Heath, home"><svg class="mark"><use href="#wm"/></svg></a>
     <nav class="links" aria-label="Main"><a href="./#problems">The problem</a><a href="./#mission">Our mission</a><a href="agent.html">Agent</a><a href="about.html" aria-current="page">About</a></nav>
-    <div class="right"><a href="./#join" class="pill">Join the waitlist</a><details class="mm"><summary class="pill" aria-label="Menu">Menu</summary><nav aria-label="Menu"><a href="./">Home</a><a href="agent.html">Agent</a><a href="about.html">About</a><a href="./#join">Join the waitlist</a></nav></details></div>
+    <div class="right"><a href="#join" class="pill">Join the waitlist</a><details class="mm"><summary class="pill" aria-label="Menu">Menu</summary><nav aria-label="Menu"><a href="./">Home</a><a href="agent.html">Agent</a><a href="about.html">About</a><a href="#join">Join the waitlist</a></nav></details></div>
   </div>
 </header>
 
@@ -417,18 +417,42 @@ summary{font-weight:400!important;letter-spacing:-.015em}
     </div>
   </section>
 
-  <section class="block">
-    <div class="endcta sc"><h2>Settled nights.<br>Better <span class="days">days.</span></h2><a href="./#join" class="btn btn-k">Join the waitlist <span class="ar">→</span></a></div>
-  </section>
-
 </div>
+
+<section class="dawn" id="join" data-tone="dark" aria-labelledby="jTitle">
+  <div class="pin">
+    <canvas class="field-cv" id="dawnField" aria-hidden="true"></canvas>
+    <div class="txt">
+      <h2 id="jTitle" aria-label="Settled nights. Better days.">
+        <span class="slot" id="s1" aria-hidden="true"><span>Settled</span><span>Better</span></span>
+        <span class="slot" id="s2" aria-hidden="true"><span>nights.</span><span class="days">days.</span></span>
+      </h2>
+      <div class="end">
+        <p class="lead">Be the first to hear when Heath is ready.</p>
+        <div class="form">
+          <form id="wl" novalidate>
+            <div class="fld"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required></div>
+            <div class="row2">
+              <div class="fld"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required></div>
+              <div class="fld"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" required></div>
+            </div>
+            <button type="submit" class="btn" id="wlBtn">Join the waitlist <span class="ar">→</span></button>
+            <p class="st" id="st" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+        <p class="fine">We'll only use these details to tell you about Heath.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
   <div class="fgrid">
     <div><p>Building the first wearable that responds to your brain while you sleep.</p><span class="mono">In development · Not a medical device</span></div>
     <div><span class="mono">Explore</span><ul><li><a href="./">Home</a></li><li><a href="agent.html">The agent</a></li><li><a href="about.html">About</a></li></ul></div>
-    <div><span class="mono">Stay close</span><a href="./#join" class="u">Join the waitlist →</a></div>
+    <div><span class="mono">Stay close</span><a href="#join" class="u">Join the waitlist →</a></div>
     <div><span class="mono">Heath</span><span class="sig mono" style="color:var(--ink)">Sleep, unbroken. <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></span></div>
   </div>
   <div class="bigmark">
@@ -452,6 +476,8 @@ summary{font-weight:400!important;letter-spacing:-.015em}
 (function () {
   var d = document, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ease(a, b, p) { var t = clamp((p - a) / (b - a)); return t * t * (3 - 2 * t); }
+  var WAITLIST_ENDPOINT = '/api/waitlist';
   var onScroll = [];
 
   /* ---------- halftone fields (drawn dots, no images) ---------- */
@@ -518,6 +544,29 @@ summary{font-weight:400!important;letter-spacing:-.015em}
   }
 
 
+  // waitlist: the same field, but light rises from below as you scroll and the dots warm from night-blue to dawn-orange
+  var dawnField = new Field(d.getElementById('dawnField'), function (n, x, y, p) {
+    var dx = x - .5, dy = y - 1.08, dist = Math.sqrt(dx * dx * 1.4 + dy * dy);
+    var glow = p * (1.05 - dist * 1.5);
+    var band = (1 - p) * (1 - Math.min(Math.abs(y - .3) * 2, 1)) * .5;
+    return (n - .45) * 2.2 + band + glow - .1;
+  });
+
+  /* ---------- waitlist scene ---------- */
+  var dawn = d.getElementById('join'), pin = dawn.querySelector('.pin'), s1 = d.getElementById('s1'), s2 = d.getElementById('s2');
+  var NIGHT = [143, 166, 214], DAWN = [255, 146, 106];
+  function setScene(p) {
+    var c = ease(.08, .62, p);
+    dawnField.p = c;
+    dawnField.tint = NIGHT.map(function (v, i) { return Math.round(v + (DAWN[i] - v) * c); });
+    s1.style.setProperty('--r', ease(.34, .5, p).toFixed(4));
+    s2.style.setProperty('--r', ease(.4, .56, p).toFixed(4));
+    pin.style.setProperty('--te', ease(.58, .74, p).toFixed(4));
+    dawn.classList.toggle('live', p > .62);
+    if (RM) dawnField.redraw();
+  }
+  function progress() { var r = dawn.getBoundingClientRect(), total = r.height - innerHeight; return total > 0 ? clamp(-r.top / total) : 1; }
+
   d.querySelectorAll(".mm nav a").forEach(function (a) { a.addEventListener("click", function () { a.closest(".mm").open = false; }); });
   /* nav tone */
   var nav = d.getElementById('nav'), darks = d.querySelectorAll('[data-tone="dark"]');
@@ -548,10 +597,47 @@ summary{font-weight:400!important;letter-spacing:-.015em}
   });
 
   var ticking = false;
-  function frame() { ticking = false; onScroll.forEach(function (f) { f(); }); }
+  function frame() { ticking = false; onScroll.forEach(function (f) { f(); }); if (!RM) setScene(progress()); }
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
   addEventListener('resize', frame);
+  if (RM) setScene(1);
   frame();
+
+  // "Join the waitlist" lands on the finished dawn with the form ready
+  function goJoin() {
+    var top = dawn.getBoundingClientRect().top + scrollY;
+    scrollTo({ top: RM ? top : top + (dawn.offsetHeight - innerHeight) * .92, behavior: 'auto' });
+    frame();
+    setTimeout(function () { d.getElementById('name').focus({ preventScroll: true }); }, 60);
+  }
+  d.querySelectorAll('a[href="#join"]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); goJoin(); if (history.replaceState) history.replaceState(null, '', '#join'); });
+  });
+  if (location.hash === '#join') {
+    setTimeout(goJoin, 60);
+    // fonts can shift the page after the first jump: land again once they've loaded, unless the visitor has already moved
+    var moved = false; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (ev) { addEventListener(ev, function () { moved = true; }, { passive: true, once: true }); });
+    var again = function () { setTimeout(function () { if (!moved) goJoin(); }, 120); };
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(again);
+    addEventListener('load', again);
+  }
+
+
+  /* ---------- waitlist form ---------- */
+  var form = d.getElementById('wl'), st = d.getElementById('st'), btn = d.getElementById('wlBtn');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = form.elements, name = f.name.value.trim(), email = f.email.value.trim().toLowerCase(), phone = f.phone.value.trim();
+    st.className = 'st';
+    if (!name) { st.textContent = 'Please add your name.'; f.name.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { st.textContent = 'That email doesn’t look right.'; f.email.focus(); return; }
+    if (phone.replace(/\D/g, '').length < 7) { st.textContent = 'Please add a phone number we can reach.'; f.phone.focus(); return; }
+    btn.disabled = true; st.textContent = 'One moment…';
+    fetch(WAITLIST_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ name: name, email: email, phone: phone, joinedAt: new Date().toISOString() }) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); st.textContent = 'You’re on the list. We’ll be in touch.'; st.className = 'st ok'; form.reset(); })
+      .catch(function () { st.textContent = 'That didn’t go through. Please try again in a moment.'; })
+      .then(function () { btn.disabled = false; });
+  });
 })();
 </script>
 </body>
