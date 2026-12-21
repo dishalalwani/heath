@@ -148,7 +148,8 @@ svg,canvas{display:block}
 @keyframes flow{to{background-position:200% 0}}
 .dawn .end{opacity:var(--te,0);transform:translateY(calc((1 - var(--te,0)) * 18px));pointer-events:none}
 .dawn.live .end{pointer-events:auto}
-.dawn .lead{margin-top:18px;color:var(--wsoft);font-size:18px}
+.dawn .lead{position:relative;isolation:isolate;width:fit-content;margin:18px auto 0;color:var(--w);font-size:18px}
+.dawn .lead::before{content:"";position:absolute;inset:-4px -16px;z-index:-1;border-radius:999px;background:rgba(6,6,7,.75);filter:blur(8px);pointer-events:none}
 .form{max-width:520px;margin:28px auto 0;padding:1px;border-radius:24px;background:linear-gradient(110deg,rgba(243,244,246,.16),rgba(255,150,112,.7) 30%,rgba(243,244,246,.16) 55%,rgba(230,91,67,.65) 80%,rgba(243,244,246,.16));background-size:200% 100%;animation:flow 8s linear infinite}
 .form form{display:grid;gap:10px;padding:18px;border-radius:23px;background:rgba(10,10,12,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);text-align:left}
 .fld label{display:block;font:400 10px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--wmute);margin:0 0 7px 4px}
@@ -160,7 +161,8 @@ svg,canvas{display:block}
 .form .btn:disabled{opacity:.6;cursor:default}
 .st{min-height:20px;text-align:center;font-size:14px;color:var(--wsoft)}
 .st.ok{color:#FFB08F}
-.fine{font-size:12px;color:var(--wmute);margin-top:14px}
+.fine{position:relative;isolation:isolate;display:inline-block;font-size:14px;font-weight:500;color:var(--w);margin-top:20px}
+.fine::before{content:"";position:absolute;inset:-8px -18px;z-index:-1;border-radius:999px;background:rgba(6,6,7,.88);filter:blur(7px);pointer-events:none}
 
 /* faq */
 details{border-top:1px solid var(--rule)}
